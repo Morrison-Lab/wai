@@ -1,6 +1,6 @@
-name: equation-anchors
-author: UCD-SERG
-version: 1.0.0
+title: Equation Anchors
+author: d-morrison
+version: 1.1.0
 quarto-required: ">=1.2.0"
 contributes:
   filters:
