@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-16 02:08:15 (PST)
+Last modified: 2026-12-16 08:19:47 (PST)
 
 This site collects the UCD-SERG lab’s notes on working responsibly and effectively with AI coding assistants: what they are, how to use them, and the policies lab members follow when using them. It was migrated out of the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/)’s “Working with AI” chapter, which had grown large enough to deserve a dedicated site. For the lab’s broader coding, reproducibility, and collaboration conventions, see the lab manual itself.
 
@@ -21,6 +21,7 @@ This site collects the UCD-SERG lab’s notes on working responsibly and effecti
 - [**Local Models and Offline Agents**](chapters/local-models.llms.md): running agents offline, connecting open harnesses to local Ollama and OpenRouter endpoints, and evaluating small local models
 - [**Orchestrating Teams of Agents**](chapters/agent-orchestration.llms.md): when running several agents at once is worth the cost, what we already use for it, outside orchestrators (Agent Teams, Inflexa, TORQCLAW, Oh My OpenCode), and multi-agent frameworks
 - [**AI for Math and Statistics**](chapters/ai-for-math.llms.md): reasoning models for mathematics and statistics, formal proof assistants, and benchmarks
+- [**Applied Statistics in the Era of Coding Agents**](chapters/applied-stats-with-agents.llms.md): what an applied statistician still needs to know when an agent writes the code, and how to check its claims against primary sources
 - [**Grok Bot and Alternatives**](chapters/grok-bot-and-alternatives.llms.md): persistent teammates with their own computer (Grok Bot, Rakazo, OpenClaw), collaborative workspaces (Claude Cowork, Gemini Spark), and hosted agent offices
 - [**Data Dictionaries for Humans and Agents**](chapters/data-dict.llms.md): `data-dict.yaml` for making dataset context accessible to both humans and AI agents (see [data-dict.tidyverse.org](https://data-dict.tidyverse.org/))
 - [**Benchbook: A Personal Wiki Under Contract**](chapters/benchbook.llms.md): a plain-markdown, git-versioned wiki that an AI agent maintains under a written contract (see [benchbook](https://github.com/Ulef1005/benchbook))
