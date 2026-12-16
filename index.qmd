@@ -54,6 +54,9 @@ as best practices and capabilities continue to evolve.
 - [**AI for Math and Statistics**](chapters/ai-for-math.qmd):
   reasoning models for mathematics and statistics, formal proof assistants,
   and benchmarks
+- [**Applied Statistics in the Era of Coding Agents**](chapters/applied-stats-with-agents.qmd):
+  what an applied statistician still needs to know when an agent writes the code,
+  and how to check its claims against primary sources
 - [**Grok Bot and Alternatives**](chapters/grok-bot-and-alternatives.qmd):
   persistent teammates with their own computer (Grok Bot, Rakazo, OpenClaw),
   collaborative workspaces (Claude Cowork, Gemini Spark), and hosted agent offices
