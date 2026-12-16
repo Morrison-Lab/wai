@@ -1,0 +1,166 @@
+[Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+[@gemini_decision_2_announcement] is a Google DeepMind model
+that answers fixed questions about an input with probabilities
+instead of generated text (measured 2026-12-16).
+Google announced it on 2026-12-15,
+about a month after the first version, Gemini Decision 1,
+launched with the Gemini Decisions API [@gemini_decision_2_announcement].
+This section summarizes what the model does
+and asks where it could save the lab time or money.
+
+#### What a decision model is
+
+A chat model reads a prompt and writes an answer.
+A decision model reads an input and a list of typed questions,
+and returns a probability for each allowed answer to each question,
+in one step and with no output text at all
+[@gemini_decisions_api_docs].
+The input can be text, a PDF, an image, audio, or video,
+and one request can ask up to 1,000 questions about the same input
+[@gemini_decisions_api_docs].
+
+The API offers three question types
+(measured 2026-12-16) [@gemini_decisions_api_docs]:
+
+- **Yes/no** (type `noul`):
+  returns the probability of "yes",
+  with optional criteria that define what counts as yes and no.
+- **Choice**:
+  returns a probability for each of 2 to 255 named options,
+  summing to 1.
+- **Score**:
+  returns a probability for each level of an ordered rubric
+  (2 to 255 levels, 2 to 10 recommended),
+  plus their probability-weighted average as the score.
+
+Every answer also carries a confidence value.
+The context window is 262,144 tokens,
+shared between the input and all the questions [@gemini_decisions_api_docs].
+The same kind of tool already appears in this chapter:
+Quicksilver (@sec-ai-quicksilver) routes bulk yes/no, label, and score judgments
+to a decision model from another vendor.
+
+#### What changed in version 2
+
+Google's announcement makes these claims
+[@gemini_decision_2_announcement]:
+
+- **Accuracy**:
+  Decision 2 ties for first place on the
+  [Artificial Analysis Decision Index](https://artificialanalysis.ai/methodology/decision-index)
+  with a score of 79, 13 points above Decision 1.
+  The largest gains are reported on multi-step reasoning,
+  long inputs, rubric scoring, multilingual inputs, and images, audio, and video.
+- **Speed**:
+  120 to 170 milliseconds from request to answer,
+  and faster than Decision 1.
+- **Price**:
+  unchanged from Decision 1 at $0.10 per million input tokens,
+  with no charge for output.
+  The shared input is billed once per request,
+  however many questions are asked about it.
+
+The Decision Index is run by Artificial Analysis, not by Google.
+It averages six evaluations covering document extraction, tool calling,
+factual knowledge, multiple-choice reasoning,
+and whether an answer survives reordering or rewording of its options,
+and it scores both whether the chosen answer is right
+and how much probability the model put on it [@aa_decision_index_methodology].
+Generative models are scored on the same index,
+so it does compare Decision 2 with chat models.
+The benchmark table in the announcement is an image,
+so we have not checked the other scores in it,
+and we have not reproduced any of them.
+
+One change matters for anyone already using Decision 1.
+Decision 1's yes/no probabilities never went below 0.01 or above 0.99;
+Decision 2's can reach 0 and 1,
+so a threshold tuned on version 1 has to be re-tuned on version 2
+[@gemini_decisions_api_docs].
+
+#### How it is accessed
+
+Access routes (measured 2026-12-16):
+
+- **Google AI Studio**:
+  the Gemini Decisions API, with a free tier for prototyping
+  [@gemini_decision_2_announcement].
+  The Python call is `client.decisions.create()` in the `google-genai` SDK,
+  version 3.2 or later [@gemini_decisions_api_docs].
+- **Google Cloud**:
+  a public preview in Gemini for business [@gemini_decision_2_announcement].
+- **Third-party tools**:
+  the announcement lists OpenRouter, OpenCode, and several agent frameworks
+  as supporting the model [@gemini_decision_2_announcement].
+
+The batch API and context caching are not supported [@gemini_decisions_api_docs].
+Spend caps for Gemini API projects are covered in
+@sec-ai-gemini-spend-management.
+
+The free tier comes with a data-use condition.
+Under the Gemini API terms in force when this was written,
+Google may use free-tier inputs and outputs to improve its products,
+human reviewers may read them,
+and users are told not to send sensitive, confidential, or personal information;
+Google does not use paid-tier prompts or responses to improve its products
+[@gemini_api_terms_2025].
+Anything from a restricted dataset or a student record
+stays off the free tier, and off this API unless it is approved for that data.
+
+#### Useful to us? Yes, as a cheap filter in front of the models we already use
+
+Decision 2 does not write code or prose,
+so it does not replace a coding agent.
+Its value is in the many small yes/no and label judgments
+that agents currently spend frontier-model tokens on.
+Four places in our workflow fit that shape:
+
+- **Agent hooks that can only warn today.**
+  Several of the lab's agent hooks only print a warning,
+  because the question they ask has no keyword test:
+  "is this reply offering to do work the agent was already allowed to do?",
+  "is this hedge about something the agent could have checked?"
+  A yes/no call with a written criterion,
+  which returns in about 150 milliseconds,
+  could answer that kind of question well enough to block
+  on high confidence and warn otherwise.
+  The answer is still a model's judgment, not a deterministic check,
+  so it would need a labelled sample of past cases
+  to set the threshold before it gated anything.
+- **Backlog and review triage.**
+  Assigning a priority label to each open issue,
+  checking whether a review comment was addressed by a later commit,
+  or flagging likely duplicate issues
+  are closed-label questions asked many times over shared text.
+  Asking all of them about one issue thread in one request
+  bills the thread once.
+- **Model routing.**
+  Choosing which model or agent should take a task
+  is a choice question with a handful of options,
+  and the announcement names agent routing and tool selection as a use case
+  [@gemini_decision_2_announcement].
+- **Research screening.**
+  Screening abstracts for a systematic review,
+  or coding free-text survey responses against a codebook,
+  is rubric scoring over many documents.
+  Calibrated probabilities make it easy to send only the uncertain middle
+  to a human reviewer.
+  This needs a validation sample scored by people first,
+  as with any automated screening.
+
+Two uses look attractive and are not:
+
+- **Grading student work.**
+  Rubric scoring is what the model does,
+  but student submissions are education records under FERPA,
+  and they cannot go to the free tier.
+  Any graded use would need a university-approved account
+  and agreement from the course instructor.
+- **Checks a script can decide.**
+  Whether a file exists, a link resolves, or a PR is merged
+  are questions for a script, not for any model.
+
+A first trial would cost almost nothing:
+pick one warn-only hook, collect its past firings,
+label them by hand, and compare the model's probabilities with the labels
+on the free tier using only already-public text.
