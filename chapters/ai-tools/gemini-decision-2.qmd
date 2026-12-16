@@ -125,7 +125,7 @@ Four places in our workflow fit that shape:
   could answer that kind of question well enough to block
   on high confidence and warn otherwise.
   The answer is still a model's judgment, not a deterministic check,
-  so it would need a labelled sample of past cases
+  so it would need a labeled sample of past cases
   to set the threshold before it gated anything.
 - **Backlog and review triage.**
   Assigning a priority label to each open issue,
