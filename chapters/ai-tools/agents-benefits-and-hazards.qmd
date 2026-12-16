@@ -6,6 +6,8 @@ They can work powerfully on our behalf,
 but they require careful oversight and control to ensure they serve our interests
 and that we understand the consequences of their actions.
 
+#### Benefits
+
 Coding agents offer several advantages:
 
 - **Built-in transparency**:
@@ -25,6 +27,8 @@ Coding agents can help you write boilerplate code, refactor existing code, and i
 
 - **Learning opportunities**:
 Coding agents can suggest approaches or techniques you may not have considered, helping you expand your coding knowledge
+
+#### Hazards
 
 However, coding agents also come with significant hazards:
 
