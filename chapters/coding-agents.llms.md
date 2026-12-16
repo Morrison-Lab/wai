@@ -4,11 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-14 17:05:19 (PST)
+Last modified: 2026-12-16 02:08:15 (PST)
 
 We recommend working with **[AI coding agents](https://github.com/features/copilot/agents)** to [help you code](https://en.wikipedia.org/wiki/AI-assisted_software_development).
 
-# 1 What Is a Language Model?
+# 1 Background
+
+## 1.1 What Is a Language Model?
 
 A **[large language model](https://en.wikipedia.org/wiki/Large_language_model)** (LLM) is a statistical model trained to predict the next token in a sequence of text, based on patterns learned from enormous amounts of text during training. That single capability — predicting what comes next — turns out to be enough to write code, answer questions, and hold a conversation, once the model is large enough and trained on enough data.
 
@@ -25,7 +27,7 @@ For a from-scratch walk through that stack, see Stanford’s [CS336: Language Mo
 
 Lecture recordings are public. It is an implementation-heavy treatment of how a language model is built, not a product tutorial for coding agents.
 
-# 2 What are AI coding agents?
+## 1.2 What are AI coding agents?
 
 AI coding agents are [AI agents](https://en.wikipedia.org/wiki/AI_agent) specialized for coding. They differ from other AI coding tools in important ways:
 
@@ -51,7 +53,7 @@ While coding agents can handle substantial development tasks, they still require
 - Verifying code quality and security
 - Making the final decision to merge changes
 
-# 3 Coding-Agent Platforms
+## 1.3 Coding-Agent Platforms
 
 Coding-agent platforms differ more in where they run and how they return work than in their chat interfaces. Choose a platform by matching its execution model to the task and your repository’s security requirements.
 
@@ -63,7 +65,7 @@ The following catalog is a starting point rather than an endorsement:
 |----|----|----|
 | [GitHub Copilot coding agent](https://github.com/features/copilot/agents) | GitHub issues and pull requests | Assign an issue; review the resulting pull request |
 | [OpenAI Codex](https://openai.com/codex/) | Cloud tasks, app, and command line | Delegate a task in an isolated environment or work locally |
-| [Google Jules](https://jules.google.com/) ([Google 2026d](#ref-jules_docs)) | Cloud coding agent | Connect a repository and review the proposed changes |
+| [Google Jules](https://jules.google.com/) ([Google 2026f](#ref-jules_docs)) | Cloud coding agent | Connect a repository and review the proposed changes |
 | [Google Antigravity](https://antigravity.google/) | Agentic development platform | Coordinate coding tasks in a managed development workspace |
 | [Claude Code](https://www.anthropic.com/claude-code) | Terminal, IDE, and cloud | Work interactively or delegate work that returns a pull request |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Command line | Inspect, edit, and test the current local checkout |
@@ -76,7 +78,7 @@ The following catalog is a starting point rather than an endorsement:
 | [Warp](https://docs.warp.dev/) ([Warp 2026](#ref-warp_docs)) | Terminal app, standalone CLI, and cloud agents | Approve actions locally, or trigger cloud agents from Slack, Linear, or GitHub webhooks |
 | [OpenHands](https://docs.openhands.dev/) ([OpenHands 2026](#ref-openhands_docs)) | Browser client, managed cloud, self-hosted backend, and CLI | Run headless or hosted; self-host when code must stay on your infrastructure |
 | [Devin](https://devin.ai/) ([Cognition 2026](#ref-devin_docs)) (Cognition) | Cloud agent and desktop editor | Delegate a task to an isolated cloud machine and review the pull request (see [the harness landscape](../chapters/agent-architecture.llms.md#sec-ai-harness-landscape)) |
-| [Ollama](https://ollama.com/) ([Ollama 2026](#ref-ollama_site)) | Local model runner (not an agent) | Serve open-weight models to any of the harnesses above (see [Section 4.0.0.2](#sec-ai-ollama-agents)) |
+| [Ollama](https://ollama.com/) ([Ollama 2026](#ref-ollama_site)) | Local model runner (not an agent) | Serve open-weight models to any of the harnesses above (see [Section 1.4.0.2](#sec-ai-ollama-agents)) |
 
 Kepler is not an agent itself but an orchestration layer. It hosts agents you already use (Claude Code, Codex, Copilot, Cursor, OpenCode) rather than locking in one model, and builds on a decade of GitKraken plumbing for branches, worktrees, diffs, and merges. Where a single-agent platform handles one repo at a time, a Kepler Task can span many repos, and its Agent Graph visualizes every session, turn, tool call, and subagent live.
 
@@ -84,13 +86,13 @@ Kepler is not an agent itself but an orchestration layer. It hosts agents you al
 
 The platforms above sort into three execution models (measured 2026-09-09). The model decides where your code is copied, what the agent can reach, and how its work comes back to you.
 
-- **Hosted sandbox.** The vendor provisions an isolated machine, clones the repository into it, and returns a branch or pull request. Jules clones the repository into a virtual machine and submits a pull request after you approve its plan ([Google 2026d](#ref-jules_docs)); Cursor cloud agents clone from GitHub, GitLab, Azure DevOps, or Bitbucket, work on a separate branch, and push it back ([Cursor 2026](#ref-cursor_cloud_agents)); Kiro web tasks and Warp cloud agents follow the same shape ([Amazon Web Services 2026](#ref-kiro_docs); [Warp 2026](#ref-warp_docs)), as do the Copilot coding agent, Codex cloud tasks, Devin, and OpenHands Cloud. Nothing runs on your machine, so the questions are what the sandbox can reach and whether the vendor’s retention terms suit the repository.
-- **Local checkout.** The agent runs on your workstation against the files already there, in a terminal (Claude Code, Codex CLI, OpenCode, Aider, Gemini CLI, Warp) or inside an editor (Cursor, Cline, Kiro, Copilot in VS Code). Code stays put, and the agent inherits whatever credentials and network access your shell has, which is why [Section 19](#sec-ai-best-practices) asks for approval gates and a sandbox. Pairing one of these with Ollama keeps the model local too ([Ollama 2026](#ref-ollama_site)), at the cost of the hardware described in [running agents offline](../chapters/local-models.llms.md#sec-ai-offline).
+- **Hosted sandbox.** The vendor provisions an isolated machine, clones the repository into it, and returns a branch or pull request. Jules clones the repository into a virtual machine and submits a pull request after you approve its plan ([Google 2026f](#ref-jules_docs)); Cursor cloud agents clone from GitHub, GitLab, Azure DevOps, or Bitbucket, work on a separate branch, and push it back ([Cursor 2026](#ref-cursor_cloud_agents)); Kiro web tasks and Warp cloud agents follow the same shape ([Amazon Web Services 2026](#ref-kiro_docs); [Warp 2026](#ref-warp_docs)), as do the Copilot coding agent, Codex cloud tasks, Devin, and OpenHands Cloud. Nothing runs on your machine, so the questions are what the sandbox can reach and whether the vendor’s retention terms suit the repository.
+- **Local checkout.** The agent runs on your workstation against the files already there, in a terminal (Claude Code, Codex CLI, OpenCode, Aider, Gemini CLI, Warp) or inside an editor (Cursor, Cline, Kiro, Copilot in VS Code). Code stays put, and the agent inherits whatever credentials and network access your shell has, which is why [Section 5.2](#sec-ai-best-practices) asks for approval gates and a sandbox. Pairing one of these with Ollama keeps the model local too ([Ollama 2026](#ref-ollama_site)), at the cost of the hardware described in [running agents offline](../chapters/local-models.llms.md#sec-ai-offline).
 - **Orchestration layer.** Kepler, Kiro Crew, and the Cline Kanban surface do not add a model of their own; they run several of the agents above in parallel worktrees or sessions and present the results for review. Reach for one only once a single agent is no longer the bottleneck ([when orchestration helps](../chapters/agent-orchestration.llms.md#sec-orch-when)).
 
 Several vendors now ship all three, so the platform name alone no longer tells you where the code goes: Claude Code, Codex, Cursor, Kiro, and Warp each offer a local surface and a hosted one. Check the execution model of the specific surface you enable. The Windsurf editor is a naming trap of the same kind: `windsurf.com` now redirects to Devin Desktop, Cognition’s rebranding of that editor (measured 2026-09-09; see [the harness landscape](../chapters/agent-architecture.llms.md#sec-ai-harness-landscape)).
 
-For licensing, token-cost characteristics, and a decision table for choosing among these tools, see [the harness landscape](../chapters/agent-architecture.llms.md#sec-ai-harness-landscape); for the open-weight and fully local end of the spectrum, see [Section 4](#sec-ai-catalog-coding-agents).
+For licensing, token-cost characteristics, and a decision table for choosing among these tools, see [the harness landscape](../chapters/agent-architecture.llms.md#sec-ai-harness-landscape); for the open-weight and fully local end of the spectrum, see [Section 1.4](#sec-ai-catalog-coding-agents).
 
 Before connecting any platform, check:
 
@@ -104,9 +106,9 @@ Platform capabilities and commercial terms change quickly. Confirm current detai
 
 A separate category — named, persistent teammates with their own browser-and-shell computer, rather than a repository checkout — is reviewed in [Grok Bot and Alternatives](../chapters/grok-bot-and-alternatives.llms.md#sec-grok-bot-category). Those products do not replace the platforms above.
 
-# 4 Catalog and Comparison of Coding Agents
+## 1.4 Catalog and Comparison of Coding Agents
 
-The coding agent ecosystem encompasses a spectrum of architectures ranging from proprietary cloud-managed assistants to fully autonomous, open-weight local harnesses (measured 2026-09-01; see [Section 3](#sec-ai-coding-agent-platforms) for platform overviews). Choosing an agent architecture requires evaluating autonomy, privacy, tool integration, and hardware constraints.
+The coding agent ecosystem encompasses a spectrum of architectures ranging from proprietary cloud-managed assistants to fully autonomous, open-weight local harnesses (measured 2026-09-01; see [Section 1.3](#sec-ai-coding-agent-platforms) for platform overviews). Choosing an agent architecture requires evaluating autonomy, privacy, tool integration, and hardware constraints.
 
 #### Autonomous Open-Weight Agents: Hermes Agent
 
@@ -144,7 +146,7 @@ When deciding between cloud frontier agents and local open-weight deployments:
 2.  **Confidentiality and Compliance**: For proprietary codebases with strict regulatory constraints (HIPAA, defense, or sensitive enterprise IP), local agents powered by Ollama and Hermes Agent ensure that source code never leaves on-premises hardware (see [running agents offline](../chapters/local-models.llms.md#sec-ai-offline)).
 3.  **Cost Predictability**: Local open-weight harnesses incur fixed hardware capital expense but zero marginal token costs, making them attractive for high-volume automated test-and-repair loops.
 
-# 5 Where Current Practice Is Discussed: Reddit Communities
+## 1.5 Where Current Practice Is Discussed: Reddit Communities
 
 The practice of working with AI agents changes faster than any static page (these notes included) can track. Much of the current guidance circulates as forum discussion: tool comparisons, configuration recipes, failure reports, and launch announcements. This section catalogs the Reddit communities where that discussion concentrates, grouped by what they are for, so you know where to look when a page here has gone stale. This section covers Reddit only: vendor documentation, project issue trackers, and the papers behind a technique are cited where the chapters use them, and the forum layer had no index here until this section.
 
@@ -215,7 +217,9 @@ Table 4: General AI communities
 - **For research and trend-spotting**, follow r/LocalLLaMA, r/MachineLearning, and r/singularity, filtering the last for hype.
 - **Treat a community as a lead, not a source.** A forum thread is where a technique surfaces first; verify it against the tool’s documentation before you rely on it, in the spirit of [reviewing AI-generated work](../chapters/pr-workflow-with-agents.llms.md#sec-invalidate-ai-review).
 
-# 6 AI Agents and the Technological Singularity
+# 2 Perspectives
+
+## 2.1 AI Agents and the Technological Singularity
 
 The emergence of sophisticated [AI agents](https://en.wikipedia.org/wiki/Intelligent_agent) has prompted discussions about whether we are witnessing or approaching a [technological singularity](https://en.wikipedia.org/wiki/Technological_singularity). Understanding this concept helps contextualize the rapid evolution of AI tools and our responsibility in using them.
 
@@ -257,7 +261,7 @@ The value of AI coding agents lies in their ability to accelerate human producti
 
 For thoughtful perspectives on AI consciousness and intelligence, see Douglas Hofstadter’s reflections in [“I Thought I Was in an AI Apocalypse. Then I Started Looking Closer.”](https://www.nytimes.com/2023/07/13/opinion/ai-chatgpt-consciousness-hofstadter.html)
 
-# 7 Relative Advantages of AI and Humans
+## 2.2 Relative Advantages of AI and Humans
 
 AI coding agents and human coders have complementary strengths. Understanding these differences helps you decide when to delegate work to agents and when to handle tasks yourself.
 
@@ -308,7 +312,30 @@ World models aim to give AI systems:
 
 As these technologies mature, AI agents may become better at tasks requiring contextual understanding and creative problem-solving. This makes it even more important to develop strong supervision and validation skills now, so you can effectively work with increasingly capable AI systems.
 
-# 8 Twelve Fixes for Claude Usage Limits
+## 2.3 Andrew Ng on Learning to Code in the Age of AI
+
+[Issue \#244](https://github.com/Morrison-Lab/wai/issues/244) asked for a summary of a YouTube video, “Andrew Ng: One Skill to Stay Relevant in the Age of AI”, from the channel Stanford Online ([Stanford Online and Ng 2026](#ref-ng_one_skill_stay_relevant)). The video is an eighty-nine-second interview published on 2026-09-22, in which Andrew Ng (Adjunct Professor at Stanford University and founder of DeepLearning.AI) responds to the question: “What’s one skill professionals should start learning now if they want to stay relevant in the age of AI?”
+
+#### The core argument: everyone should learn to code
+
+Ng opens with what he acknowledges is a controversial stance: everyone should learn to code. His thesis is that a noticeable productivity gap is already widening between professionals who can build custom software and those who cannot, across all organizational roles rather than only within software engineering.
+
+#### Directing computers vs. writing syntax by hand
+
+Crucially, Ng clarifies that learning to code does not mean typing out every line of syntax manually. He notes that he rarely writes code entirely by hand himself anymore. Instead, the enduring core skill is knowing how to instruct a computer with precision, and code remains the native language through which computers are directed.
+
+In Ng’s view, AI-assisted coding transforms programming into a universal capability:
+
+- **Marketing without engineering bottlenecks:** Top marketers no longer wait in an engineering backlog for a dedicated developer to build or update a website; they build and deploy what they need directly using AI assistance.
+- **Recruiting with custom automation:** Top recruiters write automated scripts to screen and parse resumes against specific role requirements instead of manually reviewing hundreds of candidates by hand.
+
+#### Countering the advice to abandon coding
+
+A prevalent piece of executive and business advice suggests that learning to code is a waste of time because AI will automate software development away. Ng argues that this perspective has the causality backwards. Rather than making programming obsolete, AI assistance has lowered the barrier to entry enough that coding is now practical for everyone to learn. The ability to specify logic, structure data, and guide an AI coding agent to produce tailored tools amplifies individual effectiveness in every profession.
+
+# 3 Saving Tokens and Quota
+
+## 3.1 Twelve Fixes for Claude Usage Limits
 
 [Issue \#207](https://github.com/Morrison-Lab/wai/issues/207) asked for a summary of a YouTube video, “Never Hit a Claude Limit Again — 12 Fixes Ranked by How Much Window They Buy”, from the channel Hyperautomation Labs ([Hyperautomation Labs 2026](#ref-hyperautomation_claude_limits)). The video is ten and a half minutes long and was published on 2026-08-16; this summary works from its auto-generated English transcript, fetched with `yt-dlp` on 2026-09-10, so wording attributed to the presenter below may carry speech-to-text errors. The first draft of the summary was produced by the Antigravity command-line program from that transcript and then checked against it by hand.
 
@@ -347,7 +374,7 @@ The lab’s own measurement agrees with the video’s ranking. On 2026-09-09 a d
 
 Two of the fixes are not worth adopting as stated. The prompt-discipline block (fix 1) is a promotional download whose text the video withholds, and “terse answers, minimal file reading” conflicts with the lab’s review rules, which pay tokens for verification on purpose. And the MCP finding (fix 7) is one measurement on one build; re-measure it on your own setup before removing servers you rely on.
 
-# 9 Delegating Bulk Judgments with Quicksilver
+## 3.2 Delegating Bulk Judgments with Quicksilver
 
 [Issue \#247](https://github.com/Morrison-Lab/wai/issues/247) notes [Quicksilver](https://github.com/UditAkhourii/quicksilver), an open-source Claude Code skill and plugin authored by Udit Akhouri ([Akhouri 2026](#ref-akhouri_quicksilver)). Quicksilver addresses a central inefficiency in agent workflows: paying an expensive frontier model to skim hundreds of files, logs, or tickets just to determine which subset actually requires deep analysis.
 
@@ -375,34 +402,85 @@ Quicksilver is most effective when tasks can be formulated as a narrow, typed ju
 
 Quicksilver is not intended for authoring code, complex multi-step reasoning, or tasks that deterministic tools like `grep` can answer directly.
 
-# 10 Andrew Ng on Learning to Code in the Age of AI
+## 3.3 Gemini Decision 2: Probabilities Instead of Text
 
-[Issue \#244](https://github.com/Morrison-Lab/wai/issues/244) asked for a summary of a YouTube video, “Andrew Ng: One Skill to Stay Relevant in the Age of AI”, from the channel Stanford Online ([Stanford Online and Ng 2026](#ref-ng_one_skill_stay_relevant)). The video is an eighty-nine-second interview published on 2026-09-22, in which Andrew Ng (Adjunct Professor at Stanford University and founder of DeepLearning.AI) responds to the question: “What’s one skill professionals should start learning now if they want to stay relevant in the age of AI?”
+[Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)) is a Google DeepMind model that answers fixed questions about an input with probabilities instead of generated text (as of 2026-12-16). Google announced it on 2026-12-15. The first version, Gemini Decision 1, had launched about a month earlier with the Gemini Decisions API ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)). This section summarizes what the model does and asks where it could save the lab time or money.
 
-#### The core argument: everyone should learn to code
+#### What a decision model is
 
-Ng opens with what he acknowledges is a controversial stance: everyone should learn to code. His thesis is that a noticeable productivity gap is already widening between professionals who can build custom software and those who cannot, across all organizational roles rather than only within software engineering.
+A chat model reads a prompt and writes an answer. A decision model reads an input and a list of typed questions. It returns a probability for each allowed answer to each question, in one step, with no output text at all ([Google 2026a](#ref-gemini_decisions_api_docs)). The input can be text, a PDF, an image, audio, or video. One request can ask up to 1,000 questions about the same input ([Google 2026a](#ref-gemini_decisions_api_docs)).
 
-#### Directing computers vs. writing syntax by hand
+The API offers three question types (as of 2026-12-16) ([Google 2026a](#ref-gemini_decisions_api_docs)):
 
-Crucially, Ng clarifies that learning to code does not mean typing out every line of syntax manually. He notes that he rarely writes code entirely by hand himself anymore. Instead, the enduring core skill is knowing how to instruct a computer with precision, and code remains the native language through which computers are directed.
+- **Yes/no** (type `noul`): returns the probability of “yes”. Optional criteria define what counts as yes and no.
+- **Choice**: returns a probability for each of 2 to 255 named options. The probabilities sum to 1.
+- **Score**: returns a probability for each level of an ordered rubric (2 to 255 levels, 2 to 10 recommended). It also returns their probability-weighted average as the score.
 
-In Ng’s view, AI-assisted coding transforms programming into a universal capability:
+Every answer also carries a confidence value. The context window is 262,144 tokens. The input and all the questions share it ([Google 2026a](#ref-gemini_decisions_api_docs)). The same kind of tool already appears in this chapter. Quicksilver ([Section 3.2](#sec-ai-quicksilver)) routes bulk yes/no, label, and score judgments to a decision model from another vendor.
 
-- **Marketing without engineering bottlenecks:** Top marketers no longer wait in an engineering backlog for a dedicated developer to build or update a website; they build and deploy what they need directly using AI assistance.
-- **Recruiting with custom automation:** Top recruiters write automated scripts to screen and parse resumes against specific role requirements instead of manually reviewing hundreds of candidates by hand.
+#### What changed in version 2
 
-#### Countering the advice to abandon coding
+Google’s announcement makes these claims ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)):
 
-A prevalent piece of executive and business advice suggests that learning to code is a waste of time because AI will automate software development away. Ng argues that this perspective has the causality backwards. Rather than making programming obsolete, AI assistance has lowered the barrier to entry enough that coding is now practical for everyone to learn. The ability to specify logic, structure data, and guide an AI coding agent to produce tailored tools amplifies individual effectiveness in every profession.
+- **Accuracy**: Decision 2 ties for first place on the [Artificial Analysis Decision Index](https://artificialanalysis.ai/methodology/decision-index) with a score of 79. That is 13 points above Decision 1. The largest gains are reported on multi-step reasoning, long inputs, rubric scoring, multilingual inputs, and images, audio, and video.
+- **Speed**: a request takes 120 to 170 milliseconds end to end. That is faster than Decision 1.
+- **Price**: input costs \$0.10 per million tokens, unchanged from Decision 1. Output is free. The shared input is billed once per request, however many questions are asked about it.
 
-# 11 When to use a coding agent
+The Decision Index is run by Artificial Analysis, not by Google. It is a weighted average of six evaluations in five areas ([Artificial Analysis 2026](#ref-aa_decision_index_methodology)):
+
+- document extraction and judgment (two evaluations);
+- tool calling;
+- factual knowledge;
+- multiple-choice reasoning;
+- whether an answer survives reordering or rewording of its options.
+
+Each correctness evaluation scores whether the chosen answer is right and how much probability the model put on it ([Artificial Analysis 2026](#ref-aa_decision_index_methodology)). Generative models are scored on the same index, so it does compare Decision 2 with chat models. The benchmark table in the announcement is an image. We have not checked the other scores in it, and we have not reproduced any of them.
+
+One change matters for anyone already using Decision 1. Decision 1’s yes/no probabilities never went below 0.01 or above 0.99. Decision 2’s can reach 0 and 1. A threshold tuned on version 1 therefore has to be re-tuned on version 2 ([Google 2026a](#ref-gemini_decisions_api_docs)).
+
+#### How it is accessed
+
+Access routes (as of 2026-12-16):
+
+- **Google AI Studio**: the Gemini Decisions API, with a free tier for prototyping ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)). The Python call is `client.decisions.create()` in the `google-genai` SDK, version 3.2 or later ([Google 2026a](#ref-gemini_decisions_api_docs)).
+- **Google Cloud**: a public preview in Gemini for business ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)).
+- **Third-party tools**: the announcement lists OpenRouter, OpenCode, and several agent frameworks as supporting the model ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)).
+
+The batch API and context caching are not supported ([Google 2026a](#ref-gemini_decisions_api_docs)). [Managing Gemini API spend](../chapters/agent-customization.llms.md#sec-ai-gemini-spend-management) covers spend caps for Gemini API projects.
+
+The free tier comes with a data-use condition. The Gemini API terms effective 2026-03-23, current when this was written (as of 2026-12-16), say three things about free-tier use ([Google 2026c](#ref-gemini_api_terms)):
+
+- Google may use inputs and outputs to improve its products.
+- Human reviewers may read them.
+- Users should not send sensitive, confidential, or personal information.
+
+Google does not use paid-tier prompts or responses to improve its products ([Google 2026c](#ref-gemini_api_terms)). Terms change, so read the [current terms](https://ai.google.dev/gemini-api/terms) before sending any lab data. Anything from a restricted dataset or a student record stays off the free tier. It stays off this API entirely unless the API is approved for that data.
+
+#### Useful to us? Yes, as a cheap filter in front of the models we already use
+
+Decision 2 does not write code or prose, so it does not replace a coding agent. Its value is in small yes/no and label judgments. Agents currently spend frontier-model tokens on many of those. Four places in our workflow fit that shape:
+
+- **Agent hooks that can only warn today.** Several of the lab’s agent hooks only print a warning. The question they ask has no keyword test, for example: “is this reply offering to do work the agent was already allowed to do?” or “is this hedge about something the agent could have checked?” A yes/no call with a written criterion returns in about 150 milliseconds. It could answer that kind of question well enough to block on high confidence and warn otherwise. The answer is still a model’s judgment, not a deterministic check. Setting the threshold would need a labeled sample of past cases before the hook gated anything.
+- **Backlog and review triage.** Each of these is a closed-label question asked many times over shared text: assigning a priority label to an open issue, checking whether a later commit addressed a review comment, and flagging likely duplicate issues. Asking all of them about one issue thread in one request bills the thread once.
+- **Model routing.** Choosing which model or agent should take a task is a choice question with a handful of options. The announcement names agent routing and tool selection as a use case ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)).
+- **Research screening.** Screening abstracts for a systematic review is rubric scoring over many documents. So is coding free-text survey responses against a codebook. Calibrated probabilities make it easy to send only the uncertain middle to a human reviewer. As with any automated screening, people must first score a validation sample.
+
+Two uses look like fits and are not:
+
+- **Grading student work.** Rubric scoring is what the model does. But student submissions are education records under FERPA, and they cannot go to the free tier. Any graded use would need a university-approved account and agreement from the course instructor.
+- **Checks a script can decide.** Whether a file exists, a link resolves, or a PR is merged are questions for a script, not for any model.
+
+A first trial needs only free-tier calls and an afternoon of hand labeling. Pick one warn-only hook and collect its past firings. Label them by hand. Then compare the model’s probabilities with the labels, sending only already-public text.
+
+# 4 Working with Coding Agents
+
+## 4.1 When to use a coding agent
 
 Coding agent sessions are currently[^1] considered “premium requests”, which are limited resources; see <https://github.com/features/copilot/plans> for details. So, use coding agents sparingly. Use them for complex changes that would be difficult or time-consuming for you to complete by hand. Coding agents also take time to get configured for work, every time you make a request. See <https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment#preinstalling-tools-or-dependencies-in-copilots-environment> for ways to reduce that startup time, but it will never be 0. If you can complete the task faster than the coding agent can, you should probably do it yourself. For example, when you have errors in the spell-check or lint workflows, you can often fix them faster than Copilot can. Similarly, when reviewing Copilot’s PRs, you can often make direct changes to the branch faster than you could write clear review comments and get Copilot to address them.
 
 Also, the less we practice, the weaker our skills get, and the harder it is for us to supervise the agents and make sure they are actually doing what we want them to do, the way we want them to do it. You should exercise your own coding skills regularly, just like you would for any other skill you want to maintain.
 
-# 12 Deep Research Modes
+## 4.2 Deep Research Modes
 
 Every major assistant now ships a “deep research” mode: a long-running agent that plans a search strategy, runs dozens of queries, reads the results, and writes a cited report (measured 2026-09-09). These modes sit between a single web search and a coding agent. They do not edit files or run your code, but they read far more sources per question than a chat turn does, and they hand back something closer to a literature memo than an answer.
 
@@ -426,11 +504,11 @@ The Claude API has no Research endpoint. What it exposes is the [web search tool
 
 #### Gemini Deep Research
 
-[Deep Research in the Gemini app](https://support.google.com/gemini/answer/15719111) ([Google 2026e](#ref-gemini_deep_research_help)) searches Google by default, and you can add Gmail, Drive, uploaded files, and NotebookLM notebooks as sources. A report “usually takes about 5-10 minutes to generate”, longer for complex topics. The report can be exported to Google Docs or turned into an Audio Overview. All users can run reports; Google AI Pro and Ultra subscribers can generate them with the Pro model, and Ultra reports may include charts, diagrams, and interactive simulators.
+[Deep Research in the Gemini app](https://support.google.com/gemini/answer/15719111) ([Google 2026g](#ref-gemini_deep_research_help)) searches Google by default, and you can add Gmail, Drive, uploaded files, and NotebookLM notebooks as sources. A report “usually takes about 5-10 minutes to generate”, longer for complex topics. The report can be exported to Google Docs or turned into an Audio Overview. All users can run reports; Google AI Pro and Ultra subscribers can generate them with the Pro model, and Ultra reports may include charts, diagrams, and interactive simulators.
 
-Limits are compute-based rather than a per-report count ([Google 2026b](#ref-gemini_apps_limits)): the allowance refreshes every 5 hours up to a weekly cap, with AI Plus at 2x the free allowance, AI Pro at 4x, and AI Ultra at 5x or 20x the Pro allowance depending on the subscription. Deep Research is listed as available on every tier, but the same page notes that for accounts without a paid plan compute-heavy features like Deep Research “may be unavailable during periods of high demand”.
+Limits are compute-based rather than a per-report count ([Google 2026d](#ref-gemini_apps_limits)): the allowance refreshes every 5 hours up to a weekly cap, with AI Plus at 2x the free allowance, AI Pro at 4x, and AI Ultra at 5x or 20x the Pro allowance depending on the subscription. Deep Research is listed as available on every tier, but the same page notes that for accounts without a paid plan compute-heavy features like Deep Research “may be unavailable during periods of high demand”.
 
-Google is the one vendor here that sells the app feature and the API feature under the same name. The [Gemini Deep Research agent](https://ai.google.dev/gemini-api/docs/deep-research) ([Google 2026c](#ref-gemini_deep_research_api)) runs only through the Interactions API, must be launched with `background=true`, and ships as two agents: `deep-research-preview-04-2026` and `deep-research-max-preview-04-2026`. The Max variant, built on Gemini 3.1 Pro, is positioned for exhaustive batch work such as a nightly job that writes due-diligence reports ([Google 2026a](#ref-gemini_deep_research_max)). By default the agent gets Google Search, URL context, and code execution; it accepts documents as input and can call remote MCP servers. A run is capped at 60 minutes, and the docs estimate \$1-3 per standard task and \$3-7 per Max task.
+Google is the one vendor here that sells the app feature and the API feature under the same name. The [Gemini Deep Research agent](https://ai.google.dev/gemini-api/docs/deep-research) ([Google 2026e](#ref-gemini_deep_research_api)) runs only through the Interactions API, must be launched with `background=true`, and ships as two agents: `deep-research-preview-04-2026` and `deep-research-max-preview-04-2026`. The Max variant, built on Gemini 3.1 Pro, is positioned for exhaustive batch work such as a nightly job that writes due-diligence reports ([Google 2026b](#ref-gemini_deep_research_max)). By default the agent gets Google Search, URL context, and code execution; it accepts documents as input and can call remote MCP servers. A run is capped at 60 minutes, and the docs estimate \$1-3 per standard task and \$3-7 per Max task.
 
 #### ChatGPT deep research
 
@@ -468,18 +546,18 @@ The API equivalent is the [`sonar-deep-research`](https://docs.perplexity.ai/doc
 
 #### Useful to us?
 
-Yes, for a specific slice of work, and no as a substitute for the agents in [Section 4](#sec-ai-catalog-coding-agents).
+Yes, for a specific slice of work, and no as a substitute for the agents in [Section 1.4](#sec-ai-catalog-coding-agents).
 
 Reach for a research mode when the question is about the world rather than about your repository: a literature scan before a grant section, a comparison of vendors or packages you have not yet chosen between, or a check on what a regulator or funding agency currently requires. The modes read many more pages than a coding agent will in one turn, they hand back citations you can audit, and several export straight into the document formats we already draft in (see [collaborative workspaces](../chapters/grok-bot-and-alternatives.llms.md#sec-ai-collaborative-workspaces) for the workspace side). Researcher is the odd one out: its value is reading your own institution’s email and files, which none of the others can see, and that is also why its output stays inside the Microsoft 365 boundary.
 
-Reach for a coding agent with web search instead when the answer must touch the code: a dependency upgrade that needs the changelog read *and* applied, a CI failure whose fix lives in a vendor’s docs, or anything where the deliverable is a diff rather than a memo. [Section 11](#sec-ai-when-to-use) covers that decision in general. A coding agent can also chain research and action in one run, whereas every research mode above stops at the report.
+Reach for a coding agent with web search instead when the answer must touch the code: a dependency upgrade that needs the changelog read *and* applied, a CI failure whose fix lives in a vendor’s docs, or anything where the deliverable is a diff rather than a memo. [Section 4.1](#sec-ai-when-to-use) covers that decision in general. A coding agent can also chain research and action in one run, whereas every research mode above stops at the report.
 
 Two cautions carry across all five:
 
 - **The limits are the product.** Monthly caps of 25 (Copilot) or compute pools that refresh every 5 hours (Gemini) mean a research mode is not a tool to leave running in a loop. For batch or scheduled research, use the API routes, and budget them like any other agent spend ([spend management](../chapters/agent-customization.llms.md#sec-ai-gemini-spend-management)).
 - **A cited report is not a verified one.** Every mode cites, and none checks that the cited page supports the sentence. Spot-check the citations you intend to reuse before they reach a manuscript, exactly as the fact-check rules in this manual require of any AI-drafted prose.
 
-# 13 How to Work with Coding Agents
+## 4.3 How to Work with Coding Agents
 
 Coding agents can be accessed through several interfaces, each with different trade-offs for task size, feedback speed, and collaboration style.
 
@@ -573,7 +651,7 @@ For more details and community discussion about this limitation, see:
 
 For detailed instructions, see [GitHub Copilot coding agent documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent).
 
-# 14 Useful Prompt Formats
+## 4.4 Useful Prompt Formats
 
 When working with coding agents, using clear and specific prompts helps achieve better results. Here are some useful prompt formats that you can use when requesting assistance from coding agents:
 
@@ -628,7 +706,9 @@ When working with coding agents, using clear and specific prompts helps achieve 
 - **Set boundaries**: Specify what should or shouldn’t change
 - **Request validation**: Ask the agent to test or verify its changes when appropriate
 
-# 15 Editing with `.docx` files
+## 4.5 Editing with `.docx` files
+
+#### Round-Trip Editing Through Word
 
 GitHub Copilot coding agents can read Microsoft Word (`.docx`) files, including tracked changes and comments. This enables a hybrid editing workflow where:
 
@@ -663,7 +743,7 @@ When opening DOCX files generated by Quarto (including this site), Microsoft Wor
 
 This one-time step ensures that when collaborators open the file, they won’t see the “Document 1” warning and can immediately add comments and track changes without issues.
 
-# 16 Copilot Instructions for this Repository
+## 4.6 Copilot Instructions for this Repository
 
 A `.github/copilot-instructions.md` file contains repository-specific instructions and guidelines for GitHub Copilot coding agents. This file helps ensure that AI-generated contributions follow the project’s formatting standards, coding conventions, and documentation practices.
 
@@ -680,7 +760,7 @@ By having these instructions in `.github/copilot-instructions.md`, you ensure th
 
 See this repository’s own [`.github/copilot-instructions.md`](https://github.com/Morrison-Lab/wai/blob/main/.github/copilot-instructions.md) for a working example.
 
-# 17 Addressing Failing GitHub Actions Workflows
+## 4.7 Addressing Failing GitHub Actions Workflows
 
 When GitHub Actions workflows fail, you can use Copilot to help diagnose and fix the issues. However, it’s important to use the right prompts depending on whether the problem is in your code or in the workflow configuration itself.
 
@@ -726,9 +806,9 @@ When GitHub Actions workflows fail, you can use Copilot to help diagnose and fix
 > 3.  **Check** that no new secret access or command execution has been added
 > 4.  **Test** in a safe environment if possible
 >
-> See [Section 19](#sec-ai-best-practices) for more details on workflow file security.
+> See [Section 5.2](#sec-ai-best-practices) for more details on workflow file security.
 
-**When to do it yourself:** Workflow syntax errors and configuration issues are often faster to fix manually than with Copilot, especially if you’re familiar with GitHub Actions. See [Section 11](#sec-ai-when-to-use) for more guidance.
+**When to do it yourself:** Workflow syntax errors and configuration issues are often faster to fix manually than with Copilot, especially if you’re familiar with GitHub Actions. See [Section 4.1](#sec-ai-when-to-use) for more guidance.
 
 #### Scenario 3: Uncertain Which Scenario Applies
 
@@ -758,13 +838,17 @@ When GitHub Actions workflows fail, you can use Copilot to help diagnose and fix
 #### Additional Resources
 
 - See the [UCD-SERG Lab Manual’s continuous integration chapter](https://ucd-serg.github.io/lab-manual/continuous-integration.html) for setting up GitHub Actions workflows
-- See [Section 19](#sec-ai-best-practices) and [Section 18](#sec-ai-benefits-hazards) for security considerations with workflow files
-- See [Section 11](#sec-ai-when-to-use) for guidance on when to use Copilot vs. fixing issues yourself
+- See [Section 5.2](#sec-ai-best-practices) and [Section 5.1](#sec-ai-benefits-hazards) for security considerations with workflow files
+- See [Section 4.1](#sec-ai-when-to-use) for guidance on when to use Copilot vs. fixing issues yourself
 - See the [GitHub Actions documentation](https://docs.github.com/en/actions) for workflow syntax and troubleshooting
 
-# 18 Benefits and Hazards
+# 5 Safety and Maturity
+
+## 5.1 Benefits and Hazards
 
 Coding agents are powerful programs that can work autonomously. They create pull requests that propose changes to the code in our repositories, potentially including their own configuration files and our automated workflows. They can work powerfully on our behalf, but they require careful oversight and control to ensure they serve our interests and that we understand the consequences of their actions.
+
+#### Benefits
 
 Coding agents offer several advantages:
 
@@ -779,6 +863,8 @@ Coding agents offer several advantages:
 - **Accelerated development**: Coding agents can help you write boilerplate code, refactor existing code, and implement common patterns more quickly
 
 - **Learning opportunities**: Coding agents can suggest approaches or techniques you may not have considered, helping you expand your coding knowledge
+
+#### Hazards
 
 However, coding agents also come with significant hazards:
 
@@ -813,7 +899,7 @@ However, coding agents also come with significant hazards:
 
 [Agents](https://en.wikipedia.org/wiki/Agent_(The_Matrix))
 
-# 19 Best Practices for Safe and Successful Use
+## 5.2 Best Practices for Safe and Successful Use
 
 To work with coding agents safely and successfully:
 
@@ -851,7 +937,7 @@ When using coding agents, work interactively with the AI suggestions: review, mo
 
 Remember: AI tools are assistants, not replacements for your expertise and judgment. The quality and correctness of your work remains your responsibility.
 
-# 20 Citadel and Levels of Claude Code Use
+## 5.3 Citadel and Levels of Claude Code Use
 
 Every lab that uses a coding agent for more than one-off edits eventually builds something around it: instruction files, then skills, then hooks, then scripts that watch pull requests. [Customizing an Agent](../chapters/agent-customization.llms.md#sec-ai-customization) maps those mechanisms one at a time. This section looks at the question from the other end: what does a *complete* layer look like when someone builds one deliberately, and how much of it does the lab actually need?
 
@@ -895,7 +981,7 @@ The part of Citadel most relevant to the lab’s own practice is how much of its
 - **A spawned judge**: a read-only `policy-enforcer` subagent that receives a proposed hard-to-reverse action and returns a structured allow-or-block verdict, with the most severe rule tier always blocking.
 - **Signed telemetry**: every event and artifact record carries a content hash, optionally an `HMAC` signature, and lineage fields linking runs, agents, and tasks.
 
-Verification reports one of four outcomes: passed, failed, blocked, or unknown. Missing evidence is never promoted to success. That is the same instinct as the first rule in [Section 19](#sec-ai-best-practices), never to assume an agent’s output is correct: an unknown that reads as a pass is worse than a failure you can see.
+Verification reports one of four outcomes: passed, failed, blocked, or unknown. Missing evidence is never promoted to success. That is the same instinct as the first rule in [Section 5.2](#sec-ai-best-practices), never to assume an agent’s output is correct: an unknown that reads as a pass is worse than a failure you can see.
 
 The project’s threat model ([Gammon 2026c](#ref-citadel_threat_model)) is equally plain about what it does not do. Citadel runs with whatever permissions the host runtime has; it is not a sandbox, it does not make an untrusted repository safe to run, and it does not claim to stop prompt injection. Its README says it “does not replace `CLAUDE.md`, `AGENTS.md`, branch protection, or human review” ([Gammon 2026d](#ref-citadel_repo)).
 
@@ -933,7 +1019,7 @@ So the next rung, if the lab wants it, is not more skills. Concretely it would t
 
 None of that requires adopting Citadel. Installing it would add 2,031 files of plugin, four state directories to every repository it manages, and a single-maintainer dependency, in exchange for machinery the lab has mostly rebuilt in its own idiom. The more useful reading of Citadel is as a reference design: a worked answer to what each rung of the ladder costs and what state it needs, written by someone who then measured whether it helped and published the answer either way.
 
-# 21 Firewall and Network Configuration
+## 5.4 Firewall and Network Configuration
 
 Coding agents require specific network access to function properly. If a coding agent is running behind a corporate firewall or on a restricted network, you may need to configure allowlists to enable coding agent functionality.
 
@@ -1059,6 +1145,8 @@ Anthropic. 2026c. *Web Search Tool*. Documentation. <https://platform.claude.com
 
 Anthropic. 2026d. *When Should i Use Web Search, Extended Thinking, and Research?* Help Center. <https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research>.
 
+Artificial Analysis. 2026. *Artificial Analysis Decision Index Benchmarking Methodology*. Methodology page. <https://artificialanalysis.ai/methodology/decision-index>.
+
 Asimov, Isaac. 1950. *I, Robot*. Novel; Gnome Press. <https://search.library.ucdavis.edu/permalink/01UCD_INST/9fle3i/alma990000226350403126>.
 
 *Battlestar Galactica*. 2004. Television Series. <https://en.wikipedia.org/wiki/Battlestar_Galactica_(2004_TV_series)>.
@@ -1087,15 +1175,19 @@ GitHub. 2026a. *Customizing or Disabling the Firewall for GitHub Copilot Coding 
 
 GitHub. 2026b. *What Is GitHub Pages?* Documentation. <https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages>.
 
-Google. 2026a. *Deep Research Max: A Step Change for Autonomous Research Agents*. The Keyword (blog). <https://blog.google/innovation-and-ai/models-and-research/gemini-models/next-generation-gemini-deep-research/>.
+Google. 2026a. *Decisions API*. Google AI Studio documentation. <https://aistudio.google.com/docs/decisions-api>.
 
-Google. 2026b. *Gemini Apps Limits and Upgrades for Google AI Subscribers*. Gemini Apps Help. <https://support.google.com/gemini/answer/16275805>.
+Google. 2026b. *Deep Research Max: A Step Change for Autonomous Research Agents*. The Keyword (blog). <https://blog.google/innovation-and-ai/models-and-research/gemini-models/next-generation-gemini-deep-research/>.
 
-Google. 2026c. *Gemini Deep Research Agent*. Gemini API documentation. <https://ai.google.dev/gemini-api/docs/deep-research>.
+Google. 2026c. *Gemini API Additional Terms of Service*. Terms of service. <https://ai.google.dev/gemini-api/terms>.
 
-Google. 2026d. *Getting Started with Jules*. Documentation. <https://jules.google.com/docs/>.
+Google. 2026d. *Gemini Apps Limits and Upgrades for Google AI Subscribers*. Gemini Apps Help. <https://support.google.com/gemini/answer/16275805>.
 
-Google. 2026e. *Use Deep Research in Gemini Apps*. Gemini Apps Help. <https://support.google.com/gemini/answer/15719111>.
+Google. 2026e. *Gemini Deep Research Agent*. Gemini API documentation. <https://ai.google.dev/gemini-api/docs/deep-research>.
+
+Google. 2026f. *Getting Started with Jules*. Documentation. <https://jules.google.com/docs/>.
+
+Google. 2026g. *Use Deep Research in Gemini Apps*. Gemini Apps Help. <https://support.google.com/gemini/answer/15719111>.
 
 Herbert, Frank. 1965. *Dune*. Novel; Chilton Books. <https://en.wikipedia.org/wiki/Organizations_of_the_Dune_universe#Thinking_machines>.
 
@@ -1144,6 +1236,8 @@ Stanford Online, and Andrew Ng. 2026. *Andrew Ng: One Skill to Stay Relevant in 
 Warp. 2026. *Getting Started with Warp*. Documentation. <https://docs.warp.dev/>.
 
 Wikipedia contributors. 2026. *Wikipedia:about*. Wikipedia. <https://en.wikipedia.org/wiki/Wikipedia:About>.
+
+Yu, Felix, and Sarah McCarthy. 2026. *Gemini Decision 2*. Google blog post. <https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/>.
 
 Back to top
 
