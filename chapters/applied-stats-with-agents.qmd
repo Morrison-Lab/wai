@@ -41,7 +41,7 @@ Some examples of that kind of mistake in R:
 - letting `lm()` or `glm()` drop every row with a missing value in a variable the model uses,
   so the model is fit to a different sample than the one described in the methods
 - describing `t.test()` output as a Student's t-test,
-  when `t.test()` defaults to `var.equal = FALSE`, which is Welch's test
+  when `t.test()` defaults to `var.equal = FALSE`, which gives the Welch test
 
 None of these stops with an error or a warning.
 Some show up in the printed output,
@@ -118,7 +118,7 @@ your value as a statistician lies in the parts it cannot supply:
 
 An agent answers the question you asked,
 even when that question does not fit the study.
-The agent cannot tell that a dataset has a structure nobody mentioned to it.
+The agent may not notice a structure in the data that nobody mentioned to it.
 Writing code is a skill you can now delegate in part;
 understanding the study is not.
 
