@@ -127,9 +127,10 @@ The batch API and context caching are not supported
 covers spend caps for Gemini API projects.
 
 The free tier comes with a data-use condition.
-The Gemini API terms in force when this was written
+The Gemini API terms effective 2026-03-23,
+current when this was written (as of 2026-12-16),
 say three things about free-tier use
-[@gemini_api_terms_2025]:
+[@gemini_api_terms]:
 
 - Google may use inputs and outputs to improve its products.
 - Human reviewers may read them.
@@ -137,7 +138,10 @@ say three things about free-tier use
 
 Google does not use paid-tier prompts or responses
 to improve its products
-[@gemini_api_terms_2025].
+[@gemini_api_terms].
+Terms change,
+so read the [current terms](https://ai.google.dev/gemini-api/terms)
+before sending any lab data.
 Anything from a restricted dataset or a student record
 stays off the free tier.
 It stays off this API entirely
