@@ -1,3 +1,8 @@
+<!--
+Vendored from https://github.com/Morrison-Lab/ai-config/blob/4ddf28199ffbb1237efce92637887acca1047e70/shared/workflow/prompt-formats.md
+Do not edit by hand; refresh with scripts/vendor-ai-config-fragments.py
+-->
+
 When working with coding agents,
 using clear and specific prompts helps achieve better results.
 Here are some useful prompt formats that you can use when requesting assistance from coding agents:

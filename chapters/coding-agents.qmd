@@ -79,7 +79,7 @@ to [help you code](https://en.wikipedia.org/wiki/AI-assisted_software_developmen
 
 ## Useful Prompt Formats
 
-{{< include ../shared/prompt-formats.md >}}
+{{< include ../shared/workflow/prompt-formats.md >}}
 
 ## Editing with `.docx` files
 
