@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-16 08:19:47 (PST)
+Last modified: 2026-12-21 21:22:00 (PST)
 
 This chapter collects notes on language models applied to mathematical and statistical reasoning, which is the part of an AI assistant’s work a statistics lab leans on most when a derivation, a proof step, or a numerical check is at stake.
 
