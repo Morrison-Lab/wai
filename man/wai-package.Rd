@@ -6,7 +6,7 @@
 \alias{wai-package}
 \title{wai: Working with AI}
 \description{
-UCD-SERG lab notes on working responsibly and effectively with AI coding assistants, published as a Quarto website. Includes support for multiple output formats including HTML, DOCX, RevealJS slides, and PDF handouts.
+Morrison Lab notes on working responsibly and effectively with AI coding assistants, published as a Quarto website. Includes support for multiple output formats including HTML, DOCX, RevealJS slides, and PDF handouts.
 }
 \seealso{
 Useful links:

@@ -4,9 +4,13 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`wai` (Working with AI) is a UCD-SERG lab [Quarto](https://quarto.org/) website collecting the lab's notes on working responsibly and effectively with AI coding assistants --- policies, coding agents, and the pull-request workflow. It was migrated out of the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/)'s "Working with AI" chapter, and is built from the [`qwt` (Quarto Website Template)](https://github.com/Morrison-Lab/qwt). Published at <https://Morrison-Lab.github.io/wai/>.
+`wai` (Working with AI) is a Morrison Lab [Quarto](https://quarto.org/) website collecting the lab's notes on working responsibly and effectively with AI coding assistants --- policies, coding agents, and the pull-request workflow. It was migrated out of the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/)'s "Working with AI" chapter, and is built from the [`qwt` (Quarto Website Template)](https://github.com/Morrison-Lab/qwt). Published at <https://Morrison-Lab.github.io/wai/>.
 
-Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/) (source: <https://github.com/UCD-SERG/lab-manual>).
+Write for lab members first, then for anyone setting up agents to work on research code.
+This site explains practice to people; [`ai-config`](https://github.com/Morrison-Lab/ai-config) holds the rules that agents load.
+Text that both need is written once and vendored: the `shared/workflow/` fragments are written in ai-config and copied here (see "Vendored ai-config fragments" below), while `shared/prompt-formats.md` and `shared/copilot-review-before-human.md` are written here and copied into ai-config.
+
+Authoritative style guides: [psw](https://morrison-lab.github.io/psw/) for prose, [psc](https://morrison-lab.github.io/psc/) for code, and the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/) for collaboration.
 
 ## Repository layout
 
