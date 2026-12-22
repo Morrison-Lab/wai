@@ -1,0 +1,28 @@
+# Settings for gha's content-checks.yml, which runs every bundled diff-scoped
+# content check in one job (gha#1848; reference page:
+# https://morrison-lab.github.io/gha/reference/content-checks.html).
+# The checks this repository already runs through its own caller workflows
+# are off here, so none runs twice; the bundle runs the rest, and any check
+# gha adds later, with no change to this repository (gha#2440).
+defaults:
+  # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
+  # shared/workflow/ holds vendored copies of ai-config fragments.
+  paths-ignore: '_extensions/**,**/outtakes/**,macros/**,shared/workflow/**'
+  # This repository keeps the shared macros in macros/, not latex-macros/.
+  macros-file: 'macros/macros.qmd'
+checks:
+  check-equation-labels: false
+  check-heading-siblings: false
+  check-local-macros:
+    library: 'macros/macros.qmd'
+  check-mixed-macro-forms:
+    forms-file: 'macros/data/equivalent-forms.csv'
+  # This check has no paths-ignore, so its globs leave out the vendored
+  # fragments.
+  check-removed-content:
+    globs: '*.qmd *.md :(exclude)shared/workflow'
+  check-result-titles: false
+  # That record is for course notes (gha#2509); this site is lab guidance.
+  check-sources-record: false
+  check-submodule-includes:
+    allow-submodules: 'macros'
