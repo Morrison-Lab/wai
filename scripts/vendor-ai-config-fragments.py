@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vendor the ai-config fragments that chapters/pr-workflow-with-agents.qmd includes.
+"""Vendor the ai-config fragments that this site's chapters include.
 
 The lab's machine-facing workflow rules live in Morrison-Lab/ai-config. This
 site includes several of that repo's ``shared/workflow`` fragments as chapter
@@ -12,8 +12,13 @@ Run this script from the repository root to refresh the copies from ai-config's
 
     python3 scripts/vendor-ai-config-fragments.py
 
-The set of fragments is read from the chapter's own ``{{< include >}}`` lines,
-so adding or dropping an include is the only edit needed. Each copy gets a
+Name one or more fragments to refresh only those::
+
+    python3 scripts/vendor-ai-config-fragments.py ardi.md claim-pr.md
+
+The set of fragments is read from the ``{{< include >}}`` lines of every page
+under ``chapters/``, so adding or dropping an include is the only edit needed.
+A named fragment must be one that a page includes. Each copy gets a
 provenance header naming the upstream path and commit, and three rewrites are
 applied to its prose (never to code spans or fenced blocks):
 
@@ -28,6 +33,7 @@ applied to its prose (never to code spans or fenced blocks):
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import posixpath
@@ -39,10 +45,11 @@ from pathlib import Path
 
 REPO = "Morrison-Lab/ai-config"
 BRANCH = "main"
-CHAPTER = Path("chapters/pr-workflow-with-agents.qmd")
+API_HOST = "api.github.com"
+CHAPTERS = Path("chapters")
 DEST = Path("shared/workflow")
 
-# `{{< include ../shared/workflow/<name>.md >}}` in the chapter.
+# `{{< include ../shared/workflow/<name>.md >}}` in a chapter.
 INCLUDE = re.compile(r"\{\{<\s*include\s+\.\./shared/workflow/([\w.-]+\.md)\s*>\}\}")
 # A Markdown link target that is neither absolute, an anchor, nor a mailto,
 # with an optional "title" after it.
@@ -70,25 +77,43 @@ ASCII_PUNCTUATION = {
 
 
 def fetch(url: str) -> bytes:
-    """Fetch a URL, sending GITHUB_TOKEN when set to lift the anonymous rate limit."""
+    """Fetch a URL, sending GITHUB_TOKEN to the API only, to lift its anonymous rate limit.
+
+    raw.githubusercontent.com serves these public files without a token, and
+    answers 404 when it does not accept the token it is sent (issue #334).
+    """
     request = urllib.request.Request(url)
     token = os.environ.get("GITHUB_TOKEN")
-    if token:
+    if token and request.host == API_HOST:
         request.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 
 
 def head_commit() -> str:
-    api = f"https://api.github.com/repos/{REPO}/commits/{BRANCH}"
+    api = f"https://{API_HOST}/repos/{REPO}/commits/{BRANCH}"
     return json.loads(fetch(api))["sha"]
 
 
 def fragments() -> list[str]:
-    names = INCLUDE.findall(CHAPTER.read_text(encoding="utf-8"))
+    """List the upstream paths of the fragments that any chapter includes."""
+    names = {
+        name
+        for page in CHAPTERS.rglob("*.qmd")
+        for name in INCLUDE.findall(page.read_text(encoding="utf-8"))
+    }
     if not names:
-        sys.exit(f"no shared/workflow includes found in {CHAPTER}")
-    return [f"shared/workflow/{name}" for name in names]
+        sys.exit(f"no shared/workflow includes found under {CHAPTERS}/")
+    return [f"shared/workflow/{name}" for name in sorted(names)]
+
+
+def select(included: list[str], names: list[str]) -> list[str]:
+    """Narrow the included fragments to ``names``, or keep them all when it is empty."""
+    wanted = {f"shared/workflow/{name}" for name in names}
+    unknown = sorted(wanted.difference(included))
+    if unknown:
+        sys.exit(f"no page under {CHAPTERS}/ includes: {', '.join(unknown)}")
+    return [path for path in included if not names or path in wanted]
 
 
 def map_prose(text: str, transform: Callable[[str], str]) -> str:
@@ -163,9 +188,12 @@ def header(source_path: str, commit: str) -> str:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.partition("\n")[0])
+    parser.add_argument("names", nargs="*", metavar="fragment.md", help="refresh only these")
+    selected = select(fragments(), parser.parse_args().names)
     commit = head_commit()
     DEST.mkdir(parents=True, exist_ok=True)
-    for source_path in fragments():
+    for source_path in selected:
         raw = f"https://raw.githubusercontent.com/{REPO}/{commit}/{source_path}"
         text = fetch(raw).decode("utf-8")
         text = map_prose(text, lambda prose: absolutize(prose, source_path, commit))
