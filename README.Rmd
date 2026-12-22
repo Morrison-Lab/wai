@@ -18,15 +18,22 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 <!-- badges: end -->
 
-UCD-SERG lab notes on working responsibly and effectively with AI coding
+Morrison Lab notes on working responsibly and effectively with AI coding
 assistants: what they are, how to use them, and the policies lab members
-follow. The notes are published as a [Quarto](https://quarto.org/) website at
+follow. They are written first for lab members, and then for anyone setting up
+AI agents to work on research code.
+The notes are published as a [Quarto](https://quarto.org/) website at
 <https://Morrison-Lab.github.io/wai/>.
 
 The content was migrated out of the "Working with AI" chapter of the
-[UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/), which had grown
-large enough to deserve a dedicated site. For the lab's broader coding,
-reproducibility, and collaboration conventions, see the lab manual itself.
+[UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/).
+That chapter had grown large enough to deserve a dedicated site.
+The home page's
+[Where things live](https://Morrison-Lab.github.io/wai/#sec-where-things-live)
+section says how this site differs from the lab's agent rules
+([`ai-config`](https://github.com/Morrison-Lab/ai-config)) and its guides to
+[scientific computing](https://morrison-lab.github.io/psc/) and
+[scientific writing](https://morrison-lab.github.io/psw/).
 
 > **Technology in rapid evolution.** As of early 2026, AI coding-assistant
 > technology is changing extremely rapidly, and we are still figuring out how
@@ -119,7 +126,7 @@ Released under the MIT License --- see [`LICENSE`](LICENSE).
 ## Acknowledgments
 
 Built from the
-[UCD-SERG `qwt` (Quarto Website Template)](https://github.com/Morrison-Lab/qwt),
+[`qwt` (Quarto Website Template)](https://github.com/Morrison-Lab/qwt),
 whose structure is based on the
 [UCD-SERG Lab Manual](https://github.com/UCD-SERG/lab-manual), adapted in turn
 from the

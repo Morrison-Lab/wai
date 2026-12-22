@@ -4,9 +4,11 @@ This file provides custom instructions for GitHub Copilot when working in this r
 
 ## General Guidelines
 
-Follow the guidance in the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/).
+Follow these guides:
 
-The source files for the lab manual are available at <https://github.com/UCD-SERG/lab-manual> if easier to read.
+- [Principles of Scientific Writing](https://morrison-lab.github.io/psw/) for prose (source: <https://github.com/Morrison-Lab/psw>)
+- [Principles of Scientific Computing](https://morrison-lab.github.io/psc/) for code (source: <https://github.com/Morrison-Lab/psc>)
+- [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/) for collaboration (source: <https://github.com/UCD-SERG/lab-manual>)
 
 For workflow fixes, do not restrict the publish workflow render target to HTML only.
 Keep publish rendering all configured formats and fix underlying failures instead.
