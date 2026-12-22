@@ -21,7 +21,7 @@ project:
 website:
   title: "Working with AI"
   site-url: https://Morrison-Lab.github.io/wai/
-  description: "UCD-SERG lab notes on working with AI coding assistants: policies, coding agents, and PR workflow"
+  description: "Morrison Lab notes on working with AI coding assistants: policies, coding agents, and PR workflow"
   # https://quarto.org/docs/websites/website-llms.html — use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
   page-footer:
@@ -33,38 +33,86 @@ website:
   repo-actions: [edit, issue, source]
   navbar:
     left:
-      - text: "Home"
-        href: index.qmd
-      - text: "Chapters"
+      # Parts match the sidebar below. A part with one chapter links straight to it.
+      # Quarto (as of 1.11.10) marks the first plain navbar link whose href is
+      # also in the sidebar as the current page, whichever page is open.
+      # So the plain links here end in `#title-block-header` (the top of the
+      # page), and the site title is the only navbar link home.
+      - text: "Policy"
+        href: chapters/ai-use-policies.qmd#title-block-header
+      - text: "Concepts"
         menu:
-          - text: "Policies for Using AI"
-            href: chapters/ai-use-policies.qmd
           - text: "Coding Agents"
             href: chapters/coding-agents.qmd
           - text: "Agent and Harness Architecture"
             href: chapters/agent-architecture.qmd
+      - text: "Practice"
+        menu:
           - text: "Configuring and Extending Agents"
             href: chapters/agent-customization.qmd
-          - text: "Local Models and Offline Agents"
-            href: chapters/local-models.qmd
+          - text: "Pull-Request Workflow with Agents"
+            href: chapters/pr-workflow-with-agents.qmd
           - text: "Orchestrating Teams of Agents"
             href: chapters/agent-orchestration.qmd
           - text: "AI for Math and Statistics"
             href: chapters/ai-for-math.qmd
-          - text: "Grok Bot and Alternatives"
-            href: chapters/grok-bot-and-alternatives.qmd
+          - text: "Applied Statistics in the Era of Coding Agents"
+            href: chapters/applied-stats-with-agents.qmd
           - text: "Data Dictionaries for Humans and Agents"
             href: chapters/data-dict.qmd
+      - text: "Running Models Yourself"
+        href: chapters/local-models.qmd#title-block-header
+      - text: "Tool Notes"
+        menu:
+          - text: "Grok Bot and Alternatives"
+            href: chapters/grok-bot-and-alternatives.qmd
           - text: "Benchbook: A Personal Wiki Under Contract"
             href: chapters/benchbook.qmd
           - text: "Make: Visual Automation and AI Agents"
             href: chapters/make.qmd
-          - text: "Pull-Request Workflow with Agents"
-            href: chapters/pr-workflow-with-agents.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/wai
         aria-label: GitHub
+  # Docked on every page; its order also drives the previous/next links
+  # that `page-navigation` adds.
+  sidebar:
+    style: docked
+    contents:
+      - text: "Home"
+        href: index.qmd
+      - text: "Policy"
+        href: chapters/ai-use-policies.qmd
+      - section: "Concepts"
+        contents:
+          - text: "Coding Agents"
+            href: chapters/coding-agents.qmd
+          - text: "Agent and Harness Architecture"
+            href: chapters/agent-architecture.qmd
+      - section: "Practice"
+        contents:
+          - text: "Configuring and Extending Agents"
+            href: chapters/agent-customization.qmd
+          - text: "Pull-Request Workflow with Agents"
+            href: chapters/pr-workflow-with-agents.qmd
+          - text: "Orchestrating Teams of Agents"
+            href: chapters/agent-orchestration.qmd
+          - text: "AI for Math and Statistics"
+            href: chapters/ai-for-math.qmd
+          - text: "Applied Statistics in the Era of Coding Agents"
+            href: chapters/applied-stats-with-agents.qmd
+          - text: "Data Dictionaries for Humans and Agents"
+            href: chapters/data-dict.qmd
+      - text: "Running Models Yourself"
+        href: chapters/local-models.qmd
+      - section: "Tool Notes"
+        contents:
+          - text: "Grok Bot and Alternatives"
+            href: chapters/grok-bot-and-alternatives.qmd
+          - text: "Benchbook: A Personal Wiki Under Contract"
+            href: chapters/benchbook.qmd
+          - text: "Make: Visual Automation and AI Agents"
+            href: chapters/make.qmd
 
 callouty-theorem:
   thm:

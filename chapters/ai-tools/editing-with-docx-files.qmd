@@ -1,3 +1,5 @@
+#### Round-Trip Editing Through Word
+
 GitHub Copilot coding agents can read Microsoft Word (`.docx`) files, including tracked changes and comments.
 This enables a hybrid editing workflow where:
 

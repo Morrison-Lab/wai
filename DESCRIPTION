@@ -3,7 +3,7 @@ Title: Working with AI
 Version: 0.1.0
 Authors@R:
     person("UCD-SERG", email = "serg@ucdavis.edu", role = c("aut", "cre"))
-Description: UCD-SERG lab notes on working responsibly and effectively with
+Description: Morrison Lab notes on working responsibly and effectively with
     AI coding assistants, published as a Quarto website. Includes support for
     multiple output formats including HTML, DOCX, RevealJS slides, and PDF handouts.
 License: MIT + file LICENSE

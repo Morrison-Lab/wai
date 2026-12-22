@@ -93,6 +93,7 @@ DUAs
 Databricks
 Daytona
 DeepLearning
+DeepMind
 DeepSeek
 DeepSeek-R1
 DeepSeekMath
@@ -110,6 +111,7 @@ Electron
 Ender's
 Expo
 Extensibility
+FERPA
 FPV
 FastAPI
 Firecrawl
@@ -399,6 +401,7 @@ WIF
 WSL
 Wachowskis
 Wakatime
+Welch
 WhatsApp
 Wiggum
 Windsurf
@@ -451,6 +454,7 @@ chatbots
 checkable
 claude
 codebase
+codebook
 colour
 combinatorics
 commenters
@@ -572,6 +576,7 @@ orking
 overclaiming
 overclaims
 pathspec
+pdv
 performant
 pharmacokinetics
 plugin
@@ -587,6 +592,8 @@ preloaded
 pretrained
 proteomics
 provers
+psc
+psw
 px
 py
 quantizations
