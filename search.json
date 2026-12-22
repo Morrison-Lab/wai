@@ -15,7 +15,18 @@
     "href": "index.html#chapters",
     "title": "Working with AI",
     "section": "1 Chapters",
-    "text": "1 Chapters\n\nPolicies for Using AI: responsibility for validation, disclosure, attribution, and using AI for journal articles\nCoding Agents: what language models and coding agents are; platforms and catalogs; when and how to work with them; prompt formats; and benefits, hazards, and best practices\nAgent and Harness Architecture: how harnesses, agent execution loops, and runtime environments are engineered, and the 2026 harness landscape\nConfiguring and Extending Agents: configuring agent environments, instructions, Agent Skills (SKILL.md), MCP servers, plugins, and developer extensions\nLocal Models and Offline Agents: running agents offline, connecting open harnesses to local Ollama and OpenRouter endpoints, and evaluating small local models\nOrchestrating Teams of Agents: when running several agents at once is worth the cost, what we already use for it, outside orchestrators (Agent Teams, Inflexa, TORQCLAW, Oh My OpenCode), and multi-agent frameworks\nAI for Math and Statistics: reasoning models for mathematics and statistics, formal proof assistants, and benchmarks\nApplied Statistics in the Era of Coding Agents: what an applied statistician still needs to know when an agent writes the code, and how to check its claims against primary sources\nGrok Bot and Alternatives: persistent teammates with their own computer (Grok Bot, Rakazo, OpenClaw), collaborative workspaces (Claude Cowork, Gemini Spark), and hosted agent offices\nData Dictionaries for Humans and Agents: data-dict.yaml for making dataset context accessible to both humans and AI agents (see data-dict.tidyverse.org)\nBenchbook: A Personal Wiki Under Contract: a plain-markdown, git-versioned wiki that an AI agent maintains under a written contract (see benchbook)\nMake: Visual Automation and AI Agents: visual, no-code canvas for 3,000+ apps, scenarios, and AI agents with Make Grid and MCP (see make.com)\nPull-Request Workflow with Agents: filing issues, claiming work, driving a pull request to a clean, mergeable state, and agent-assisted automated code review\n\nThe notes are available in multiple formats:\n\nHTML Website: Navigate using the navbar for easy access to all pages\nRevealJS Slides: Each chapter can generate a presentation format with -slides.html suffix\nPDF Handouts: Each chapter can generate a PDF handout with -handout.pdf suffix\nDOCX Documents: Each chapter can generate a Microsoft Word document with .docx extension",
+    "text": "1 Chapters\n\n1.1 Policy\nThe rules lab members follow.\n\nPolicies for Using AI: responsibility for validation, disclosure, attribution, and using AI for journal articles\n\n\n\n1.2 Concepts\nWhat coding agents are and how they are built.\n\nCoding Agents: what language models and coding agents are; platforms and catalogs; when and how to work with them; prompt formats; and benefits, hazards, and best practices\nAgent and Harness Architecture: how harnesses, agent execution loops, and runtime environments are engineered, and the 2026 harness landscape\n\n\n\n1.3 Practice\nHow to set agents up and work with them.\n\nConfiguring and Extending Agents: configuring agent environments, instructions, Agent Skills (SKILL.md), MCP servers, plugins, and developer extensions\nPull-Request Workflow with Agents: filing issues, claiming work, driving a pull request to a clean, mergeable state, and agent-assisted automated code review\nOrchestrating Teams of Agents: when running several agents at once is worth the cost, what we already use for it, outside orchestrators (Agent Teams, Inflexa, TORQCLAW, Oh My OpenCode), and multi-agent frameworks\nAI for Math and Statistics: reasoning models for mathematics and statistics, formal proof assistants, and benchmarks\nApplied Statistics in the Era of Coding Agents: what an applied statistician still needs to know when an agent writes the code, and how to check its claims against primary sources\nData Dictionaries for Humans and Agents: data-dict.yaml for making dataset context accessible to both humans and AI agents (see data-dict.tidyverse.org)\n\n\n\n1.4 Running Models Yourself\nHow to run agents offline, or on a model endpoint you choose.\n\nLocal Models and Offline Agents: running agents offline, connecting open harnesses to local Ollama and OpenRouter endpoints, and evaluating small local models\n\n\n\n1.5 Tool Notes\nNotes on particular products, which date fastest.\n\nGrok Bot and Alternatives: persistent teammates with their own computer (Grok Bot, Rakazo, OpenClaw), collaborative workspaces (Claude Cowork, Gemini Spark), and hosted agent offices\nBenchbook: A Personal Wiki Under Contract: a plain-markdown, git-versioned wiki that an AI agent maintains under a written contract (see benchbook)\nMake: Visual Automation and AI Agents: visual, no-code canvas for 3,000+ apps, scenarios, and AI agents with Make Grid and MCP (see make.com)",
+    "crumbs": [
+      "Policy",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#formats",
+    "href": "index.html#formats",
+    "title": "Working with AI",
+    "section": "2 Formats",
+    "text": "2 Formats\nThe notes are available in multiple formats:\n\nHTML Website: Navigate using the sidebar or the navbar menus, which group the chapters into the same five parts\nRevealJS Slides: Each chapter can generate a presentation format with -slides.html suffix\nPDF Handouts: Each chapter can generate a PDF handout with -handout.pdf suffix\nDOCX Documents: Each chapter can generate a Microsoft Word document with .docx extension",
     "crumbs": [
       "Policy",
       "Home"
@@ -25,8 +36,8 @@
     "objectID": "index.html#sec-where-things-live",
     "href": "index.html#sec-where-things-live",
     "title": "Working with AI",
-    "section": "2 Where things live",
-    "text": "2 Where things live\nThe lab keeps its guidance in several places, which differ in subject and in reader:\n\nWorking with AI (this site) explains to people how to work with AI agents, and states the lab’s policies on using them.\nai-config holds the rules and skills that the agents themselves load. It stays separate from this site because agents read its main rule file at the start of every session, so that file must stay short, while an explanation needs room.\nPrinciples of Scientific Computing (psc) covers writing, organizing, sharing, and maintaining research code, whether or not an agent is involved.\nPrinciples of Scientific Writing (psw) covers writing about research and statistical analysis.\nPrinciples of Data Visualization (pdv) covers figures.\n\nWhen people and agents need the same text, it is written once and copied by a script. Most of it is written in ai-config and copied here, such as parts of Pull-Request Workflow with Agents; two short pieces are written here and copied into ai-config.",
+    "section": "3 Where things live",
+    "text": "3 Where things live\nThe lab keeps its guidance in several places, which differ in subject and in reader:\n\nWorking with AI (this site) explains to people how to work with AI agents, and states the lab’s policies on using them.\nai-config holds the rules and skills that the agents themselves load. It stays separate from this site because agents read its main rule file at the start of every session, so that file must stay short, while an explanation needs room.\nPrinciples of Scientific Computing (psc) covers writing, organizing, sharing, and maintaining research code, whether or not an agent is involved.\nPrinciples of Scientific Writing (psw) covers writing about research and statistical analysis.\nPrinciples of Data Visualization (pdv) covers figures.\n\nWhen people and agents need the same text, it is written once and copied by a script. Most of it is written in ai-config and copied here, such as parts of Pull-Request Workflow with Agents; two short pieces are written here and copied into ai-config.",
     "crumbs": [
       "Policy",
       "Home"
@@ -36,8 +47,8 @@
     "objectID": "index.html#about-this-website",
     "href": "index.html#about-this-website",
     "title": "Working with AI",
-    "section": "3 About this website",
-    "text": "3 About this website\nThis website is built with Quarto, an open-source scientific and technical publishing system, from the qwt (Quarto Website Template).\nThat template’s structure comes from the UCD-SERG Lab Manual, which is in turn adapted from the Benjamin-Chung Lab Manual. This site’s own content also began as the “Working with AI” chapter of the UCD-SERG Lab Manual. That chapter had grown large enough to deserve a dedicated site.",
+    "section": "4 About this website",
+    "text": "4 About this website\nThis website is built with Quarto, an open-source scientific and technical publishing system, from the qwt (Quarto Website Template).\nThat template’s structure comes from the UCD-SERG Lab Manual, which is in turn adapted from the Benjamin-Chung Lab Manual. This site’s own content also began as the “Working with AI” chapter of the UCD-SERG Lab Manual. That chapter had grown large enough to deserve a dedicated site.",
     "crumbs": [
       "Policy",
       "Home"
@@ -47,8 +58,8 @@
     "objectID": "index.html#building-the-website",
     "href": "index.html#building-the-website",
     "title": "Working with AI",
-    "section": "4 Building the website",
-    "text": "4 Building the website\nTo render the website locally:\nquarto render\nTo preview the website with live reload:\nquarto preview\nThe rendered output will be in the _site/ directory, which is published to GitHub Pages.",
+    "section": "5 Building the website",
+    "text": "5 Building the website\nTo render the website locally:\nquarto render\nTo preview the website with live reload:\nquarto preview\nThe rendered output will be in the _site/ directory, which is published to GitHub Pages.",
     "crumbs": [
       "Policy",
       "Home"
@@ -58,8 +69,8 @@
     "objectID": "index.html#license",
     "href": "index.html#license",
     "title": "Working with AI",
-    "section": "5 License",
-    "text": "5 License\nSee LICENSE.",
+    "section": "6 License",
+    "text": "6 License\nSee LICENSE.",
     "crumbs": [
       "Policy",
       "Home"
@@ -84,32 +95,39 @@
     "text": "1 Chapters"
   },
   {
+    "objectID": "index-slides.html#formats",
+    "href": "index-slides.html#formats",
+    "title": "Working with AI",
+    "section": "2 Formats",
+    "text": "2 Formats"
+  },
+  {
     "objectID": "index-slides.html#sec-where-things-live",
     "href": "index-slides.html#sec-where-things-live",
     "title": "Working with AI",
-    "section": "2 Where things live",
-    "text": "2 Where things live"
+    "section": "3 Where things live",
+    "text": "3 Where things live"
   },
   {
     "objectID": "index-slides.html#about-this-website",
     "href": "index-slides.html#about-this-website",
     "title": "Working with AI",
-    "section": "3 About this website",
-    "text": "3 About this website"
+    "section": "4 About this website",
+    "text": "4 About this website"
   },
   {
     "objectID": "index-slides.html#building-the-website",
     "href": "index-slides.html#building-the-website",
     "title": "Working with AI",
-    "section": "4 Building the website",
-    "text": "4 Building the website"
+    "section": "5 Building the website",
+    "text": "5 Building the website"
   },
   {
     "objectID": "index-slides.html#license",
     "href": "index-slides.html#license",
     "title": "Working with AI",
-    "section": "5 License",
-    "text": "5 License"
+    "section": "6 License",
+    "text": "6 License"
   },
   {
     "objectID": "index-slides.html#references",
