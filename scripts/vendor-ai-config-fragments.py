@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# check-one-function-per-file: allow-multiple (one standalone script, run by path)
 """Vendor the ai-config fragments that this site's chapters include.
 
 The lab's machine-facing workflow rules live in Morrison-Lab/ai-config. This
