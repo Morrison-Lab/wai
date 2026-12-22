@@ -21,10 +21,14 @@ Steps:
    freeze the date. Do NOT add a top-level `#` heading in the body — Quarto
    renders the frontmatter `title:` as the page heading, so a `#` heading would
    duplicate it.
-2. Add an entry for the new chapter to the `website.navbar.left` "Chapters" menu
-   in `_quarto-website.yml` (read the file first to find the menu; there is no
-   `chapters:` key in `_quarto.yml`). Use `text:` for the menu label and
-   `href: chapters/<slug>.qmd`.
+2. Choose the part the chapter belongs to (Policy, Concepts, Practice, Running
+   Models Yourself, or Tool Notes), and add the chapter under that part in all
+   three places, in the same order:
+   - `website.navbar.left` in `_quarto-website.yml`
+   - `website.sidebar.contents` in `_quarto-website.yml`
+   - the "Chapters" list in `index.qmd`, with a short description
+
+   Use `text:` for the label and `href: chapters/<slug>.qmd`.
 3. Confirm it renders: `quarto render chapters/<slug>.qmd`.
 
 Style rules (from CLAUDE.md):
