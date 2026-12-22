@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 00:37:55 (PST)
+Last modified: 2026-12-22 08:45:06 (PST)
 
 Coding agents change which skills an applied statistician needs most. This chapter says what has changed, what has not, and how to work so that the agent’s mistakes get caught before they reach a result.
 
