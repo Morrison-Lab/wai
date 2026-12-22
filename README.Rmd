@@ -20,8 +20,9 @@ knitr::opts_chunk$set(
 
 Morrison Lab notes on working responsibly and effectively with AI coding
 assistants: what they are, how to use them, and the policies lab members
-follow. They are written first for lab members, and then for anyone setting up
-AI agents to work on research code.
+follow.
+They are written first for lab members,
+and then for anyone setting up AI agents to work on research code.
 The notes are published as a [Quarto](https://quarto.org/) website at
 <https://Morrison-Lab.github.io/wai/>.
 

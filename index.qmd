@@ -16,7 +16,7 @@ the policies lab members follow when using them.
 
 It is written first for members of the lab,
 and then for anyone who is setting up AI agents to work on research code.
-The policies bind lab members only;
+The policies bind Morrison Lab members only;
 other readers are welcome to adapt them.
 
 ::: {.callout-warning}
