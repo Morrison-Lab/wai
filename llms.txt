@@ -1,6 +1,6 @@
 # Working with AI
 
-> UCD-SERG lab notes on working with AI coding assistants: policies, coding agents, and PR workflow
+> Morrison Lab notes on working with AI coding assistants: policies, coding agents, and PR workflow
 
 ## Pages
 

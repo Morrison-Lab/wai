@@ -4,9 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-21 21:22:00 (PST)
+Last modified: 2026-12-21 21:29:03 (PST)
 
-This site collects the UCD-SERG lab’s notes on working responsibly and effectively with AI coding assistants: what they are, how to use them, and the policies lab members follow when using them. It was migrated out of the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/)’s “Working with AI” chapter, which had grown large enough to deserve a dedicated site. For the lab’s broader coding, reproducibility, and collaboration conventions, see the lab manual itself.
+This site collects the Morrison Lab’s notes on working responsibly and effectively with AI coding assistants: what they are, how to use them, and the policies lab members follow when using them.
+
+It is written first for members of the lab, and then for anyone who is setting up AI agents to work on research code. The policies bind Morrison Lab members only; other readers are welcome to adapt them.
 
 > **WARNING:**
 >
@@ -35,13 +37,29 @@ The notes are available in multiple formats:
 - **PDF Handouts**: Each chapter can generate a PDF handout with `-handout.pdf` suffix
 - **DOCX Documents**: Each chapter can generate a Microsoft Word document with `.docx` extension
 
-## 2 About this website
+## 2 Where things live
 
-This website is built with [Quarto](https://quarto.org/), an open-source scientific and technical publishing system, from the [UCD-SERG `qwt` (Quarto Website Template)](https://github.com/Morrison-Lab/qwt).
+The lab keeps its guidance in several places, which differ in subject and in reader:
 
-That template’s structure comes from the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/), which is in turn adapted from the [Benjamin-Chung Lab Manual](https://jadebc.github.io/lab-manual/index.html). This site’s own content also began as the “Working with AI” chapter of the UCD-SERG Lab Manual.
+- **Working with AI** (this site) explains to people how to work with AI agents, and states the lab’s policies on using them.
 
-## 3 Building the website
+- [**`ai-config`**](https://github.com/Morrison-Lab/ai-config) holds the rules and skills that the agents themselves load. It stays separate from this site because agents read its main rule file at the start of every session, so that file must stay short, while an explanation needs room.
+
+- [***Principles of Scientific Computing***](https://morrison-lab.github.io/psc/) (psc) covers writing, organizing, sharing, and maintaining research code, whether or not an agent is involved.
+
+- [***Principles of Scientific Writing***](https://morrison-lab.github.io/psw/) (psw) covers writing about research and statistical analysis.
+
+- [***Principles of Data Visualization***](https://morrison-lab.github.io/pdv/) (pdv) covers figures.
+
+When people and agents need the same text, it is written once and copied by a script. Most of it is written in `ai-config` and copied here, such as parts of [Pull-Request Workflow with Agents](chapters/pr-workflow-with-agents.llms.md); two short pieces are written here and copied into `ai-config`.
+
+## 3 About this website
+
+This website is built with [Quarto](https://quarto.org/), an open-source scientific and technical publishing system, from the [`qwt` (Quarto Website Template)](https://github.com/Morrison-Lab/qwt).
+
+That template’s structure comes from the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/), which is in turn adapted from the [Benjamin-Chung Lab Manual](https://jadebc.github.io/lab-manual/index.html). This site’s own content also began as the “Working with AI” chapter of the UCD-SERG Lab Manual. That chapter had grown large enough to deserve a dedicated site.
+
+## 4 Building the website
 
 To render the website locally:
 
@@ -57,7 +75,7 @@ quarto preview
 
 The rendered output will be in the `_site/` directory, which is published to GitHub Pages.
 
-## 4 License
+## 5 License
 
 See [`LICENSE`](https://github.com/Morrison-Lab/wai/blob/main/LICENSE).
 
