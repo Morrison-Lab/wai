@@ -24,7 +24,9 @@ Steps:
 2. Choose the part the chapter belongs to (Policy, Concepts, Practice, Running
    Models Yourself, or Tool Notes), and add the chapter under that part in all
    three places, in the same order:
-   - `website.navbar.left` in `_quarto-website.yml`
+   - `website.navbar.left` in `_quarto-website.yml` (a part with one chapter is
+     a direct link here and in the sidebar; when it gains a second, make it a
+     `menu:` here and a `section:` there)
    - `website.sidebar.contents` in `_quarto-website.yml`
    - the "Chapters" list in `index.qmd`, with a short description
 

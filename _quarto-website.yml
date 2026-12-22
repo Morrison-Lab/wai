@@ -33,15 +33,13 @@ website:
   repo-actions: [edit, issue, source]
   navbar:
     left:
-      # Parts match the sidebar below and the home page's chapter list.
-      # Every item is a menu, even with one chapter, and the site title is the
-      # only navbar link home: Quarto (as of 1.11.10) marks the first plain
-      # navbar link that is also in the sidebar as the current page, whichever
-      # page is open.
+      # Parts match the sidebar below. A part with one chapter links straight to it.
+      # Quarto (as of 1.11.10) marks the first plain navbar link whose href is
+      # also in the sidebar as the current page, whichever page is open.
+      # So the plain links here end in `#title-block-header` (the top of the
+      # page), and the site title is the only navbar link home.
       - text: "Policy"
-        menu:
-          - text: "Policies for Using AI"
-            href: chapters/ai-use-policies.qmd
+        href: chapters/ai-use-policies.qmd#title-block-header
       - text: "Concepts"
         menu:
           - text: "Coding Agents"
@@ -63,9 +61,7 @@ website:
           - text: "Data Dictionaries for Humans and Agents"
             href: chapters/data-dict.qmd
       - text: "Running Models Yourself"
-        menu:
-          - text: "Local Models and Offline Agents"
-            href: chapters/local-models.qmd
+        href: chapters/local-models.qmd#title-block-header
       - text: "Tool Notes"
         menu:
           - text: "Grok Bot and Alternatives"
@@ -85,10 +81,8 @@ website:
     contents:
       - text: "Home"
         href: index.qmd
-      - section: "Policy"
-        contents:
-          - text: "Policies for Using AI"
-            href: chapters/ai-use-policies.qmd
+      - text: "Policy"
+        href: chapters/ai-use-policies.qmd
       - section: "Concepts"
         contents:
           - text: "Coding Agents"
@@ -109,10 +103,8 @@ website:
             href: chapters/applied-stats-with-agents.qmd
           - text: "Data Dictionaries for Humans and Agents"
             href: chapters/data-dict.qmd
-      - section: "Running Models Yourself"
-        contents:
-          - text: "Local Models and Offline Agents"
-            href: chapters/local-models.qmd
+      - text: "Running Models Yourself"
+        href: chapters/local-models.qmd
       - section: "Tool Notes"
         contents:
           - text: "Grok Bot and Alternatives"
