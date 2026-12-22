@@ -328,11 +328,12 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-15 12:33:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 11:40:54 (PST)</p>
 </section>
 <section class="slide level2">
 
-<p>This site collects the UCD-SERG lab’s notes on working responsibly and effectively with AI coding assistants: what they are, how to use them, and the policies lab members follow when using them. It was migrated out of the <a href="https://ucd-serg.github.io/lab-manual/">UCD-SERG Lab Manual</a>’s “Working with AI” chapter, which had grown large enough to deserve a dedicated site. For the lab’s broader coding, reproducibility, and collaboration conventions, see the lab manual itself.</p>
+<p>This site collects the Morrison Lab’s notes on working responsibly and effectively with AI coding assistants: what they are, how to use them, and the policies lab members follow when using them.</p>
+<p>It is written first for members of the lab, and then for anyone who is setting up AI agents to work on research code. The policies bind Morrison Lab members only; other readers are welcome to adapt them.</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -352,38 +353,78 @@
 </section>
 <section class="slide level2">
 
+<h3 id="policy">Policy</h3>
+<p>The rules lab members follow.</p>
 <ul>
 <li><a href="./chapters/ai-use-policies.html"><strong>Policies for Using AI</strong></a>: responsibility for validation, disclosure, attribution, and using AI for journal articles</li>
+</ul>
+<h3 id="concepts">Concepts</h3>
+<p>What coding agents are and how they are built.</p>
+<ul>
 <li><a href="./chapters/coding-agents.html"><strong>Coding Agents</strong></a>: what language models and coding agents are; platforms and catalogs; when and how to work with them; prompt formats; and benefits, hazards, and best practices</li>
 <li><a href="./chapters/agent-architecture.html"><strong>Agent and Harness Architecture</strong></a>: how harnesses, agent execution loops, and runtime environments are engineered, and the 2026 harness landscape</li>
+</ul>
+<h3 id="practice">Practice</h3>
+<p>How to set agents up and work with them.</p>
+<ul>
 <li><a href="./chapters/agent-customization.html"><strong>Configuring and Extending Agents</strong></a>: configuring agent environments, instructions, Agent Skills (<code>SKILL.md</code>), MCP servers, plugins, and developer extensions</li>
-<li><a href="./chapters/local-models.html"><strong>Local Models and Offline Agents</strong></a>: running agents offline, connecting open harnesses to local Ollama and OpenRouter endpoints, and evaluating small local models</li>
+<li><a href="./chapters/pr-workflow-with-agents.html"><strong>Pull-Request Workflow with Agents</strong></a>: filing issues, claiming work, driving a pull request to a clean, mergeable state, and agent-assisted automated code review</li>
 <li><a href="./chapters/agent-orchestration.html"><strong>Orchestrating Teams of Agents</strong></a>: when running several agents at once is worth the cost, what we already use for it, outside orchestrators (Agent Teams, Inflexa, TORQCLAW, Oh My OpenCode), and multi-agent frameworks</li>
 <li><a href="./chapters/ai-for-math.html"><strong>AI for Math and Statistics</strong></a>: reasoning models for mathematics and statistics, formal proof assistants, and benchmarks</li>
-<li><a href="./chapters/grok-bot-and-alternatives.html"><strong>Grok Bot and Alternatives</strong></a>: persistent teammates with their own computer (Grok Bot, Rakazo, OpenClaw), collaborative workspaces (Claude Cowork, Gemini Spark), and hosted agent offices</li>
+<li><a href="./chapters/applied-stats-with-agents.html"><strong>Applied Statistics in the Era of Coding Agents</strong></a>: what an applied statistician still needs to know when an agent writes the code, and how to check its claims against primary sources</li>
 <li><a href="./chapters/data-dict.html"><strong>Data Dictionaries for Humans and Agents</strong></a>: <code>data-dict.yaml</code> for making dataset context accessible to both humans and AI agents (see <a href="https://data-dict.tidyverse.org/">data-dict.tidyverse.org</a>)</li>
+</ul>
+<h3 id="running-models-yourself">Running Models Yourself</h3>
+<p>How to run agents offline, or on a model endpoint you choose.</p>
+<ul>
+<li><a href="./chapters/local-models.html"><strong>Local Models and Offline Agents</strong></a>: running agents offline, connecting open harnesses to local Ollama and OpenRouter endpoints, and evaluating small local models</li>
+</ul>
+<h3 id="tool-notes">Tool Notes</h3>
+<p>Notes on particular products, which date fastest.</p>
+<ul>
+<li><a href="./chapters/grok-bot-and-alternatives.html"><strong>Grok Bot and Alternatives</strong></a>: persistent teammates with their own computer (Grok Bot, Rakazo, OpenClaw), collaborative workspaces (Claude Cowork, Gemini Spark), and hosted agent offices</li>
 <li><a href="./chapters/benchbook.html"><strong>Benchbook: A Personal Wiki Under Contract</strong></a>: a plain-markdown, git-versioned wiki that an AI agent maintains under a written contract (see <a href="https://github.com/Ulef1005/benchbook">benchbook</a>)</li>
 <li><a href="./chapters/make.html"><strong>Make: Visual Automation and AI Agents</strong></a>: visual, no-code canvas for 3,000+ apps, scenarios, and AI agents with Make Grid and MCP (see <a href="https://www.make.com/en">make.com</a>)</li>
-<li><a href="./chapters/pr-workflow-with-agents.html"><strong>Pull-Request Workflow with Agents</strong></a>: filing issues, claiming work, driving a pull request to a clean, mergeable state, and agent-assisted automated code review</li>
 </ul>
+</section>
+<section id="formats" class="slide level2" data-number="2">
+<h2><span class="header-section-number">2</span> Formats</h2>
+</section>
+<section class="slide level2">
+
 <p>The notes are available in multiple formats:</p>
 <ul>
-<li><strong>HTML Website</strong>: Navigate using the navbar for easy access to all pages</li>
+<li><strong>HTML Website</strong>: Navigate using the sidebar or the navbar menus, which group the chapters into the same five parts</li>
 <li><strong>RevealJS Slides</strong>: Each chapter can generate a presentation format with <code>-slides.html</code> suffix</li>
 <li><strong>PDF Handouts</strong>: Each chapter can generate a PDF handout with <code>-handout.pdf</code> suffix</li>
 <li><strong>DOCX Documents</strong>: Each chapter can generate a Microsoft Word document with <code>.docx</code> extension</li>
 </ul>
 </section>
-<section id="about-this-website" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> About this website</h2>
+<section id="sec-where-things-live" class="slide level2" data-number="3">
+<h2><span class="header-section-number">3</span> Where things live</h2>
 </section>
 <section class="slide level2">
 
-<p>This website is built with <a href="https://quarto.org/">Quarto</a>, an open-source scientific and technical publishing system, from the <a href="https://github.com/Morrison-Lab/qwt">UCD-SERG <code>qwt</code> (Quarto Website Template)</a>.</p>
-<p>That template’s structure comes from the <a href="https://ucd-serg.github.io/lab-manual/">UCD-SERG Lab Manual</a>, which is in turn adapted from the <a href="https://jadebc.github.io/lab-manual/index.html">Benjamin-Chung Lab Manual</a>. This site’s own content also began as the “Working with AI” chapter of the UCD-SERG Lab Manual.</p>
+<p>The lab keeps its guidance in several places, which differ in subject and in reader:</p>
+<ul>
+<li><p><strong>Working with AI</strong> (this site) explains to people how to work with AI agents, and states the lab’s policies on using them.</p></li>
+<li><p><a href="https://github.com/Morrison-Lab/ai-config"><strong><code>ai-config</code></strong></a> holds the rules and skills that the agents themselves load. It stays separate from this site because agents read its main rule file at the start of every session, so that file must stay short, while an explanation needs room.</p></li>
+<li><p><a href="https://morrison-lab.github.io/psc/"><strong><em>Principles of Scientific Computing</em></strong></a> (psc) covers writing, organizing, sharing, and maintaining research code, whether or not an agent is involved.</p></li>
+<li><p><a href="https://morrison-lab.github.io/psw/"><strong><em>Principles of Scientific Writing</em></strong></a> (psw) covers writing about research and statistical analysis.</p></li>
+<li><p><a href="https://morrison-lab.github.io/pdv/"><strong><em>Principles of Data Visualization</em></strong></a> (pdv) covers figures.</p></li>
+</ul>
+<p>When people and agents need the same text, it is written once and copied by a script. Most of it is written in <code>ai-config</code> and copied here, such as parts of <a href="./chapters/pr-workflow-with-agents.html">Pull-Request Workflow with Agents</a>; two short pieces are written here and copied into <code>ai-config</code>.</p>
 </section>
-<section id="building-the-website" class="slide level2" data-number="3">
-<h2><span class="header-section-number">3</span> Building the website</h2>
+<section id="about-this-website" class="slide level2" data-number="4">
+<h2><span class="header-section-number">4</span> About this website</h2>
+</section>
+<section class="slide level2">
+
+<p>This website is built with <a href="https://quarto.org/">Quarto</a>, an open-source scientific and technical publishing system, from the <a href="https://github.com/Morrison-Lab/qwt"><code>qwt</code> (Quarto Website Template)</a>.</p>
+<p>That template’s structure comes from the <a href="https://ucd-serg.github.io/lab-manual/">UCD-SERG Lab Manual</a>, which is in turn adapted from the <a href="https://jadebc.github.io/lab-manual/index.html">Benjamin-Chung Lab Manual</a>. This site’s own content also began as the “Working with AI” chapter of the UCD-SERG Lab Manual. That chapter had grown large enough to deserve a dedicated site.</p>
+</section>
+<section id="building-the-website" class="slide level2" data-number="5">
+<h2><span class="header-section-number">5</span> Building the website</h2>
 </section>
 <section class="slide level2">
 
@@ -393,8 +434,8 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a aria-label="1"></a><span class="ex">quarto</span> preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The rendered output will be in the <code>_site/</code> directory, which is published to GitHub Pages.</p>
 </section>
-<section id="license" class="slide level2" data-number="4">
-<h2><span class="header-section-number">4</span> License</h2>
+<section id="license" class="slide level2" data-number="6">
+<h2><span class="header-section-number">6</span> License</h2>
 </section>
 <section class="slide level2">
 

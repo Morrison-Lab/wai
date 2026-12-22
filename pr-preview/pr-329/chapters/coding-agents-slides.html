@@ -331,16 +331,19 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-15 12:33:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 11:40:54 (PST)</p>
 </section>
 <section class="slide level2">
 
 <p>We recommend working with <strong><a href="https://github.com/features/copilot/agents">AI coding agents</a></strong> to <a href="https://en.wikipedia.org/wiki/AI-assisted_software_development">help you code</a>.</p>
 </section>
 <section>
-<section id="sec-ai-language-model" class="title-slide slide level1 center" data-number="1">
-<h1><span class="header-section-number">1</span> What Is a Language Model?</h1>
+<section id="sec-ai-coding-agents-background" class="title-slide slide level1 center" data-number="1">
+<h1><span class="header-section-number">1</span> Background</h1>
 
+</section>
+<section id="sec-ai-language-model" class="slide level2" data-number="1.1">
+<h2><span class="header-section-number">1.1</span> What Is a Language Model?</h2>
 </section>
 <section class="slide level2">
 
@@ -355,11 +358,9 @@
 <li>evaluation</li>
 </ul>
 <p>Lecture recordings are public. It is an implementation-heavy treatment of how a language model is built, not a product tutorial for coding agents.</p>
-</section></section>
-<section>
-<section id="what-are-ai-coding-agents" class="title-slide slide level1 center" data-number="2">
-<h1><span class="header-section-number">2</span> What are AI coding agents?</h1>
-
+</section>
+<section id="what-are-ai-coding-agents" class="slide level2" data-number="1.2">
+<h2><span class="header-section-number">1.2</span> What are AI coding agents?</h2>
 </section>
 <section class="slide level2">
 
@@ -383,11 +384,9 @@
 <li>Verifying code quality and security</li>
 <li>Making the final decision to merge changes</li>
 </ul>
-</section></section>
-<section>
-<section id="sec-ai-coding-agent-platforms" class="title-slide slide level1 center" data-number="3">
-<h1><span class="header-section-number">3</span> Coding-Agent Platforms</h1>
-
+</section>
+<section id="sec-ai-coding-agent-platforms" class="slide level2" data-number="1.3">
+<h2><span class="header-section-number">1.3</span> Coding-Agent Platforms</h2>
 </section>
 <section class="slide level2">
 
@@ -414,7 +413,7 @@
 <td>Delegate a task in an isolated environment or work locally</td>
 </tr>
 <tr class="odd">
-<td><a href="https://jules.google.com/">Google Jules</a> <span class="citation" data-cites="jules_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026d</a>)</span></td>
+<td><a href="https://jules.google.com/">Google Jules</a> <span class="citation" data-cites="jules_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026f</a>)</span></td>
 <td>Cloud coding agent</td>
 <td>Connect a repository and review the proposed changes</td>
 </tr>
@@ -481,7 +480,7 @@
 <tr class="even">
 <td><a href="https://ollama.com/">Ollama</a> <span class="citation" data-cites="ollama_site">(<a href="#/references" role="doc-biblioref" onclick="">Ollama 2026</a>)</span></td>
 <td>Local model runner (not an agent)</td>
-<td>Serve open-weight models to any of the harnesses above (see <a href="#/sec-ai-ollama-agents" class="quarto-xref">Section&nbsp;4.0.0.2</a>)</td>
+<td>Serve open-weight models to any of the harnesses above (see <a href="#/sec-ai-ollama-agents" class="quarto-xref">Section&nbsp;1.4.0.2</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -489,12 +488,12 @@
 <h4 id="sec-ai-platform-execution-models">Where the agent runs</h4>
 <p>The platforms above sort into three execution models (measured 2026-09-09). The model decides where your code is copied, what the agent can reach, and how its work comes back to you.</p>
 <ul>
-<li><strong>Hosted sandbox.</strong> The vendor provisions an isolated machine, clones the repository into it, and returns a branch or pull request. Jules clones the repository into a virtual machine and submits a pull request after you approve its plan <span class="citation" data-cites="jules_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026d</a>)</span>; Cursor cloud agents clone from GitHub, GitLab, Azure DevOps, or Bitbucket, work on a separate branch, and push it back <span class="citation" data-cites="cursor_cloud_agents">(<a href="#/references" role="doc-biblioref" onclick="">Cursor 2026</a>)</span>; Kiro web tasks and Warp cloud agents follow the same shape <span class="citation" data-cites="kiro_docs warp_docs">(<a href="#/references" role="doc-biblioref" onclick="">Amazon Web Services 2026</a>; <a href="#/references" role="doc-biblioref" onclick="">Warp 2026</a>)</span>, as do the Copilot coding agent, Codex cloud tasks, Devin, and OpenHands Cloud. Nothing runs on your machine, so the questions are what the sandbox can reach and whether the vendor’s retention terms suit the repository.</li>
-<li><strong>Local checkout.</strong> The agent runs on your workstation against the files already there, in a terminal (Claude Code, Codex CLI, OpenCode, Aider, Gemini CLI, Warp) or inside an editor (Cursor, Cline, Kiro, Copilot in VS Code). Code stays put, and the agent inherits whatever credentials and network access your shell has, which is why <a href="#/sec-ai-best-practices" class="quarto-xref">Section&nbsp;19</a> asks for approval gates and a sandbox. Pairing one of these with Ollama keeps the model local too <span class="citation" data-cites="ollama_site">(<a href="#/references" role="doc-biblioref" onclick="">Ollama 2026</a>)</span>, at the cost of the hardware described in <a href="../chapters/local-models.html#sec-ai-offline">running agents offline</a>.</li>
+<li><strong>Hosted sandbox.</strong> The vendor provisions an isolated machine, clones the repository into it, and returns a branch or pull request. Jules clones the repository into a virtual machine and submits a pull request after you approve its plan <span class="citation" data-cites="jules_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026f</a>)</span>; Cursor cloud agents clone from GitHub, GitLab, Azure DevOps, or Bitbucket, work on a separate branch, and push it back <span class="citation" data-cites="cursor_cloud_agents">(<a href="#/references" role="doc-biblioref" onclick="">Cursor 2026</a>)</span>; Kiro web tasks and Warp cloud agents follow the same shape <span class="citation" data-cites="kiro_docs warp_docs">(<a href="#/references" role="doc-biblioref" onclick="">Amazon Web Services 2026</a>; <a href="#/references" role="doc-biblioref" onclick="">Warp 2026</a>)</span>, as do the Copilot coding agent, Codex cloud tasks, Devin, and OpenHands Cloud. Nothing runs on your machine, so the questions are what the sandbox can reach and whether the vendor’s retention terms suit the repository.</li>
+<li><strong>Local checkout.</strong> The agent runs on your workstation against the files already there, in a terminal (Claude Code, Codex CLI, OpenCode, Aider, Gemini CLI, Warp) or inside an editor (Cursor, Cline, Kiro, Copilot in VS Code). Code stays put, and the agent inherits whatever credentials and network access your shell has, which is why <a href="#/sec-ai-best-practices" class="quarto-xref">Section&nbsp;5.2</a> asks for approval gates and a sandbox. Pairing one of these with Ollama keeps the model local too <span class="citation" data-cites="ollama_site">(<a href="#/references" role="doc-biblioref" onclick="">Ollama 2026</a>)</span>, at the cost of the hardware described in <a href="../chapters/local-models.html#sec-ai-offline">running agents offline</a>.</li>
 <li><strong>Orchestration layer.</strong> Kepler, Kiro Crew, and the Cline Kanban surface do not add a model of their own; they run several of the agents above in parallel worktrees or sessions and present the results for review. Reach for one only once a single agent is no longer the bottleneck (<a href="../chapters/agent-orchestration.html#sec-orch-when">when orchestration helps</a>).</li>
 </ul>
 <p>Several vendors now ship all three, so the platform name alone no longer tells you where the code goes: Claude Code, Codex, Cursor, Kiro, and Warp each offer a local surface and a hosted one. Check the execution model of the specific surface you enable. The Windsurf editor is a naming trap of the same kind: <code>windsurf.com</code> now redirects to Devin Desktop, Cognition’s rebranding of that editor (measured 2026-09-09; see <a href="../chapters/agent-architecture.html#sec-ai-harness-landscape">the harness landscape</a>).</p>
-<p>For licensing, token-cost characteristics, and a decision table for choosing among these tools, see <a href="../chapters/agent-architecture.html#sec-ai-harness-landscape">the harness landscape</a>; for the open-weight and fully local end of the spectrum, see <a href="#/sec-ai-catalog-coding-agents" class="quarto-xref">Section&nbsp;4</a>.</p>
+<p>For licensing, token-cost characteristics, and a decision table for choosing among these tools, see <a href="../chapters/agent-architecture.html#sec-ai-harness-landscape">the harness landscape</a>; for the open-weight and fully local end of the spectrum, see <a href="#/sec-ai-catalog-coding-agents" class="quarto-xref">Section&nbsp;1.4</a>.</p>
 <p>Before connecting any platform, check:</p>
 <ul>
 <li>whether code runs locally or in a vendor-managed environment;</li>
@@ -505,15 +504,13 @@
 </ul>
 <p>Platform capabilities and commercial terms change quickly. Confirm current details in the linked official documentation before adopting one.</p>
 <p>A separate category — named, persistent teammates with their own browser-and-shell computer, rather than a repository checkout — is reviewed in <a href="../chapters/grok-bot-and-alternatives.html#sec-grok-bot-category">Grok Bot and Alternatives</a>. Those products do not replace the platforms above.</p>
-</section></section>
-<section>
-<section id="sec-ai-catalog-coding-agents" class="title-slide slide level1 center" data-number="4">
-<h1><span class="header-section-number">4</span> Catalog and Comparison of Coding Agents</h1>
-
+</section>
+<section id="sec-ai-catalog-coding-agents" class="slide level2" data-number="1.4">
+<h2><span class="header-section-number">1.4</span> Catalog and Comparison of Coding Agents</h2>
 </section>
 <section class="slide level2 scrollable">
 
-<p>The coding agent ecosystem encompasses a spectrum of architectures ranging from proprietary cloud-managed assistants to fully autonomous, open-weight local harnesses (measured 2026-09-01; see <a href="#/sec-ai-coding-agent-platforms" class="quarto-xref">Section&nbsp;3</a> for platform overviews). Choosing an agent architecture requires evaluating autonomy, privacy, tool integration, and hardware constraints.</p>
+<p>The coding agent ecosystem encompasses a spectrum of architectures ranging from proprietary cloud-managed assistants to fully autonomous, open-weight local harnesses (measured 2026-09-01; see <a href="#/sec-ai-coding-agent-platforms" class="quarto-xref">Section&nbsp;1.3</a> for platform overviews). Choosing an agent architecture requires evaluating autonomy, privacy, tool integration, and hardware constraints.</p>
 <h4 id="sec-ai-hermes-agent">Autonomous Open-Weight Agents: Hermes Agent</h4>
 <p><strong><a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a></strong> (developed by Nous Research) is an autonomous agent harness built around the Hermes series of open-weight models (such as Hermes 3). Unlike simple completion models, Hermes Agent specializes in structured function calling, multi-step tool execution, and reflective task planning. Key capabilities include:</p>
 <ul>
@@ -590,11 +587,9 @@
 <li><strong>Confidentiality and Compliance</strong>: For proprietary codebases with strict regulatory constraints (HIPAA, defense, or sensitive enterprise IP), local agents powered by Ollama and Hermes Agent ensure that source code never leaves on-premises hardware (see <a href="../chapters/local-models.html#sec-ai-offline">running agents offline</a>).</li>
 <li><strong>Cost Predictability</strong>: Local open-weight harnesses incur fixed hardware capital expense but zero marginal token costs, making them attractive for high-volume automated test-and-repair loops.</li>
 </ol>
-</section></section>
-<section>
-<section id="sec-ai-guidance-sources" class="title-slide slide level1 center" data-number="5">
-<h1><span class="header-section-number">5</span> Where Current Practice Is Discussed: Reddit Communities</h1>
-
+</section>
+<section id="sec-ai-guidance-sources" class="slide level2" data-number="1.5">
+<h2><span class="header-section-number">1.5</span> Where Current Practice Is Discussed: Reddit Communities</h2>
 </section>
 <section class="slide level2">
 
@@ -832,9 +827,12 @@ Table&nbsp;4: General AI communities
 </ul>
 </section></section>
 <section>
-<section id="ai-agents-and-the-technological-singularity" class="title-slide slide level1 center" data-number="6">
-<h1><span class="header-section-number">6</span> AI Agents and the Technological Singularity</h1>
+<section id="sec-ai-coding-agents-perspectives" class="title-slide slide level1 center" data-number="2">
+<h1><span class="header-section-number">2</span> Perspectives</h1>
 
+</section>
+<section id="ai-agents-and-the-technological-singularity" class="slide level2" data-number="2.1">
+<h2><span class="header-section-number">2.1</span> AI Agents and the Technological Singularity</h2>
 </section>
 <section class="slide level2">
 
@@ -862,11 +860,9 @@ Table&nbsp;4: General AI communities
 <p>The value of AI coding agents lies in their ability to accelerate human productivity and learning, not in replacing human judgment or expertise. They are sophisticated tools that augment human capabilities while remaining under human control and oversight.</p>
 <h4 id="further-reading">Further reading</h4>
 <p>For thoughtful perspectives on AI consciousness and intelligence, see Douglas Hofstadter’s reflections in <a href="https://www.nytimes.com/2023/07/13/opinion/ai-chatgpt-consciousness-hofstadter.html">“I Thought I Was in an AI Apocalypse. Then I Started Looking Closer.”</a></p>
-</section></section>
-<section>
-<section id="relative-advantages-of-ai-and-humans" class="title-slide slide level1 center" data-number="7">
-<h1><span class="header-section-number">7</span> Relative Advantages of AI and Humans</h1>
-
+</section>
+<section id="relative-advantages-of-ai-and-humans" class="slide level2" data-number="2.2">
+<h2><span class="header-section-number">2.2</span> Relative Advantages of AI and Humans</h2>
 </section>
 <section class="slide level2">
 
@@ -1004,11 +1000,32 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <li><strong>Better handling of ambiguity</strong>: Using world knowledge to interpret unclear requirements</li>
 </ul>
 <p>As these technologies mature, AI agents may become better at tasks requiring contextual understanding and creative problem-solving. This makes it even more important to develop strong supervision and validation skills now, so you can effectively work with increasingly capable AI systems.</p>
+</section>
+<section id="sec-ai-andrew-ng-learning-to-code" class="slide level2" data-number="2.3">
+<h2><span class="header-section-number">2.3</span> Andrew Ng on Learning to Code in the Age of AI</h2>
+</section>
+<section class="slide level2">
+
+<p><a href="https://github.com/Morrison-Lab/wai/issues/244">Issue #244</a> asked for a summary of a YouTube video, “Andrew Ng: One Skill to Stay Relevant in the Age of AI”, from the channel Stanford Online <span class="citation" data-cites="ng_one_skill_stay_relevant">(<a href="#/references" role="doc-biblioref" onclick="">Stanford Online and Ng 2026</a>)</span>. The video is an eighty-nine-second interview published on 2026-09-22, in which Andrew Ng (Adjunct Professor at Stanford University and founder of DeepLearning.AI) responds to the question: “What’s one skill professionals should start learning now if they want to stay relevant in the age of AI?”</p>
+<h4 id="the-core-argument-everyone-should-learn-to-code">The core argument: everyone should learn to code</h4>
+<p>Ng opens with what he acknowledges is a controversial stance: everyone should learn to code. His thesis is that a noticeable productivity gap is already widening between professionals who can build custom software and those who cannot, across all organizational roles rather than only within software engineering.</p>
+<h4 id="directing-computers-vs.-writing-syntax-by-hand">Directing computers vs.&nbsp;writing syntax by hand</h4>
+<p>Crucially, Ng clarifies that learning to code does not mean typing out every line of syntax manually. He notes that he rarely writes code entirely by hand himself anymore. Instead, the enduring core skill is knowing how to instruct a computer with precision, and code remains the native language through which computers are directed.</p>
+<p>In Ng’s view, AI-assisted coding transforms programming into a universal capability:</p>
+<ul>
+<li><strong>Marketing without engineering bottlenecks:</strong> Top marketers no longer wait in an engineering backlog for a dedicated developer to build or update a website; they build and deploy what they need directly using AI assistance.</li>
+<li><strong>Recruiting with custom automation:</strong> Top recruiters write automated scripts to screen and parse resumes against specific role requirements instead of manually reviewing hundreds of candidates by hand.</li>
+</ul>
+<h4 id="countering-the-advice-to-abandon-coding">Countering the advice to abandon coding</h4>
+<p>A prevalent piece of executive and business advice suggests that learning to code is a waste of time because AI will automate software development away. Ng argues that this perspective has the causality backwards. Rather than making programming obsolete, AI assistance has lowered the barrier to entry enough that coding is now practical for everyone to learn. The ability to specify logic, structure data, and guide an AI coding agent to produce tailored tools amplifies individual effectiveness in every profession.</p>
 </section></section>
 <section>
-<section id="sec-ai-claude-usage-limit-fixes" class="title-slide slide level1 center" data-number="8">
-<h1><span class="header-section-number">8</span> Twelve Fixes for Claude Usage Limits</h1>
+<section id="sec-ai-coding-agents-saving-tokens" class="title-slide slide level1 center" data-number="3">
+<h1><span class="header-section-number">3</span> Saving Tokens and Quota</h1>
 
+</section>
+<section id="sec-ai-claude-usage-limit-fixes" class="slide level2" data-number="3.1">
+<h2><span class="header-section-number">3.1</span> Twelve Fixes for Claude Usage Limits</h2>
 </section>
 <section class="slide level2">
 
@@ -1041,11 +1058,9 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <li>Fix 2 (queue rather than parallelize) is what the sprint above settled on: after the third exhaustion the concurrency was capped at two Claude subagents at once, and the remaining work was routed to a second vendor’s quota.</li>
 </ul>
 <p>Two of the fixes are not worth adopting as stated. The prompt-discipline block (fix 1) is a promotional download whose text the video withholds, and “terse answers, minimal file reading” conflicts with the lab’s review rules, which pay tokens for verification on purpose. And the MCP finding (fix 7) is one measurement on one build; re-measure it on your own setup before removing servers you rely on.</p>
-</section></section>
-<section>
-<section id="sec-ai-quicksilver" class="title-slide slide level1 center" data-number="9">
-<h1><span class="header-section-number">9</span> Delegating Bulk Judgments with Quicksilver</h1>
-
+</section>
+<section id="sec-ai-quicksilver" class="slide level2" data-number="3.2">
+<h2><span class="header-section-number">3.2</span> Delegating Bulk Judgments with Quicksilver</h2>
 </section>
 <section class="slide level2">
 
@@ -1068,41 +1083,84 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <li><strong>Borderline case review:</strong> Quicksilver flags ambiguous or borderline items (annotated with a question mark), enabling Claude to inspect only the uncertain cases rather than the entire corpus.</li>
 </ul>
 <p>Quicksilver is not intended for authoring code, complex multi-step reasoning, or tasks that deterministic tools like <code>grep</code> can answer directly.</p>
-</section></section>
-<section>
-<section id="sec-ai-andrew-ng-learning-to-code" class="title-slide slide level1 center" data-number="10">
-<h1><span class="header-section-number">10</span> Andrew Ng on Learning to Code in the Age of AI</h1>
-
+</section>
+<section id="sec-ai-gemini-decision-2" class="slide level2" data-number="3.3">
+<h2><span class="header-section-number">3.3</span> Gemini Decision 2: Probabilities Instead of Text</h2>
 </section>
 <section class="slide level2">
 
-<p><a href="https://github.com/Morrison-Lab/wai/issues/244">Issue #244</a> asked for a summary of a YouTube video, “Andrew Ng: One Skill to Stay Relevant in the Age of AI”, from the channel Stanford Online <span class="citation" data-cites="ng_one_skill_stay_relevant">(<a href="#/references" role="doc-biblioref" onclick="">Stanford Online and Ng 2026</a>)</span>. The video is an eighty-nine-second interview published on 2026-09-22, in which Andrew Ng (Adjunct Professor at Stanford University and founder of DeepLearning.AI) responds to the question: “What’s one skill professionals should start learning now if they want to stay relevant in the age of AI?”</p>
-<h4 id="the-core-argument-everyone-should-learn-to-code">The core argument: everyone should learn to code</h4>
-<p>Ng opens with what he acknowledges is a controversial stance: everyone should learn to code. His thesis is that a noticeable productivity gap is already widening between professionals who can build custom software and those who cannot, across all organizational roles rather than only within software engineering.</p>
-<h4 id="directing-computers-vs.-writing-syntax-by-hand">Directing computers vs.&nbsp;writing syntax by hand</h4>
-<p>Crucially, Ng clarifies that learning to code does not mean typing out every line of syntax manually. He notes that he rarely writes code entirely by hand himself anymore. Instead, the enduring core skill is knowing how to instruct a computer with precision, and code remains the native language through which computers are directed.</p>
-<p>In Ng’s view, AI-assisted coding transforms programming into a universal capability:</p>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Gemini Decision 2</a> <span class="citation" data-cites="gemini_decision_2_announcement">(<a href="#/references" role="doc-biblioref" onclick="">Yu and McCarthy 2026</a>)</span> is a Google DeepMind model that answers fixed questions about an input with probabilities instead of generated text (as of 2026-12-16). Google announced it on 2026-12-15. The first version, Gemini Decision 1, had launched about a month earlier with the Gemini Decisions API <span class="citation" data-cites="gemini_decision_2_announcement">(<a href="#/references" role="doc-biblioref" onclick="">Yu and McCarthy 2026</a>)</span>. This section summarizes what the model does and asks where it could save the lab time or money.</p>
+<h4 id="what-a-decision-model-is">What a decision model is</h4>
+<p>A chat model reads a prompt and writes an answer. A decision model reads an input and a list of typed questions. It returns a probability for each allowed answer to each question, in one step, with no output text at all <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>. The input can be text, a PDF, an image, audio, or video. One request can ask up to 1,000 questions about the same input <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>.</p>
+<p>The API offers three question types (as of 2026-12-16) <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>:</p>
 <ul>
-<li><strong>Marketing without engineering bottlenecks:</strong> Top marketers no longer wait in an engineering backlog for a dedicated developer to build or update a website; they build and deploy what they need directly using AI assistance.</li>
-<li><strong>Recruiting with custom automation:</strong> Top recruiters write automated scripts to screen and parse resumes against specific role requirements instead of manually reviewing hundreds of candidates by hand.</li>
+<li><strong>Yes/no</strong> (type <code>noul</code>): returns the probability of “yes”. Optional criteria define what counts as yes and no.</li>
+<li><strong>Choice</strong>: returns a probability for each of 2 to 255 named options. The probabilities sum to 1.</li>
+<li><strong>Score</strong>: returns a probability for each level of an ordered rubric (2 to 255 levels, 2 to 10 recommended). It also returns their probability-weighted average as the score.</li>
 </ul>
-<h4 id="countering-the-advice-to-abandon-coding">Countering the advice to abandon coding</h4>
-<p>A prevalent piece of executive and business advice suggests that learning to code is a waste of time because AI will automate software development away. Ng argues that this perspective has the causality backwards. Rather than making programming obsolete, AI assistance has lowered the barrier to entry enough that coding is now practical for everyone to learn. The ability to specify logic, structure data, and guide an AI coding agent to produce tailored tools amplifies individual effectiveness in every profession.</p>
+<p>Every answer also carries a confidence value. The context window is 262,144 tokens. The input and all the questions share it <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>. The same kind of tool already appears in this chapter. Quicksilver (<a href="#/sec-ai-quicksilver" class="quarto-xref">Section&nbsp;3.2</a>) routes bulk yes/no, label, and score judgments to a decision model from another vendor.</p>
+<h4 id="what-changed-in-version-2">What changed in version 2</h4>
+<p>Google’s announcement makes these claims <span class="citation" data-cites="gemini_decision_2_announcement">(<a href="#/references" role="doc-biblioref" onclick="">Yu and McCarthy 2026</a>)</span>:</p>
+<ul>
+<li><strong>Accuracy</strong>: Decision 2 ties for first place on the <a href="https://artificialanalysis.ai/methodology/decision-index">Artificial Analysis Decision Index</a> with a score of 79. That is 13 points above Decision 1. The largest gains are reported on multi-step reasoning, long inputs, rubric scoring, multilingual inputs, and images, audio, and video.</li>
+<li><strong>Speed</strong>: a request takes 120 to 170 milliseconds end to end. That is faster than Decision 1.</li>
+<li><strong>Price</strong>: input costs $0.10 per million tokens, unchanged from Decision 1. Output is free. The shared input is billed once per request, however many questions are asked about it.</li>
+</ul>
+<p>The Decision Index is run by Artificial Analysis, not by Google. It is a weighted average of six evaluations in five areas <span class="citation" data-cites="aa_decision_index_methodology">(<a href="#/references" role="doc-biblioref" onclick="">Artificial Analysis 2026</a>)</span>:</p>
+<ul>
+<li>document extraction and judgment (two evaluations);</li>
+<li>tool calling;</li>
+<li>factual knowledge;</li>
+<li>multiple-choice reasoning;</li>
+<li>whether an answer survives reordering or rewording of its options.</li>
+</ul>
+<p>Each correctness evaluation scores whether the chosen answer is right and how much probability the model put on it <span class="citation" data-cites="aa_decision_index_methodology">(<a href="#/references" role="doc-biblioref" onclick="">Artificial Analysis 2026</a>)</span>. Generative models are scored on the same index, so it does compare Decision 2 with chat models. The benchmark table in the announcement is an image. We have not checked the other scores in it, and we have not reproduced any of them.</p>
+<p>One change matters for anyone already using Decision 1. Decision 1’s yes/no probabilities never went below 0.01 or above 0.99. Decision 2’s can reach 0 and 1. A threshold tuned on version 1 therefore has to be re-tuned on version 2 <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>.</p>
+<h4 id="how-it-is-accessed">How it is accessed</h4>
+<p>Access routes (as of 2026-12-16):</p>
+<ul>
+<li><strong>Google AI Studio</strong>: the Gemini Decisions API, with a free tier for prototyping <span class="citation" data-cites="gemini_decision_2_announcement">(<a href="#/references" role="doc-biblioref" onclick="">Yu and McCarthy 2026</a>)</span>. The Python call is <code>client.decisions.create()</code> in the <code>google-genai</code> SDK, version 3.2 or later <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>.</li>
+<li><strong>Google Cloud</strong>: a public preview in Gemini for business <span class="citation" data-cites="gemini_decision_2_announcement">(<a href="#/references" role="doc-biblioref" onclick="">Yu and McCarthy 2026</a>)</span>.</li>
+<li><strong>Third-party tools</strong>: the announcement lists OpenRouter, OpenCode, and several agent frameworks as supporting the model <span class="citation" data-cites="gemini_decision_2_announcement">(<a href="#/references" role="doc-biblioref" onclick="">Yu and McCarthy 2026</a>)</span>.</li>
+</ul>
+<p>The batch API and context caching are not supported <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>. <a href="../chapters/agent-customization.html#sec-ai-gemini-spend-management">Managing Gemini API spend</a> covers spend caps for Gemini API projects.</p>
+<p>The free tier comes with a data-use condition. The Gemini API terms effective 2026-03-23, current when this was written (as of 2026-12-16), say three things about free-tier use <span class="citation" data-cites="gemini_api_terms">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026c</a>)</span>:</p>
+<ul>
+<li>Google may use inputs and outputs to improve its products.</li>
+<li>Human reviewers may read them.</li>
+<li>Users should not send sensitive, confidential, or personal information.</li>
+</ul>
+<p>Google does not use paid-tier prompts or responses to improve its products <span class="citation" data-cites="gemini_api_terms">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026c</a>)</span>. Terms change, so read the <a href="https://ai.google.dev/gemini-api/terms">current terms</a> before sending any lab data. Anything from a restricted dataset or a student record stays off the free tier. It stays off this API entirely unless the API is approved for that data.</p>
+<h4 id="useful-to-us-yes-as-a-cheap-filter-in-front-of-the-models-we-already-use">Useful to us? Yes, as a cheap filter in front of the models we already use</h4>
+<p>Decision 2 does not write code or prose, so it does not replace a coding agent. Its value is in small yes/no and label judgments. Agents currently spend frontier-model tokens on many of those. Four places in our workflow fit that shape:</p>
+<ul>
+<li><strong>Agent hooks that can only warn today.</strong> Several of the lab’s agent hooks only print a warning. The question they ask has no keyword test, for example: “is this reply offering to do work the agent was already allowed to do?” or “is this hedge about something the agent could have checked?” A yes/no call with a written criterion returns in about 150 milliseconds. It could answer that kind of question well enough to block on high confidence and warn otherwise. The answer is still a model’s judgment, not a deterministic check. Setting the threshold would need a labeled sample of past cases before the hook gated anything.</li>
+<li><strong>Backlog and review triage.</strong> Each of these is a closed-label question asked many times over shared text: assigning a priority label to an open issue, checking whether a later commit addressed a review comment, and flagging likely duplicate issues. Asking all of them about one issue thread in one request bills the thread once.</li>
+<li><strong>Model routing.</strong> Choosing which model or agent should take a task is a choice question with a handful of options. The announcement names agent routing and tool selection as a use case <span class="citation" data-cites="gemini_decision_2_announcement">(<a href="#/references" role="doc-biblioref" onclick="">Yu and McCarthy 2026</a>)</span>.</li>
+<li><strong>Research screening.</strong> Screening abstracts for a systematic review is rubric scoring over many documents. So is coding free-text survey responses against a codebook. Calibrated probabilities make it easy to send only the uncertain middle to a human reviewer. As with any automated screening, people must first score a validation sample.</li>
+</ul>
+<p>Two uses look like fits and are not:</p>
+<ul>
+<li><strong>Grading student work.</strong> Rubric scoring is what the model does. But student submissions are education records under FERPA, and they cannot go to the free tier. Any graded use would need a university-approved account and agreement from the course instructor.</li>
+<li><strong>Checks a script can decide.</strong> Whether a file exists, a link resolves, or a PR is merged are questions for a script, not for any model.</li>
+</ul>
+<p>A first trial needs only free-tier calls and an afternoon of hand labeling. Pick one warn-only hook and collect its past firings. Label them by hand. Then compare the model’s probabilities with the labels, sending only already-public text.</p>
 </section></section>
 <section>
-<section id="sec-ai-when-to-use" class="title-slide slide level1 center" data-number="11">
-<h1><span class="header-section-number">11</span> When to use a coding agent</h1>
+<section id="sec-ai-coding-agents-working" class="title-slide slide level1 center" data-number="4">
+<h1><span class="header-section-number">4</span> Working with Coding Agents</h1>
 
+</section>
+<section id="sec-ai-when-to-use" class="slide level2" data-number="4.1">
+<h2><span class="header-section-number">4.1</span> When to use a coding agent</h2>
 </section>
 <section class="slide level2 scrollable">
 
 <p>Coding agent sessions are currently<sup>1</sup> considered “premium requests”, which are limited resources; see <a href="https://github.com/features/copilot/plans" class="uri">https://github.com/features/copilot/plans</a> for details. So, use coding agents sparingly. Use them for complex changes that would be difficult or time-consuming for you to complete by hand. Coding agents also take time to get configured for work, every time you make a request. See <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment#preinstalling-tools-or-dependencies-in-copilots-environment" class="uri">https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment#preinstalling-tools-or-dependencies-in-copilots-environment</a> for ways to reduce that startup time, but it will never be 0. If you can complete the task faster than the coding agent can, you should probably do it yourself. For example, when you have errors in the spell-check or lint workflows, you can often fix them faster than Copilot can. Similarly, when reviewing Copilot’s PRs, you can often make direct changes to the branch faster than you could write clear review comments and get Copilot to address them.</p>
 <p>Also, the less we practice, the weaker our skills get, and the harder it is for us to supervise the agents and make sure they are actually doing what we want them to do, the way we want them to do it. You should exercise your own coding skills regularly, just like you would for any other skill you want to maintain.</p>
-<aside><ol class="aside-footnotes"><li id="fn1"><p>2026-01-10</p></li></ol></aside></section></section>
-<section>
-<section id="sec-ai-research-modes" class="title-slide slide level1 center" data-number="12">
-<h1><span class="header-section-number">12</span> Deep Research Modes</h1>
-
+<aside><ol class="aside-footnotes"><li id="fn1"><p>2026-01-10</p></li></ol></aside></section>
+<section id="sec-ai-research-modes" class="slide level2" data-number="4.2">
+<h2><span class="header-section-number">4.2</span> Deep Research Modes</h2>
 </section>
 <section class="slide level2">
 
@@ -1121,9 +1179,9 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <p>Research draws on the same connectors as the rest of the app: when Gmail, Google Calendar, and Google Docs are connected, it searches those alongside the web <span class="citation" data-cites="claude_research_help">(<a href="#/references" role="doc-biblioref" onclick="">Anthropic 2026b</a>)</span>. There is no separate Research quota; runs count against the plan’s ordinary conversation limits, and the help page warns that a run “may consume limits faster” because it retrieves many sources.</p>
 <p>The Claude API has no Research endpoint. What it exposes is the <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool">web search tool</a> <span class="citation" data-cites="claude_web_search_tool">(<a href="#/references" role="doc-biblioref" onclick="">Anthropic 2026c</a>)</span>: a server-side tool that searches, returns results with citations, and can be capped with <code>max_uses</code> or restricted to <code>allowed_domains</code>. It is billed at $10 per 1,000 searches plus token costs. A multi-search research loop over that tool is something you build, not something you call.</p>
 <h4 id="gemini-deep-research">Gemini Deep Research</h4>
-<p><a href="https://support.google.com/gemini/answer/15719111">Deep Research in the Gemini app</a> <span class="citation" data-cites="gemini_deep_research_help">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026e</a>)</span> searches Google by default, and you can add Gmail, Drive, uploaded files, and NotebookLM notebooks as sources. A report “usually takes about 5-10 minutes to generate”, longer for complex topics. The report can be exported to Google Docs or turned into an Audio Overview. All users can run reports; Google AI Pro and Ultra subscribers can generate them with the Pro model, and Ultra reports may include charts, diagrams, and interactive simulators.</p>
-<p>Limits are compute-based rather than a per-report count <span class="citation" data-cites="gemini_apps_limits">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026b</a>)</span>: the allowance refreshes every 5 hours up to a weekly cap, with AI Plus at 2x the free allowance, AI Pro at 4x, and AI Ultra at 5x or 20x the Pro allowance depending on the subscription. Deep Research is listed as available on every tier, but the same page notes that for accounts without a paid plan compute-heavy features like Deep Research “may be unavailable during periods of high demand”.</p>
-<p>Google is the one vendor here that sells the app feature and the API feature under the same name. The <a href="https://ai.google.dev/gemini-api/docs/deep-research">Gemini Deep Research agent</a> <span class="citation" data-cites="gemini_deep_research_api">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026c</a>)</span> runs only through the Interactions API, must be launched with <code>background=true</code>, and ships as two agents: <code>deep-research-preview-04-2026</code> and <code>deep-research-max-preview-04-2026</code>. The Max variant, built on Gemini 3.1 Pro, is positioned for exhaustive batch work such as a nightly job that writes due-diligence reports <span class="citation" data-cites="gemini_deep_research_max">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>. By default the agent gets Google Search, URL context, and code execution; it accepts documents as input and can call remote MCP servers. A run is capped at 60 minutes, and the docs estimate $1-3 per standard task and $3-7 per Max task.</p>
+<p><a href="https://support.google.com/gemini/answer/15719111">Deep Research in the Gemini app</a> <span class="citation" data-cites="gemini_deep_research_help">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026g</a>)</span> searches Google by default, and you can add Gmail, Drive, uploaded files, and NotebookLM notebooks as sources. A report “usually takes about 5-10 minutes to generate”, longer for complex topics. The report can be exported to Google Docs or turned into an Audio Overview. All users can run reports; Google AI Pro and Ultra subscribers can generate them with the Pro model, and Ultra reports may include charts, diagrams, and interactive simulators.</p>
+<p>Limits are compute-based rather than a per-report count <span class="citation" data-cites="gemini_apps_limits">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026d</a>)</span>: the allowance refreshes every 5 hours up to a weekly cap, with AI Plus at 2x the free allowance, AI Pro at 4x, and AI Ultra at 5x or 20x the Pro allowance depending on the subscription. Deep Research is listed as available on every tier, but the same page notes that for accounts without a paid plan compute-heavy features like Deep Research “may be unavailable during periods of high demand”.</p>
+<p>Google is the one vendor here that sells the app feature and the API feature under the same name. The <a href="https://ai.google.dev/gemini-api/docs/deep-research">Gemini Deep Research agent</a> <span class="citation" data-cites="gemini_deep_research_api">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026e</a>)</span> runs only through the Interactions API, must be launched with <code>background=true</code>, and ships as two agents: <code>deep-research-preview-04-2026</code> and <code>deep-research-max-preview-04-2026</code>. The Max variant, built on Gemini 3.1 Pro, is positioned for exhaustive batch work such as a nightly job that writes due-diligence reports <span class="citation" data-cites="gemini_deep_research_max">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026b</a>)</span>. By default the agent gets Google Search, URL context, and code execution; it accepts documents as input and can call remote MCP servers. A run is capped at 60 minutes, and the docs estimate $1-3 per standard task and $3-7 per Max task.</p>
 <h4 id="chatgpt-deep-research">ChatGPT deep research</h4>
 <p><a href="https://help.openai.com/en/articles/10500283-deep-research-faq">Deep research in ChatGPT</a> <span class="citation" data-cites="openai_deep_research_help">(<a href="#/references" role="doc-biblioref" onclick="">OpenAI 2026b</a>)</span> is the one mode here that puts a plan in front of you before it starts. ChatGPT may ask clarifying questions, drafts a research plan you can edit, lets you watch and interrupt the run to redirect it, and finishes with a full-screen report carrying a table of contents, a sources section, and an activity history. Reports download as Markdown, Word, or PDF.</p>
 <p>Sources are the public web, files you upload, and connected apps such as Google Drive or SharePoint where your plan and workspace allow them; deep research uses only an app’s read actions. You can also restrict a run to named sites, or prioritize them while still allowing full-web search. Usage “varies by plan” and shows in an in-product counter; plans with a fixed monthly allowance reset 30 days from first use, and availability depends on country. Enterprise and Edu admins gate access by role.</p>
@@ -1215,19 +1273,17 @@ Table&nbsp;6: Relative advantages of humans and Agents
 </tbody>
 </table>
 <h4 id="useful-to-us">Useful to us?</h4>
-<p>Yes, for a specific slice of work, and no as a substitute for the agents in <a href="#/sec-ai-catalog-coding-agents" class="quarto-xref">Section&nbsp;4</a>.</p>
+<p>Yes, for a specific slice of work, and no as a substitute for the agents in <a href="#/sec-ai-catalog-coding-agents" class="quarto-xref">Section&nbsp;1.4</a>.</p>
 <p>Reach for a research mode when the question is about the world rather than about your repository: a literature scan before a grant section, a comparison of vendors or packages you have not yet chosen between, or a check on what a regulator or funding agency currently requires. The modes read many more pages than a coding agent will in one turn, they hand back citations you can audit, and several export straight into the document formats we already draft in (see <a href="../chapters/grok-bot-and-alternatives.html#sec-ai-collaborative-workspaces">collaborative workspaces</a> for the workspace side). Researcher is the odd one out: its value is reading your own institution’s email and files, which none of the others can see, and that is also why its output stays inside the Microsoft 365 boundary.</p>
-<p>Reach for a coding agent with web search instead when the answer must touch the code: a dependency upgrade that needs the changelog read <em>and</em> applied, a CI failure whose fix lives in a vendor’s docs, or anything where the deliverable is a diff rather than a memo. <a href="#/sec-ai-when-to-use" class="quarto-xref">Section&nbsp;11</a> covers that decision in general. A coding agent can also chain research and action in one run, whereas every research mode above stops at the report.</p>
+<p>Reach for a coding agent with web search instead when the answer must touch the code: a dependency upgrade that needs the changelog read <em>and</em> applied, a CI failure whose fix lives in a vendor’s docs, or anything where the deliverable is a diff rather than a memo. <a href="#/sec-ai-when-to-use" class="quarto-xref">Section&nbsp;4.1</a> covers that decision in general. A coding agent can also chain research and action in one run, whereas every research mode above stops at the report.</p>
 <p>Two cautions carry across all five:</p>
 <ul>
 <li><strong>The limits are the product.</strong> Monthly caps of 25 (Copilot) or compute pools that refresh every 5 hours (Gemini) mean a research mode is not a tool to leave running in a loop. For batch or scheduled research, use the API routes, and budget them like any other agent spend (<a href="../chapters/agent-customization.html#sec-ai-gemini-spend-management">spend management</a>).</li>
 <li><strong>A cited report is not a verified one.</strong> Every mode cites, and none checks that the cited page supports the sentence. Spot-check the citations you intend to reuse before they reach a manuscript, exactly as the fact-check rules in this manual require of any AI-drafted prose.</li>
 </ul>
-</section></section>
-<section>
-<section id="how-to-work-with-coding-agents" class="title-slide slide level1 center" data-number="13">
-<h1><span class="header-section-number">13</span> How to Work with Coding Agents</h1>
-
+</section>
+<section id="how-to-work-with-coding-agents" class="slide level2" data-number="4.3">
+<h2><span class="header-section-number">4.3</span> How to Work with Coding Agents</h2>
 </section>
 <section class="slide level2 scrollable">
 
@@ -1301,11 +1357,9 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <li><a href="https://github.com/orgs/community/discussions/183966">GitHub Community Discussion #183966</a>: Product feedback on this topic</li>
 </ul>
 <p>For detailed instructions, see <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent">GitHub Copilot coding agent documentation</a>.</p>
-</section></section>
-<section>
-<section id="useful-prompt-formats" class="title-slide slide level1 center" data-number="14">
-<h1><span class="header-section-number">14</span> Useful Prompt Formats</h1>
-
+</section>
+<section id="useful-prompt-formats" class="slide level2" data-number="4.4">
+<h2><span class="header-section-number">4.4</span> Useful Prompt Formats</h2>
 </section>
 <section class="slide level2">
 
@@ -1360,14 +1414,13 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <li><strong>Set boundaries</strong>: Specify what should or shouldn’t change</li>
 <li><strong>Request validation</strong>: Ask the agent to test or verify its changes when appropriate</li>
 </ul>
-</section></section>
-<section>
-<section id="editing-with-.docx-files" class="title-slide slide level1 center" data-number="15">
-<h1><span class="header-section-number">15</span> Editing with <code>.docx</code> files</h1>
-
+</section>
+<section id="editing-with-.docx-files" class="slide level2" data-number="4.5">
+<h2><span class="header-section-number">4.5</span> Editing with <code>.docx</code> files</h2>
 </section>
 <section class="slide level2 scrollable">
 
+<h4 id="round-trip-editing-through-word">Round-Trip Editing Through Word</h4>
 <p>GitHub Copilot coding agents can read Microsoft Word (<code>.docx</code>) files, including tracked changes and comments. This enables a hybrid editing workflow where:</p>
 <ol type="1">
 <li>Lab members can export Quarto content to Word format for review</li>
@@ -1397,11 +1450,9 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <li>Share this saved version with collaborators</li>
 </ol>
 <p>This one-time step ensures that when collaborators open the file, they won’t see the “Document 1” warning and can immediately add comments and track changes without issues.</p>
-</section></section>
-<section>
-<section id="copilot-instructions-for-this-repository" class="title-slide slide level1 center" data-number="16">
-<h1><span class="header-section-number">16</span> Copilot Instructions for this Repository</h1>
-
+</section>
+<section id="copilot-instructions-for-this-repository" class="slide level2" data-number="4.6">
+<h2><span class="header-section-number">4.6</span> Copilot Instructions for this Repository</h2>
 </section>
 <section class="slide level2">
 
@@ -1417,11 +1468,9 @@ Table&nbsp;6: Relative advantages of humans and Agents
 </ul>
 <p>By having these instructions in <code>.github/copilot-instructions.md</code>, you ensure that coding agents produce consistent, high-quality contributions that align with the project’s established practices. This reduces the review burden and helps maintain consistency across all contributions, whether made by humans or AI assistants.</p>
 <p>See this repository’s own <a href="https://github.com/Morrison-Lab/wai/blob/main/.github/copilot-instructions.md"><code>.github/copilot-instructions.md</code></a> for a working example.</p>
-</section></section>
-<section>
-<section id="sec-ai-addressing-failing-workflows" class="title-slide slide level1 center" data-number="17">
-<h1><span class="header-section-number">17</span> Addressing Failing GitHub Actions Workflows</h1>
-
+</section>
+<section id="sec-ai-addressing-failing-workflows" class="slide level2" data-number="4.7">
+<h2><span class="header-section-number">4.7</span> Addressing Failing GitHub Actions Workflows</h2>
 </section>
 <section class="slide level2 scrollable">
 
@@ -1465,11 +1514,11 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <li><strong>Check</strong> that no new secret access or command execution has been added</li>
 <li><strong>Test</strong> in a safe environment if possible</li>
 </ol>
-<p>See <a href="#/sec-ai-best-practices" class="quarto-xref">Section&nbsp;19</a> for more details on workflow file security.</p>
+<p>See <a href="#/sec-ai-best-practices" class="quarto-xref">Section&nbsp;5.2</a> for more details on workflow file security.</p>
 </div>
 </div>
 </div>
-<p><strong>When to do it yourself:</strong> Workflow syntax errors and configuration issues are often faster to fix manually than with Copilot, especially if you’re familiar with GitHub Actions. See <a href="#/sec-ai-when-to-use" class="quarto-xref">Section&nbsp;11</a> for more guidance.</p>
+<p><strong>When to do it yourself:</strong> Workflow syntax errors and configuration issues are often faster to fix manually than with Copilot, especially if you’re familiar with GitHub Actions. See <a href="#/sec-ai-when-to-use" class="quarto-xref">Section&nbsp;4.1</a> for more guidance.</p>
 <h4 id="scenario-3-uncertain-which-scenario-applies">Scenario 3: Uncertain Which Scenario Applies</h4>
 <p><strong>When to use:</strong> You’re not sure whether the failure is due to code issues or workflow configuration problems.</p>
 <p><strong>Recommended approach:</strong></p>
@@ -1496,19 +1545,23 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <h4 id="additional-resources">Additional Resources</h4>
 <ul>
 <li>See the <a href="https://ucd-serg.github.io/lab-manual/continuous-integration.html">UCD-SERG Lab Manual’s continuous integration chapter</a> for setting up GitHub Actions workflows</li>
-<li>See <a href="#/sec-ai-best-practices" class="quarto-xref">Section&nbsp;19</a> and <a href="#/sec-ai-benefits-hazards" class="quarto-xref">Section&nbsp;18</a> for security considerations with workflow files</li>
-<li>See <a href="#/sec-ai-when-to-use" class="quarto-xref">Section&nbsp;11</a> for guidance on when to use Copilot vs.&nbsp;fixing issues yourself</li>
+<li>See <a href="#/sec-ai-best-practices" class="quarto-xref">Section&nbsp;5.2</a> and <a href="#/sec-ai-benefits-hazards" class="quarto-xref">Section&nbsp;5.1</a> for security considerations with workflow files</li>
+<li>See <a href="#/sec-ai-when-to-use" class="quarto-xref">Section&nbsp;4.1</a> for guidance on when to use Copilot vs.&nbsp;fixing issues yourself</li>
 <li>See the <a href="https://docs.github.com/en/actions">GitHub Actions documentation</a> for workflow syntax and troubleshooting</li>
 </ul>
 </section></section>
 <section>
-<section id="sec-ai-benefits-hazards" class="title-slide slide level1 center" data-number="18">
-<h1><span class="header-section-number">18</span> Benefits and Hazards</h1>
+<section id="sec-ai-coding-agents-safety" class="title-slide slide level1 center" data-number="5">
+<h1><span class="header-section-number">5</span> Safety and Maturity</h1>
 
+</section>
+<section id="sec-ai-benefits-hazards" class="slide level2" data-number="5.1">
+<h2><span class="header-section-number">5.1</span> Benefits and Hazards</h2>
 </section>
 <section class="slide level2">
 
 <p>Coding agents are powerful programs that can work autonomously. They create pull requests that propose changes to the code in our repositories, potentially including their own configuration files and our automated workflows. They can work powerfully on our behalf, but they require careful oversight and control to ensure they serve our interests and that we understand the consequences of their actions.</p>
+<h4 id="benefits">Benefits</h4>
 <p>Coding agents offer several advantages:</p>
 <ul>
 <li><p><strong>Built-in transparency</strong>: Coding agents create a clear record of their role in your work through commit history and code suggestions</p></li>
@@ -1518,6 +1571,7 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <li><p><strong>Accelerated development</strong>: Coding agents can help you write boilerplate code, refactor existing code, and implement common patterns more quickly</p></li>
 <li><p><strong>Learning opportunities</strong>: Coding agents can suggest approaches or techniques you may not have considered, helping you expand your coding knowledge</p></li>
 </ul>
+<h4 id="hazards">Hazards</h4>
 <p>However, coding agents also come with significant hazards:</p>
 <ul>
 <li><p><strong>Over-reliance</strong>: Depending too heavily on coding agents can atrophy your coding skills and understanding</p></li>
@@ -1547,11 +1601,9 @@ Table&nbsp;6: Relative advantages of humans and Agents
 <p><a href="assets/images/matrix-agents.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Agents"><img data-src="assets/images/matrix-agents.png" alt="Three agents in suits and sunglasses from the Matrix films"></a></p>
 </figure>
 </div>
-</section></section>
-<section>
-<section id="sec-ai-best-practices" class="title-slide slide level1 center" data-number="19">
-<h1><span class="header-section-number">19</span> Best Practices for Safe and Successful Use</h1>
-
+</section>
+<section id="sec-ai-best-practices" class="slide level2" data-number="5.2">
+<h2><span class="header-section-number">5.2</span> Best Practices for Safe and Successful Use</h2>
 </section>
 <section class="slide level2 scrollable">
 
@@ -1600,11 +1652,9 @@ Table&nbsp;6: Relative advantages of humans and Agents
 </div>
 <p>When using coding agents, work interactively with the AI suggestions: review, modify, and test them rather than accepting them wholesale. This interactive approach helps ensure code quality and deepens your understanding of the code.</p>
 <p>Remember: AI tools are assistants, not replacements for your expertise and judgment. The quality and correctness of your work remains your responsibility.</p>
-</section></section>
-<section>
-<section id="sec-ai-citadel-and-maturity-levels" class="title-slide slide level1 center" data-number="20">
-<h1><span class="header-section-number">20</span> Citadel and Levels of Claude Code Use</h1>
-
+</section>
+<section id="sec-ai-citadel-and-maturity-levels" class="slide level2" data-number="5.3">
+<h2><span class="header-section-number">5.3</span> Citadel and Levels of Claude Code Use</h2>
 </section>
 <section class="slide level2">
 
@@ -1688,7 +1738,7 @@ Table&nbsp;7: Citadel’s orchestration ladder, from the project’s architectur
 <li><strong>A spawned judge</strong>: a read-only <code>policy-enforcer</code> subagent that receives a proposed hard-to-reverse action and returns a structured allow-or-block verdict, with the most severe rule tier always blocking.</li>
 <li><strong>Signed telemetry</strong>: every event and artifact record carries a content hash, optionally an <code>HMAC</code> signature, and lineage fields linking runs, agents, and tasks.</li>
 </ul>
-<p>Verification reports one of four outcomes: passed, failed, blocked, or unknown. Missing evidence is never promoted to success. That is the same instinct as the first rule in <a href="#/sec-ai-best-practices" class="quarto-xref">Section&nbsp;19</a>, never to assume an agent’s output is correct: an unknown that reads as a pass is worse than a failure you can see.</p>
+<p>Verification reports one of four outcomes: passed, failed, blocked, or unknown. Missing evidence is never promoted to success. That is the same instinct as the first rule in <a href="#/sec-ai-best-practices" class="quarto-xref">Section&nbsp;5.2</a>, never to assume an agent’s output is correct: an unknown that reads as a pass is worse than a failure you can see.</p>
 <p>The project’s threat model <span class="citation" data-cites="citadel_threat_model">(<a href="#/references" role="doc-biblioref" onclick="">Gammon 2026c</a>)</span> is equally plain about what it does not do. Citadel runs with whatever permissions the host runtime has; it is not a sandbox, it does not make an untrusted repository safe to run, and it does not claim to stop prompt injection. Its README says it “does not replace <code>CLAUDE.md</code>, <code>AGENTS.md</code>, branch protection, or human review” <span class="citation" data-cites="citadel_repo">(<a href="#/references" role="doc-biblioref" onclick="">Gammon 2026d</a>)</span>.</p>
 <h4 id="what-the-evidence-does-and-does-not-show">What the evidence does and does not show</h4>
 <p>Citadel is unusual among agent-tooling projects in publishing negative results beside positive ones <span class="citation" data-cites="citadel_experiments">(<a href="#/references" role="doc-biblioref" onclick="">Gammon 2026b</a>)</span>. Its README states that the first experiment “does not support a savings claim”: one baseline timeout drove the aggregate advantage, and removing that pair reversed the economic direction. An outside-authored holdout across 24 repositories verified 3 of 16 tasks for Citadel against 2 of 16 for direct Claude, at similar cost, and the author calls that a diagnostic rather than proof, because a 12.5% baseline is too weak to compare against. The deterministic results are stronger but narrower: journaled recovery produced zero duplicate side effects where a naive restart produced three, and a leased “deploy steward” eliminated every stale-head merge race that independent loops produced across 45 pull requests, under a generated workload in disposable repositories.</p>
@@ -1718,11 +1768,9 @@ Table&nbsp;7: Citadel’s orchestration ladder, from the project’s architectur
 <li><strong>A verification vocabulary with an explicit “unknown”</strong>, so that a check that did not run is reported as not having run.</li>
 </ul>
 <p>None of that requires adopting Citadel. Installing it would add 2,031 files of plugin, four state directories to every repository it manages, and a single-maintainer dependency, in exchange for machinery the lab has mostly rebuilt in its own idiom. The more useful reading of Citadel is as a reference design: a worked answer to what each rung of the ladder costs and what state it needs, written by someone who then measured whether it helped and published the answer either way.</p>
-</section></section>
-<section>
-<section id="sec-ai-firewall" class="title-slide slide level1 center" data-number="21">
-<h1><span class="header-section-number">21</span> Firewall and Network Configuration</h1>
-
+</section>
+<section id="sec-ai-firewall" class="slide level2" data-number="5.4">
+<h2><span class="header-section-number">5.4</span> Firewall and Network Configuration</h2>
 </section>
 <section class="slide level2 scrollable">
 
@@ -1873,6 +1921,9 @@ Anthropic. 2026c. <em>Web Search Tool</em>. Documentation. <a href="https://plat
 <div id="ref-claude_research_when" class="csl-entry" role="listitem">
 Anthropic. 2026d. <em>When Should i Use Web Search, Extended Thinking, and Research?</em> Help Center. <a href="https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research">https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research</a>.
 </div>
+<div id="ref-aa_decision_index_methodology" class="csl-entry" role="listitem">
+Artificial Analysis. 2026. <em>Artificial Analysis Decision Index Benchmarking Methodology</em>. Methodology page. <a href="https://artificialanalysis.ai/methodology/decision-index">https://artificialanalysis.ai/methodology/decision-index</a>.
+</div>
 <div id="ref-i_robot" class="csl-entry" role="listitem">
 Asimov, Isaac. 1950. <em>I, Robot</em>. Novel; Gnome Press. <a href="https://search.library.ucdavis.edu/permalink/01UCD_INST/9fle3i/alma990000226350403126">https://search.library.ucdavis.edu/permalink/01UCD_INST/9fle3i/alma990000226350403126</a>.
 </div>
@@ -1915,20 +1966,26 @@ GitHub. 2026a. <em>Customizing or Disabling the Firewall for <span>GitHub Copilo
 <div id="ref-github_pages_about" class="csl-entry" role="listitem">
 GitHub. 2026b. <em>What Is <span>GitHub</span> Pages?</em> Documentation. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages</a>.
 </div>
+<div id="ref-gemini_decisions_api_docs" class="csl-entry" role="listitem">
+Google. 2026a. <em>Decisions <span>API</span></em>. Google AI Studio documentation. <a href="https://aistudio.google.com/docs/decisions-api">https://aistudio.google.com/docs/decisions-api</a>.
+</div>
 <div id="ref-gemini_deep_research_max" class="csl-entry" role="listitem">
-Google. 2026a. <em>Deep Research Max: A Step Change for Autonomous Research Agents</em>. The Keyword (blog). <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/next-generation-gemini-deep-research/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/next-generation-gemini-deep-research/</a>.
+Google. 2026b. <em>Deep Research Max: A Step Change for Autonomous Research Agents</em>. The Keyword (blog). <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/next-generation-gemini-deep-research/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/next-generation-gemini-deep-research/</a>.
+</div>
+<div id="ref-gemini_api_terms" class="csl-entry" role="listitem">
+Google. 2026c. <em>Gemini <span>API</span> Additional Terms of Service</em>. Terms of service. <a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a>.
 </div>
 <div id="ref-gemini_apps_limits" class="csl-entry" role="listitem">
-Google. 2026b. <em>Gemini Apps Limits and Upgrades for Google AI Subscribers</em>. Gemini Apps Help. <a href="https://support.google.com/gemini/answer/16275805">https://support.google.com/gemini/answer/16275805</a>.
+Google. 2026d. <em>Gemini Apps Limits and Upgrades for Google AI Subscribers</em>. Gemini Apps Help. <a href="https://support.google.com/gemini/answer/16275805">https://support.google.com/gemini/answer/16275805</a>.
 </div>
 <div id="ref-gemini_deep_research_api" class="csl-entry" role="listitem">
-Google. 2026c. <em>Gemini Deep Research Agent</em>. Gemini API documentation. <a href="https://ai.google.dev/gemini-api/docs/deep-research">https://ai.google.dev/gemini-api/docs/deep-research</a>.
+Google. 2026e. <em>Gemini Deep Research Agent</em>. Gemini API documentation. <a href="https://ai.google.dev/gemini-api/docs/deep-research">https://ai.google.dev/gemini-api/docs/deep-research</a>.
 </div>
 <div id="ref-jules_docs" class="csl-entry" role="listitem">
-Google. 2026d. <em>Getting Started with Jules</em>. Documentation. <a href="https://jules.google.com/docs/">https://jules.google.com/docs/</a>.
+Google. 2026f. <em>Getting Started with Jules</em>. Documentation. <a href="https://jules.google.com/docs/">https://jules.google.com/docs/</a>.
 </div>
 <div id="ref-gemini_deep_research_help" class="csl-entry" role="listitem">
-Google. 2026e. <em>Use Deep Research in Gemini Apps</em>. Gemini Apps Help. <a href="https://support.google.com/gemini/answer/15719111">https://support.google.com/gemini/answer/15719111</a>.
+Google. 2026g. <em>Use Deep Research in Gemini Apps</em>. Gemini Apps Help. <a href="https://support.google.com/gemini/answer/15719111">https://support.google.com/gemini/answer/15719111</a>.
 </div>
 <div id="ref-dune" class="csl-entry" role="listitem">
 Herbert, Frank. 1965. <em>Dune</em>. Novel; Chilton Books. <a href="https://en.wikipedia.org/wiki/Organizations_of_the_Dune_universe#Thinking_machines">https://en.wikipedia.org/wiki/Organizations_of_the_Dune_universe#Thinking_machines</a>.
@@ -2001,6 +2058,9 @@ Warp. 2026. <em>Getting Started with Warp</em>. Documentation. <a href="https://
 </div>
 <div id="ref-wikipedia_about" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026. <em>Wikipedia:about</em>. Wikipedia. <a href="https://en.wikipedia.org/wiki/Wikipedia:About">https://en.wikipedia.org/wiki/Wikipedia:About</a>.
+</div>
+<div id="ref-gemini_decision_2_announcement" class="csl-entry" role="listitem">
+Yu, Felix, and Sarah McCarthy. 2026. <em>Gemini Decision 2</em>. Google blog post. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/</a>.
 </div>
 </div>
 
