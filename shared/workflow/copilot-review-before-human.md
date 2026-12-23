@@ -1,3 +1,8 @@
+<!--
+Vendored from https://github.com/Morrison-Lab/ai-config/blob/4ddf28199ffbb1237efce92637887acca1047e70/shared/workflow/copilot-review-before-human.md
+Do not edit by hand; refresh with scripts/vendor-ai-config-fragments.py
+-->
+
 Before requesting review from other humans,
 **always have Copilot review your pull request first**---even if Copilot created the PR itself.
 AI review provides fast,

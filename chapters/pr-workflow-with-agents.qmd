@@ -58,7 +58,7 @@ offers the same capability as a GitHub Action.
 
 # Using Copilot Review Before Human Review
 
-{{< include ../shared/copilot-review-before-human.md >}}
+{{< include ../shared/workflow/copilot-review-before-human.md >}}
 
 # Reviewing a Copilot PR You Didn't Create
 

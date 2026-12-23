@@ -8,7 +8,8 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 Write for lab members first, then for anyone setting up agents to work on research code.
 This site explains practice to people; [`ai-config`](https://github.com/Morrison-Lab/ai-config) holds the rules that agents load.
-Text that both need is written once and vendored: the `shared/workflow/` fragments are written in ai-config and copied here (see "Vendored ai-config fragments" below), while `shared/prompt-formats.md` and `shared/copilot-review-before-human.md` are written here and copied into ai-config.
+Text that both need is written once, in ai-config, and copied here into `shared/workflow/` (see "Vendored ai-config fragments" below).
+Nothing is copied from this site into ai-config.
 
 Authoritative style guides: [psw](https://morrison-lab.github.io/psw/) for prose, [psc](https://morrison-lab.github.io/psc/) for code, and the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/) for collaboration.
 
@@ -21,8 +22,8 @@ Authoritative style guides: [psw](https://morrison-lab.github.io/psw/) for prose
 - `_quarto.yml`, `_quarto-website.yml` --- Quarto project + website config
 - `_extensions/` --- vendored Quarto extensions
 - `macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
-- `shared/` --- vendored prose fragments included by chapters; `shared/workflow/`
-  holds copies of `Morrison-Lab/ai-config` workflow fragments, refreshed by
+- `shared/workflow/` --- copies of `Morrison-Lab/ai-config` workflow fragments
+  that chapters include, refreshed by
   `scripts/vendor-ai-config-fragments.py` (do not edit those copies by hand)
 - `scripts/` --- maintainer scripts run by hand; their `test_*.py` unit tests do run in CI
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
@@ -50,8 +51,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Local preview**: `quarto preview` (live reload). Full build: `quarto render`. When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
 - **Submodules**: see `.gitmodules` for the current set (`macros/`).
   Run `git submodule update --init --recursive` after cloning.
-- **Vendored ai-config fragments**: `chapters/pr-workflow-with-agents.qmd` includes
-  the `shared/workflow/*.md` copies of `Morrison-Lab/ai-config` fragments.
+- **Vendored ai-config fragments**: `chapters/pr-workflow-with-agents.qmd` and
+  `chapters/coding-agents.qmd` include the `shared/workflow/*.md` copies of `Morrison-Lab/ai-config` fragments.
   To pick up upstream changes, run `python3 scripts/vendor-ai-config-fragments.py`
   and commit the result rather than editing the copies.
   Pass file names (`... ardi.md`) to refresh only those.
