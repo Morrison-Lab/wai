@@ -17,65 +17,65 @@ to [help you code](https://en.wikipedia.org/wiki/AI-assisted_software_developmen
 
 ## What Is a Language Model? {#sec-ai-language-model}
 
-{{< include ai-tools/what-is-a-language-model.qmd >}}
+{{< include ai-tools/coding-agents/what-is-a-language-model.qmd >}}
 
 ## What are AI coding agents?
 
-{{< include ai-tools/what-are-ai-coding-agents.qmd >}}
+{{< include ai-tools/coding-agents/what-are-ai-coding-agents.qmd >}}
 
 ## Coding-Agent Platforms {#sec-ai-coding-agent-platforms}
 
-{{< include ai-tools/coding-agent-platforms.qmd >}}
+{{< include ai-tools/coding-agents/coding-agent-platforms.qmd >}}
 
 ## Catalog and Comparison of Coding Agents {#sec-ai-catalog-coding-agents}
 
-{{< include ai-tools/catalog-coding-agents.qmd >}}
+{{< include ai-tools/coding-agents/catalog-coding-agents.qmd >}}
 
 ## Where Current Practice Is Discussed: Reddit Communities {#sec-ai-guidance-sources}
 
-{{< include ai-tools/ai-guidance-sources.qmd >}}
+{{< include ai-tools/coding-agents/ai-guidance-sources.qmd >}}
 
 # Perspectives {#sec-ai-coding-agents-perspectives}
 
 ## AI Agents and the Technological Singularity
 
-{{< include ai-tools/technological-singularity.qmd >}}
+{{< include ai-tools/coding-agents/technological-singularity.qmd >}}
 
 ## Relative Advantages of AI and Humans
 
-{{< include ai-tools/relative-advantages-ai-humans.qmd >}}
+{{< include ai-tools/coding-agents/relative-advantages-ai-humans.qmd >}}
 
 ## Andrew Ng on Learning to Code in the Age of AI {#sec-ai-andrew-ng-learning-to-code}
 
-{{< include ai-tools/andrew-ng-learning-to-code.qmd >}}
+{{< include ai-tools/coding-agents/andrew-ng-learning-to-code.qmd >}}
 
 # Saving Tokens and Quota {#sec-ai-coding-agents-saving-tokens}
 
 ## Twelve Fixes for Claude Usage Limits {#sec-ai-claude-usage-limit-fixes}
 
-{{< include ai-tools/claude-usage-limit-fixes.qmd >}}
+{{< include ai-tools/coding-agents/claude-usage-limit-fixes.qmd >}}
 
 ## Delegating Bulk Judgments with Quicksilver {#sec-ai-quicksilver}
 
-{{< include ai-tools/quicksilver.qmd >}}
+{{< include ai-tools/coding-agents/quicksilver.qmd >}}
 
 ## Gemini Decision 2: Probabilities Instead of Text {#sec-ai-gemini-decision-2}
 
-{{< include ai-tools/gemini-decision-2.qmd >}}
+{{< include ai-tools/coding-agents/gemini-decision-2.qmd >}}
 
 # Working with Coding Agents {#sec-ai-coding-agents-working}
 
 ## When to use a coding agent {#sec-ai-when-to-use}
 
-{{< include ai-tools/when-to-use-coding-agent.qmd >}}
+{{< include ai-tools/coding-agents/when-to-use-coding-agent.qmd >}}
 
 ## Deep Research Modes {#sec-ai-research-modes}
 
-{{< include ai-tools/research-modes.qmd >}}
+{{< include ai-tools/coding-agents/research-modes.qmd >}}
 
 ## How to Work with Coding Agents
 
-{{< include ai-tools/how-to-work-with-agents.qmd >}}
+{{< include ai-tools/coding-agents/how-to-work-with-agents.qmd >}}
 
 ## Useful Prompt Formats
 
@@ -83,33 +83,33 @@ to [help you code](https://en.wikipedia.org/wiki/AI-assisted_software_developmen
 
 ## Editing with `.docx` files
 
-{{< include ai-tools/editing-with-docx-files.qmd >}}
+{{< include ai-tools/coding-agents/editing-with-docx-files.qmd >}}
 
 ## Copilot Instructions for this Repository
 
-{{< include ai-tools/copilot-instructions-explanation.qmd >}}
+{{< include ai-tools/coding-agents/copilot-instructions-explanation.qmd >}}
 
 ## Addressing Failing GitHub Actions Workflows {#sec-ai-addressing-failing-workflows}
 
-{{< include ai-tools/addressing-failing-workflows.qmd >}}
+{{< include ai-tools/coding-agents/addressing-failing-workflows.qmd >}}
 
 # Safety and Maturity {#sec-ai-coding-agents-safety}
 
 ## Benefits and Hazards {#sec-ai-benefits-hazards}
 
-{{< include ai-tools/agents-benefits-and-hazards.qmd >}}
+{{< include ai-tools/coding-agents/agents-benefits-and-hazards.qmd >}}
 
 ## Best Practices for Safe and Successful Use {#sec-ai-best-practices}
 
-{{< include ai-tools/agents-best-practices.qmd >}}
+{{< include ai-tools/coding-agents/agents-best-practices.qmd >}}
 
 ## Citadel and Levels of Claude Code Use {#sec-ai-citadel-and-maturity-levels}
 
-{{< include ai-tools/citadel-and-maturity-levels.qmd >}}
+{{< include ai-tools/coding-agents/citadel-and-maturity-levels.qmd >}}
 
 ## Firewall and Network Configuration {#sec-ai-firewall}
 
-{{< include ai-tools/agents-firewall-config.qmd >}}
+{{< include ai-tools/coding-agents/agents-firewall-config.qmd >}}
 
 # References {.unnumbered}
 

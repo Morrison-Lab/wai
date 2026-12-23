@@ -19,47 +19,47 @@ and how the open and commercial harness landscape looks in 2026.
 
 # What are AI harnesses? {#sec-ai-harnesses}
 
-{{< include ai-tools/what-are-ai-harnesses.qmd >}}
+{{< include ai-tools/agent-architecture/what-are-ai-harnesses.qmd >}}
 
 # Inside the Claude Code Harness {#sec-ai-claude-code-harness}
 
-{{< include ai-tools/claude-code-harness.qmd >}}
+{{< include ai-tools/agent-architecture/claude-code-harness.qmd >}}
 
 # How Agents Are Structured and Implemented {#sec-ai-agent-implementation}
 
-{{< include ai-tools/how-agents-are-implemented.qmd >}}
+{{< include ai-tools/agent-architecture/how-agents-are-implemented.qmd >}}
 
 # How Harnesses and Agents Are Built {#sec-ai-harness-construction}
 
-{{< include ai-tools/how-harnesses-and-agents-are-built.qmd >}}
+{{< include ai-tools/agent-architecture/how-harnesses-and-agents-are-built.qmd >}}
 
 # What Kind of Program Is an Agent? {#sec-ai-agent-program-kind}
 
-{{< include ai-tools/what-kind-of-program-is-an-agent.qmd >}}
+{{< include ai-tools/agent-architecture/what-kind-of-program-is-an-agent.qmd >}}
 
 # How Does a Harness Relate to an Agent? {#sec-ai-harness-agent-relationship}
 
-{{< include ai-tools/harness-agent-relationship.qmd >}}
+{{< include ai-tools/agent-architecture/harness-agent-relationship.qmd >}}
 
 # The Harness Landscape in 2026 {#sec-ai-harness-landscape}
 
-{{< include ai-tools/ai-harness-landscape.qmd >}}
+{{< include ai-tools/agent-architecture/ai-harness-landscape.qmd >}}
 
 # Custom Harnesses and How to Build Our Own {#sec-ai-custom-harnesses}
 
-{{< include ai-tools/custom-harnesses.qmd >}}
+{{< include ai-tools/agent-architecture/custom-harnesses.qmd >}}
 
 # The OpenCode Ecosystem {#sec-ai-opencode-ecosystem}
 
-{{< include ai-tools/opencode-ecosystem.qmd >}}
+{{< include ai-tools/agent-architecture/opencode-ecosystem.qmd >}}
 
 # VoltAgent: TypeScript Agent Framework {#sec-ai-voltagent}
 
-{{< include ai-tools/voltagent.qmd >}}
+{{< include ai-tools/agent-architecture/voltagent.qmd >}}
 
 # Anthropic's Public Repositories {#sec-ai-anthropic-repos}
 
-{{< include ai-tools/anthropic-repos.qmd >}}
+{{< include ai-tools/agent-architecture/anthropic-repos.qmd >}}
 
 # References {.unnumbered}
 

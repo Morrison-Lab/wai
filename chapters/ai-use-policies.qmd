@@ -27,19 +27,19 @@ as best practices and capabilities continue to evolve.
 
 # Responsibility for validation
 
-{{< include ai-tools/responsibility-for-validation.qmd >}}
+{{< include ai-tools/ai-use-policies/responsibility-for-validation.qmd >}}
 
 # Disclosure of AI use {#sec-ai-disclosure}
 
-{{< include ai-tools/disclosure-of-ai-use.qmd >}}
+{{< include ai-tools/ai-use-policies/disclosure-of-ai-use.qmd >}}
 
 # Attribution of sources
 
-{{< include ai-tools/attribution-of-sources.qmd >}}
+{{< include ai-tools/ai-use-policies/attribution-of-sources.qmd >}}
 
 # Using AI for Journal Articles {#sec-ai-journal-articles}
 
-{{< include ai-tools/ai-for-academic-writing.qmd >}}
+{{< include ai-tools/ai-use-policies/ai-for-academic-writing.qmd >}}
 
 # References {.unnumbered}
 
