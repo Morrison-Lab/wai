@@ -30,12 +30,12 @@ exclude = [
   # quarto.org is a trusted site but may be unreachable from CI runners
   "https://quarto.org/.*",
   # An authenticated MCP API endpoint, quoted as sample `claude mcp list`
-  # output in chapters/ai-tools/mcp-server-setup.qmd. It is not a link a
+  # output in chapters/ai-tools/agent-customization/mcp-server-setup.qmd. It is not a link a
   # reader follows, and 401 is its correct reply to an unauthenticated
   # request, so there is nothing here to fix by editing the URL.
   "https://api.githubcopilot.com/mcp/?.*",
   # Granola MCP endpoint, an authenticated MCP server URL quoted in
-  # chapters/ai-tools/mcp-server-setup.qmd. Like the GitHub MCP URL above,
+  # chapters/ai-tools/agent-customization/mcp-server-setup.qmd. Like the GitHub MCP URL above,
   # it is not a browsable web page and is not expected to return 200 to an
   # unauthenticated GET.
   "https://mcp.granola.ai/mcp.*",
@@ -51,16 +51,16 @@ exclude = [
   "^https://github\\.com/ucdavis/matt\\.contracts/pull/2$",
   # Amp's site answers lychee's HTTP/2 probe with a protocol error
   # ("Server may not support HTTP/2 properly") while loading normally in a
-  # browser; linked from chapters/ai-tools/ai-harness-landscape.qmd.
+  # browser; linked from chapters/ai-tools/agent-architecture/ai-harness-landscape.qmd.
   "^https://ampcode\\.com/?$",
   # Tabnine's site answers lychee's HTTP/2 probe with a protocol error
   # ("Server may not support HTTP/2 properly") while loading normally in a
   # browser (redirects to Tricentis); linked from
-  # chapters/ai-tools/ai-harness-landscape.qmd.
+  # chapters/ai-tools/agent-architecture/ai-harness-landscape.qmd.
   "^https://(?:www\\.)?tabnine\\.com/?$",
   # Cursor's site answers lychee's HTTP/2 probe with the same protocol error
   # on every run since 2026-11-16; linked from
-  # chapters/ai-tools/useful-plugins.qmd.
+  # chapters/ai-tools/agent-customization/useful-plugins.qmd.
   "^https://cursor\\.com/marketplace/?$",
 ]
 

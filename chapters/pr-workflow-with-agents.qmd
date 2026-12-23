@@ -40,7 +40,7 @@ request moving toward a clean, mergeable state.
 
 # Reviewing AI-generated work {#sec-invalidate-ai-review}
 
-{{< include ai-tools/reviewing-ai-generated-work.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/reviewing-ai-generated-work.qmd >}}
 
 # Auto-fix PRs with Claude Code {#sec-autofix-pr}
 
@@ -62,35 +62,35 @@ offers the same capability as a GitHub Action.
 
 # Reviewing a Copilot PR You Didn't Create
 
-{{< include ai-tools/reviewing-copilot-prs.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/reviewing-copilot-prs.qmd >}}
 
 # Using a ChatGPT Account for Codex Pull-Request Reviews {#sec-ai-codex-github-review}
 
-{{< include ai-tools/codex-github-code-review.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/codex-github-code-review.qmd >}}
 
 # Where Pull-Request Review Lives in Claude Code Action {#sec-ai-claude-code-action-review}
 
-{{< include ai-tools/claude-code-action-review.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/claude-code-action-review.qmd >}}
 
 # Gemini Review Action for GitHub Pull Requests {#sec-ai-gemini-review-action}
 
-{{< include ai-tools/gemini-review-action.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/gemini-review-action.qmd >}}
 
 # Auto-Review in Google Antigravity {#sec-ai-antigravity-auto-review}
 
-{{< include ai-tools/antigravity-auto-review.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/antigravity-auto-review.qmd >}}
 
 # Gemini Code Assist for Repository Code Review {#sec-ai-gemini-code-assist-review}
 
-{{< include ai-tools/gemini-code-assist-review.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/gemini-code-assist-review.qmd >}}
 
 # PR-Agent: Open-Source Pull-Request Review Bot {#sec-ai-pr-agent}
 
-{{< include ai-tools/pr-agent.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/pr-agent.qmd >}}
 
 # How a Session Learns a PR Changed {#sec-ai-pr-activity-notifications}
 
-{{< include ai-tools/pr-activity-notifications.qmd >}}
+{{< include ai-tools/pr-workflow-with-agents/pr-activity-notifications.qmd >}}
 
 # References {.unnumbered}
 

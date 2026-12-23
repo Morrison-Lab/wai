@@ -43,7 +43,8 @@ The site is organized into three main chapters:
   Agents](chapters/pr-workflow-with-agents.qmd)** --- filing issues,
   claiming work, and driving a pull request to a clean, mergeable state
 
-Supporting material lives under `chapters/ai-tools/`.
+The sections that chapters include live under `chapters/ai-tools/`, in
+one folder per chapter.
 
 ## Reading the notes
 
@@ -87,7 +88,7 @@ quarto render
     │   ├── ai-use-policies.qmd
     │   ├── coding-agents.qmd
     │   ├── pr-workflow-with-agents.qmd
-    │   └── ai-tools/            # Supporting notes on specific tools/topics
+    │   └── ai-tools/            # Included sections, one folder per chapter
     ├── references.qmd           # Standalone references page
     ├── references.bib           # BibTeX bibliography
     ├── _quarto.yml              # Quarto project configuration
