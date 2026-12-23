@@ -12,7 +12,7 @@ project:
     # directly: macros-table.qmd uses DT::datatable() (an HTML widget) that
     # errors when the project also renders to PDF.
     - "!macros/"
-    # chapters/ai-tools/*.qmd are {{< include >}} fragments transcluded by
+    # chapters/ai-tools/<chapter>/*.qmd are {{< include >}} fragments transcluded by
     # chapters/*.qmd, not standalone pages. Their `@sec-ai-*` crossrefs are
     # only defined on the including page, so rendering them standalone also
     # produces broken crossref warnings.
