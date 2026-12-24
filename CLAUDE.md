@@ -8,7 +8,9 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 Write for lab members first, then for anyone setting up agents to work on research code.
 This site explains practice to people; [`ai-config`](https://github.com/Morrison-Lab/ai-config) holds the rules that agents load.
-Text that both need is written once, in ai-config, and copied here into `shared/workflow/` (see "Vendored ai-config fragments" below).
+`chapters/pr-workflow-with-agents.qmd` summarizes the longer rules for people and links to each full rule in ai-config;
+when a rule changes in ai-config, update its summary here.
+Short text that both need word for word is written once, in ai-config, and copied here into `shared/workflow/` (see "Vendored ai-config fragments" below).
 Nothing is copied from this site into ai-config.
 
 Authoritative style guides: [psw](https://morrison-lab.github.io/psw/) for prose, [psc](https://morrison-lab.github.io/psc/) for code, and the [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-manual/) for collaboration.
@@ -52,10 +54,10 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Submodules**: see `.gitmodules` for the current set (`macros/`).
   Run `git submodule update --init --recursive` after cloning.
 - **Vendored ai-config fragments**: `chapters/pr-workflow-with-agents.qmd` and
-  `chapters/coding-agents.qmd` include the `shared/workflow/*.md` copies of `Morrison-Lab/ai-config` fragments.
+  `chapters/coding-agents.qmd` include `shared/workflow/copilot-review-before-human.md` and `shared/workflow/prompt-formats.md`, copies of `Morrison-Lab/ai-config` fragments.
   To pick up upstream changes, run `python3 scripts/vendor-ai-config-fragments.py`
   and commit the result rather than editing the copies.
-  Pass file names (`... ardi.md`) to refresh only those.
+  Pass file names (`... prompt-formats.md`) to refresh only those.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check. The workflow runs two passes: the package check (`README`, `DESCRIPTION`, `man/`, and `vignettes/`) and `.github/scripts/spellcheck-chapters.R` over `index.qmd`, `appendix-*.qmd`, `chapters/**/*.qmd`, and `shared/**/*.md`. Run that script locally before pushing prose; backtick file paths and code identifiers rather than adding them to the wordlist. Add words to `inst/WORDLIST` by hand: `spelling::update_wordlist()` rebuilds the file from the package check alone and drops every chapter-only word. A wordlist entry containing a digit (`GSM8K`, `MiniF2F`) never matches, because hunspell splits a token at the digit and looks up the fragments; put such names in code spans instead.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.

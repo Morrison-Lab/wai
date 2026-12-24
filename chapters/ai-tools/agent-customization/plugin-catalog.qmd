@@ -221,8 +221,9 @@ and independent repositories, not that mirror.
 [`Morrison-Lab/ai-config`](https://github.com/Morrison-Lab/ai-config) [@ai_config_readme]
 is the lab's own plugin.
 The copy Claude Code caches on one lab machine holds 198 skills and 90 hook scripts
-(measured 2026-09-09),
-plus memories and the `shared/` fragments this site vendors into [fully clean](pr-workflow-with-agents.qmd#sec-fully-clean) and its neighbours.
+(measured 2026-09-09).
+It also holds memories and the `shared/` fragments.
+[Pull request workflow with agents](pr-workflow-with-agents.qmd) summarizes some of those fragments for people.
 It installs as a Claude Code plugin (`/plugin marketplace add Morrison-Lab/ai-config`),
 as a Cursor plugin,
 and via `bootstrap.sh` for Codex, Gemini CLI and Antigravity, VS Code Copilot, and OpenCode
