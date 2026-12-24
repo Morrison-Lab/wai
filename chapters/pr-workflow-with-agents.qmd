@@ -96,8 +96,9 @@ After each review, answer every finding in one of three ways:
 - Defer it, when it is out of scope,
   by filing an issue and linking that issue in your reply.
 
-Then iterate: push the fixes, ask for a new review, and repeat
-until every reviewer's latest review is clean.
+Then iterate until every reviewer's latest review is clean:
+push the fixes,
+and ask for a new review each time.
 The lab calls this loop ARDI, for address, rebut, defer, and iterate.
 
 Put all of a round's fixes in one push where you can,

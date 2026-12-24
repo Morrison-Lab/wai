@@ -15,7 +15,7 @@ Run this script from the repository root to refresh the copies from ai-config's
 
 Name one or more fragments to refresh only those::
 
-    python3 scripts/vendor-ai-config-fragments.py ardi.md claim-pr.md
+    python3 scripts/vendor-ai-config-fragments.py prompt-formats.md
 
 The set of fragments is read from the ``{{< include >}}`` lines of every page
 under ``chapters/``, so adding or dropping an include is the only edit needed.
