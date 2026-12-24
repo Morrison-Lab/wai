@@ -40,7 +40,7 @@ GitHub ignores the words around a closing keyword,
 so a sentence such as "this does not close #N" can still close the issue.
 
 When a new request would grow a pull request past its purpose,
-file the request as its own issue and link that issue in your reply.
+you can file the request as its own issue instead, and link that issue in your reply.
 
 Full rule: [`issue-first.md`](https://github.com/Morrison-Lab/ai-config/blob/main/shared/workflow/issue-first.md).
 
@@ -55,10 +55,11 @@ Before you push commits to a pull request or start on an issue:
 3. When you start from an issue, open a draft pull request right away, so that others can see the work.
 4. Post another comment when you finish or stop.
 
-An agent's claim expires 2 hours after its last push or comment on the thread,
-and the agent must post it again to continue.
+An agent's claim expires after 2 hours with no push or comment on the issue or pull request,
+and the agent must then post it again to continue.
 Agents treat a person's claim as active for 14 days.
-Reading a pull request without changing it needs no claim.
+Posting a review needs a claim too.
+Reading a pull request, without changing it or posting a review, does not.
 
 Full rule: [`claim-pr.md`](https://github.com/Morrison-Lab/ai-config/blob/main/shared/workflow/claim-pr.md).
 
@@ -70,9 +71,10 @@ A branch needs `main` when:
 
 - it conflicts with `main`;
 - it needs a specific fix that is on `main`;
-- `main` has changed the files in `.github/workflows/` since the branch last included it;
-- it was stacked on another branch, and that branch has merged and been deleted;
-- GitHub never started the checks for its latest commit.
+- `main` has changed the files in `.github/workflows/` since the branch last included it,
+  and the pull request is the next one to merge;
+- it was built on top of another branch, and that branch has merged and been deleted;
+- GitHub has not started the checks for its latest commit after 20 minutes.
 
 A branch that is only behind `main` can merge as it is.
 
@@ -100,6 +102,9 @@ and ask for the review after that push, so that the review covers the final vers
 Keep watching the checks after each push.
 There is no number of rounds after which leftover findings become acceptable.
 
+The loop ends when the pull request is ready to merge.
+An agent merges it only with a person's permission.
+
 If someone asked you only to review a pull request, post your findings and stop.
 Pushing fixes and merging are the author's job.
 
@@ -110,10 +115,10 @@ Full rule: [`ardi.md`](https://github.com/Morrison-Lab/ai-config/blob/main/share
 A pull request is fully clean when both of these are true for its latest commit:
 
 1. **Every check has finished and passed**, not only the required ones.
-   Someone has also read the warnings that the passing checks left.
+   Each warning that a passing check left is fixed, or a comment on the pull request says why it is a false alarm.
 2. **Every reviewer's latest review has no open findings.**
    Each finding, however small, is fixed, deferred to an issue, or answered with a convincing rebuttal.
-   Every inline thread is resolved, and no review is still running.
+   Every comment thread on the changed lines is resolved, and no review is still running.
 
 Read the whole review, not only its verdict.
 A review that says "ready to merge" and then lists a small problem is not clean.
@@ -131,7 +136,9 @@ A label such as "nit", "optional", or "non-blocking" says how urgent a comment i
 It does not mean that you can skip the comment.
 For each comment that is in scope:
 
-- Fix it in the pull request, which is the usual choice, or file an issue for it and link the issue in your reply.
+- Fix it in the pull request, or reply with evidence that the comment is wrong.
+  File an issue for it instead only when the fix would grow the pull request past its purpose,
+  and link that issue in your reply.
 - Fix the same problem everywhere the pull request has it, not only on the line the reviewer marked.
 - Reply to say what you did, then resolve the thread once the fix is pushed.
 
