@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 10:56:05 (PST)
+Last modified: 2026-12-24 11:01:25 (PST)
 
 Behind every coding agent is a system architecture: a model, an execution loop, tool definitions, and a *harness* that manages context, permissions, and session state. This chapter covers how coding agents and harnesses are structured, how they run under the hood, and how the open and commercial harness landscape looks in 2026.
 
