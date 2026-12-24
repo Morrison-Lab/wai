@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 11:19:06 (PST)
+Last modified: 2026-12-24 11:41:57 (PST)
 
 [AI-powered coding assistants](https://en.wikipedia.org/wiki/AI-assisted_software_development) can dramatically accelerate and improve your work, but they require careful and responsible use. Lab members who use AI tools must adhere to the following guidelines.
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 11:19:06 (PST)
+Last modified: 2026-12-24 11:41:57 (PST)
 
 `data-dict.yaml` is a lightweight, human- and agent-readable data dictionary that records a collection of related tables: their contents, constraints, connections, and the specialized vocabulary needed to understand them. It is described at [data-dict.tidyverse.org](https://data-dict.tidyverse.org/) and developed openly by Posit as a companion to a self-contained CLI, `data-dict`.
 
