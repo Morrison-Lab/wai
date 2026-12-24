@@ -222,7 +222,7 @@ and independent repositories, not that mirror.
 is the lab's own plugin.
 The copy Claude Code caches on one lab machine holds 198 skills and 90 hook scripts
 (measured 2026-09-09),
-plus memories and the `shared/` fragments this site vendors into [fully clean](pr-workflow-with-agents.qmd#sec-fully-clean) and its neighbours.
+plus memories and the `shared/` fragments, some of which this site summarizes in [fully clean](pr-workflow-with-agents.qmd#sec-fully-clean) and the sections around it.
 It installs as a Claude Code plugin (`/plugin marketplace add Morrison-Lab/ai-config`),
 as a Cursor plugin,
 and via `bootstrap.sh` for Codex, Gemini CLI and Antigravity, VS Code Copilot, and OpenCode
