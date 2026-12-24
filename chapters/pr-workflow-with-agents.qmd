@@ -37,10 +37,11 @@ Write `Closes #N` in the pull request description when the pull request finishes
 so that merging closes the issue.
 Write `Refs #N` when the pull request does only part of it.
 GitHub ignores the words around a closing keyword,
-so a sentence such as "this does not close #N" can still close the issue.
+so a sentence such as "this pull request does not close #N" can still close the issue.
 
 When a new request would grow a pull request past its purpose,
-you can file the request as its own issue instead, and link that issue in your reply.
+you can file the request as its own issue instead,
+and link that issue in your reply.
 
 Full rule: [`issue-first.md`](https://github.com/Morrison-Lab/ai-config/blob/main/shared/workflow/issue-first.md).
 
@@ -78,7 +79,8 @@ A branch needs `main` when:
 
 A branch that is only behind `main` can merge as it is.
 
-When you do update a branch, use a merge commit rather than a rebase and a force-push.
+When you do update a branch,
+use a merge commit rather than a rebase and a force-push.
 Resolve each conflict separately, instead of taking one side of a whole file,
 because taking one side can silently drop the other side's work.
 Then run the checks again and wait for a new review before merging.
@@ -87,18 +89,20 @@ Full rule: [`sync-with-main.md`](https://github.com/Morrison-Lab/ai-config/blob/
 
 # Driving a Pull Request to Clean
 
-After each review, go through every finding and do one of three things:
+After each review, answer every finding in one of three ways:
 
-- **Address** it by fixing the problem in the pull request.
-- **Rebut** it by explaining, with evidence, why the finding is wrong.
-- **Defer** it, when it is out of scope, by filing an issue and linking that issue in your reply.
+- Address it by fixing the problem in the pull request.
+- Rebut it by explaining, with evidence, why the finding is wrong.
+- Defer it, when it is out of scope,
+  by filing an issue and linking that issue in your reply.
 
-Then **iterate**: push the fixes, ask for a new review, and repeat
+Then iterate: push the fixes, ask for a new review, and repeat
 until every reviewer's latest review is clean.
-The lab calls this loop ARDI, after the four steps.
+The lab calls this loop ARDI, for address, rebut, defer, and iterate.
 
 Put all of a round's fixes in one push where you can,
-and ask for the review after that push, so that the review covers the final version.
+and ask for the review after that push,
+so that the review covers the final version.
 Keep watching the checks after each push.
 There is no number of rounds after which leftover findings become acceptable.
 
@@ -112,7 +116,7 @@ Full rule: [`ardi.md`](https://github.com/Morrison-Lab/ai-config/blob/main/share
 
 # What "Fully Clean" Means {#sec-fully-clean}
 
-A pull request is fully clean when both of these are true for its latest commit:
+A pull request is fully clean when both of these conditions hold for its latest commit:
 
 1. **Every check has finished and passed**, not only the required ones.
    Each warning that a passing check left is fixed, or a comment on the pull request says why it is a false alarm.
@@ -136,14 +140,17 @@ A label such as "nit", "optional", or "non-blocking" says how urgent a comment i
 It does not mean that you can skip the comment.
 For each comment that is in scope:
 
-- Fix it in the pull request, or reply with evidence that the comment is wrong.
+- Fix it in the pull request,
+  or reply with evidence that the comment is wrong.
   File an issue for it instead only when the fix would grow the pull request past its purpose,
   and link that issue in your reply.
 - Fix the same problem everywhere the pull request has it, not only on the line the reviewer marked.
 - Reply to say what you did, then resolve the thread once the fix is pushed.
 
-If a reviewer repeats a comment that already has an issue, reply once with a link to that issue.
-If you and an automated reviewer cannot agree, ask a person to decide.
+If a reviewer repeats a comment that already has an issue,
+reply once with a link to that issue.
+If you and an automated reviewer cannot agree,
+ask a person to decide.
 Do not report a pull request as ready "with one minor nit":
 fix the nit first.
 
