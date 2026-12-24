@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:38:39 (PST)
+Last modified: 2026-12-24 09:00:31 (PST)
 
 Coding agents adapt to a project through configuration files, instruction prompts, tool definitions, and plugins. This chapter explains how to configure agent environments, install project-level instructions, author and share Agent Skills (`SKILL.md`), connect external capabilities via the Model Context Protocol (MCP), structure agent plugins, and use advanced developer extensions like Magic Context, Conductor, and the Antigravity Python SDK.
 
@@ -1347,7 +1347,7 @@ The community marketplace itself is small so far (four plugin directories visibl
 
 #### Compared with `ai-config`
 
-[`Morrison-Lab/ai-config`](https://github.com/Morrison-Lab/ai-config) ([Morrison Lab 2026a](#ref-ai_config_readme)) is the lab’s own plugin. The copy Claude Code caches on one lab machine holds 198 skills and 90 hook scripts (measured 2026-09-09), plus memories and the `shared/` fragments this site vendors into [fully clean](../chapters/pr-workflow-with-agents.llms.md#sec-fully-clean) and its neighbours. It installs as a Claude Code plugin (`/plugin marketplace add Morrison-Lab/ai-config`), as a Cursor plugin, and via `bootstrap.sh` for Codex, Gemini CLI and Antigravity, VS Code Copilot, and OpenCode ([Section 8](#sec-ai-config-install)).
+[`Morrison-Lab/ai-config`](https://github.com/Morrison-Lab/ai-config) ([Morrison Lab 2026a](#ref-ai_config_readme)) is the lab’s own plugin. The copy Claude Code caches on one lab machine holds 198 skills and 90 hook scripts (measured 2026-09-09). It also holds memories and the `shared/` fragments. [Pull request workflow with agents](../chapters/pr-workflow-with-agents.llms.md) summarizes some of those fragments for people. It installs as a Claude Code plugin (`/plugin marketplace add Morrison-Lab/ai-config`), as a Cursor plugin, and via `bootstrap.sh` for Codex, Gemini CLI and Antigravity, VS Code Copilot, and OpenCode ([Section 8](#sec-ai-config-install)).
 
 Set beside the marketplaces above, four differences decide what to install:
 

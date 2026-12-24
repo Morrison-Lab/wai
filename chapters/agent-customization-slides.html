@@ -326,7 +326,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:38:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 09:00:31 (PST)</p>
 </section><section class="slide level2"><p>Coding agents adapt to a project through configuration files, instruction prompts, tool definitions, and plugins. This chapter explains how to configure agent environments, install project-level instructions, author and share Agent Skills (<code>SKILL.md</code>), connect external capabilities via the Model Context Protocol (MCP), structure agent plugins, and use advanced developer extensions like Magic Context, Conductor, and the Antigravity Python SDK.</p>
 </section><section><section id="sec-ai-copilot-settings" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Configuring GitHub Copilot Settings</h1>
@@ -2094,7 +2094,7 @@ while the selected main agent model is BYOK.</code></pre>
 <p>The community marketplace itself is small so far (four plugin directories visible on 2026-09-09: <code>eli5</code>, <code>quickdesign</code>, <code>testdino</code>, <code>tres-finance-plugin</code>; <span class="citation" data-cites="claude_plugins_community">(<a href="#/references" role="doc-biblioref" onclick="">Anthropic 2026c</a>)</span>), so “branching out” today means the official catalog’s third-party entries and independent repositories, not that mirror.</p>
 <h4 id="compared-with-ai-config">Compared with <code>ai-config</code>
 </h4>
-<p><a href="https://github.com/Morrison-Lab/ai-config"><code>Morrison-Lab/ai-config</code></a> <span class="citation" data-cites="ai_config_readme">(<a href="#/references" role="doc-biblioref" onclick="">Morrison Lab 2026a</a>)</span> is the lab’s own plugin. The copy Claude Code caches on one lab machine holds 198 skills and 90 hook scripts (measured 2026-09-09), plus memories and the <code>shared/</code> fragments this site vendors into <a href="../chapters/pr-workflow-with-agents.html#sec-fully-clean">fully clean</a> and its neighbours. It installs as a Claude Code plugin (<code>/plugin marketplace add Morrison-Lab/ai-config</code>), as a Cursor plugin, and via <code>bootstrap.sh</code> for Codex, Gemini CLI and Antigravity, VS Code Copilot, and OpenCode (<a href="#/sec-ai-config-install" class="quarto-xref">Section&nbsp;8</a>).</p>
+<p><a href="https://github.com/Morrison-Lab/ai-config"><code>Morrison-Lab/ai-config</code></a> <span class="citation" data-cites="ai_config_readme">(<a href="#/references" role="doc-biblioref" onclick="">Morrison Lab 2026a</a>)</span> is the lab’s own plugin. The copy Claude Code caches on one lab machine holds 198 skills and 90 hook scripts (measured 2026-09-09). It also holds memories and the <code>shared/</code> fragments. <a href="../chapters/pr-workflow-with-agents.html">Pull request workflow with agents</a> summarizes some of those fragments for people. It installs as a Claude Code plugin (<code>/plugin marketplace add Morrison-Lab/ai-config</code>), as a Cursor plugin, and via <code>bootstrap.sh</code> for Codex, Gemini CLI and Antigravity, VS Code Copilot, and OpenCode (<a href="#/sec-ai-config-install" class="quarto-xref">Section&nbsp;8</a>).</p>
 <p>Set beside the marketplaces above, four differences decide what to install:</p>
 <ul>
 <li>
