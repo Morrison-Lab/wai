@@ -32,7 +32,8 @@ glab issue list --all --search "<keywords>"   # GitLab
 - If an open issue covers the task,
   work from that issue.
 - If a closed issue covers it,
-  find out why it was closed before redoing the work.
+  find out why it was closed
+  before redoing the work.
 - If no issue covers it,
   file one that says what you want, what is in scope, and what "done" means.
 
@@ -52,22 +53,27 @@ Full rule: [`issue-first.md`](https://github.com/Morrison-Lab/ai-config/blob/mai
 # Claim a PR or Issue Before Working on It
 
 Several people and agents can work in one repository at the same time.
-Before you push commits to a pull request or start on an issue:
+Before you push commits to a pull request
+or start on an issue:
 
 1. Check the assignees, the linked pull requests, and the recent comments for someone already working on it.
 2. If nobody is,
-   post a short comment saying that you are working on it and asking others to hold off.
-   An agent's comment also says that an agent posted it and names the session.
+   post a short comment saying that you are working on it
+   and asking others to hold off.
+   An agent's comment also says that an agent posted it
+   and names the session.
 3. When you start from an issue,
    open a draft pull request right away,
    so that others can see the work.
-4. Post another comment when you finish or stop.
+4. Post another comment
+   when you finish or stop.
 
 An agent's claim expires after 2 hours with no push or comment on the issue or pull request,
 and the agent must then post it again to continue.
 Agents treat a person's claim as active for 14 days.
 Posting a review needs a claim too.
-Reading a pull request, without changing it or posting a review, does not.
+Reading a pull request does not,
+as long as you do not change it or post a review.
 
 Full rule: [`claim-pr.md`](https://github.com/Morrison-Lab/ai-config/blob/main/shared/workflow/claim-pr.md).
 
@@ -75,7 +81,8 @@ Full rule: [`claim-pr.md`](https://github.com/Morrison-Lab/ai-config/blob/main/s
 
 Merge `main` into a pull request's branch
 only when the branch needs it.
-Each merge runs every check again and makes the last review out of date.
+Each merge runs every check again
+and makes the last review out of date.
 A branch needs `main` when:
 
 - it conflicts with `main`;
@@ -83,7 +90,8 @@ A branch needs `main` when:
 - `main` has changed the files in `.github/workflows/` since the branch last included it,
   and the pull request is the next one to merge;
 - it was built on top of another branch,
-  and that branch has merged and been deleted;
+  and that branch has merged
+  and been deleted;
 - GitHub has not started the checks for its latest commit after 20 minutes.
 
 A branch that is only behind `main` can merge as it is.
@@ -112,13 +120,16 @@ push the fixes,
 and ask for a new review each time.
 The lab calls this loop ARDI, for address, rebut, defer, and iterate.
 
-Put all of a round's fixes in one push where you can,
+Put all of a round's fixes in one push
+where you can,
 and ask for the review after that push,
 so that the review covers the final version.
 Keep watching the checks after each push.
-There is no number of rounds after which leftover findings become acceptable.
+There is no number of rounds
+after which leftover findings become acceptable.
 
-The loop ends when the pull request is ready to merge.
+The loop ends
+when the pull request is ready to merge.
 An agent merges it only with a person's permission.
 
 If someone asked you only to review a pull request,
@@ -129,18 +140,21 @@ Full rule: [`ardi.md`](https://github.com/Morrison-Lab/ai-config/blob/main/share
 
 # What "Fully Clean" Means {#sec-fully-clean}
 
-A pull request is fully clean when both of these conditions hold for its latest commit:
+A pull request is fully clean
+when both of these conditions hold for its latest commit:
 
 1. **Every check has finished and passed**, not only the required ones.
    Each warning that a passing check left is fixed,
-   or a comment on the pull request says why it is a false alarm.
+   or a comment on the pull request says
+   why it is a false alarm.
 2. **Every reviewer's latest review has no open findings.**
    Each finding, however small, is fixed, deferred to an issue, or answered with a convincing rebuttal.
    Every comment thread on the changed lines is resolved,
    and no review is still running.
 
 Read the whole review, not only its verdict.
-A review that says "ready to merge" and then lists a small problem is not clean.
+A review that says "ready to merge"
+and then lists a small problem is not clean.
 A green review check is not enough either,
 because the check can pass
 when the reviewer stopped early or reviewed an older commit.
