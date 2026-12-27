@@ -3,7 +3,7 @@
 # This template embeds the shared `macros` repo as a git submodule. Dependabot's
 # `gitsubmodule` updater opens a PR whenever a submodule's default branch
 # (currently `main`) advances, so neither this template nor the books generated
-# from it have to bump the pointer by hand. See the ADR at d-morrison/macros
+# from it have to bump the pointer by hand. See the ADR at Morrison-Lab/macros
 # (docs/adr/0001-macros-submodule-versioning.md) for why we track `main` rather
 # than a pinned release tag.
 version: 2

@@ -1,0 +1,15 @@
+# Cancels a pull request's runs for a commit it no longer points at, and all of
+# its runs once it closes, so that superseded runs do not hold up new ones.
+name: Cancel Superseded Runs
+
+on:
+  pull_request:
+    types: [synchronize, closed]
+
+permissions:
+  actions: write
+  pull-requests: read
+
+jobs:
+  cancel:
+    uses: Morrison-Lab/gha/.github/workflows/cancel-superseded.yml@v3

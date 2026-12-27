@@ -1,0 +1,30 @@
+# Fails when a page links to a page of this site that does not exist, or to an
+# #anchor its target page does not define.
+# Quarto only warns about these, and check-links (lychee) does not read relative
+# links out of .qmd files, so nothing else in CI goes red over them.
+# It reads source files and renders nothing, so it takes seconds.
+name: Check Quarto links
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-quarto-links.yml@v3
+    with:
+      # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
+      # shared/workflow/ holds vendored copies of ai-config fragments.
+      paths-ignore: '_extensions/**,macros/**,shared/workflow/**'
+      check-fragments: true
+      # The files under chapters/ai-tools/ are included by chapters/*.qmd, not
+      # rendered on their own (see `render:` in _quarto-website.yml), so their
+      # links resolve from the including page.
+      partial-globs: 'chapters/ai-tools/**'
