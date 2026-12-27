@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 12:23:24 (PST)
+Last modified: 2026-12-27 13:15:10 (PST)
 
 This site collects the Morrison Lab’s notes on working responsibly and effectively with AI coding assistants: what they are, how to use them, and the policies lab members follow when using them.
 
