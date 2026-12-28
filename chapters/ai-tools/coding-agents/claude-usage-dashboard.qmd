@@ -1,0 +1,27 @@
+[claude-usage](https://github.com/phuryn/claude-usage) is a free, MIT-licensed program
+that shows where your Claude Code tokens went.
+It reads the session logs that Claude Code already keeps on your computer,
+and reports tokens and estimated costs by model, by project, by session, and by day,
+in the terminal or in a dashboard in your browser.
+It reads Codex logs too.
+
+It needs Python 3.8 or later and no other packages.
+One way to install and start it, with [uv](https://docs.astral.sh/uv/), is:
+
+```bash
+uv tool install git+https://github.com/phuryn/claude-usage
+claude-usage dashboard
+```
+
+Its documentation describes these limits, as of 2026-12-28:
+
+- Sessions that run on Anthropic's servers, such as Cowork sessions, leave no log on your computer,
+  so the totals leave them out.
+- The costs are what the same tokens would cost at standard API prices.
+  They are not what a subscription charges you.
+- The command-line program and the browser dashboard send no usage data anywhere.
+  The VS Code extension reports each opening of its sidebar, without account details,
+  unless you turn that off
+  ([privacy page](https://github.com/phuryn/claude-usage/blob/main/docs/privacy.md)).
+
+We have not tested the program ourselves.
