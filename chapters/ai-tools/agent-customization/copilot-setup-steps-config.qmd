@@ -1,7 +1,7 @@
 
 The `.github/workflows/copilot-setup-steps.yml` file
 allows you to customize the development environment
-in which the GitHub Copilot coding agent operates.
+in which the GitHub Copilot cloud agent operates.
 This file preinstalls tools and dependencies
 so that Copilot can build, test, and lint your code more reliably.
 
@@ -59,9 +59,9 @@ because the necessary files won't be available yet.
   uses: actions/checkout@v4
 ```
 
-**Important:** The Copilot coding agent overrides any `fetch-depth` value
+**Important:** The Copilot cloud agent overrides any `fetch-depth` value
 you set in the checkout step.
-According to [GitHub's official documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment),
+According to [GitHub's official documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment),
 this override happens "to allow the agent to rollback commits upon request,
 while mitigating security risks."
 The agent dynamically determines the appropriate fetch depth
@@ -189,4 +189,4 @@ If your repository uses Git LFS:
 #### Further Reading
 
 For complete details,
-see [Customizing the development environment for GitHub Copilot coding agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment).
+see [Configure the development environment for agents on GitHub Actions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment).

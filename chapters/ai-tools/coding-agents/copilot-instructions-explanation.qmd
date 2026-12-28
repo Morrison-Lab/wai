@@ -1,6 +1,6 @@
 A `.github/copilot-instructions.md` file
 contains repository-specific instructions and guidelines
-for GitHub Copilot coding agents.
+for GitHub Copilot, including its cloud agent.
 This file helps ensure that AI-generated contributions
 follow the project's formatting standards,
 coding conventions,

@@ -9,7 +9,7 @@ and carry state across turns and sessions.
 #### Layers of a Harness
 
 Most coding-agent harnesses ---
-including the [GitHub Copilot coding agent](https://github.com/features/copilot/agents)
+including the [GitHub Copilot cloud agent](https://github.com/features/copilot/agents)
 and [Claude Code](https://claude.com/product/claude-code) ---
 share a similar set of layers:
 

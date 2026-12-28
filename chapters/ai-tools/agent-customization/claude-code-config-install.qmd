@@ -77,12 +77,21 @@ Keep one copy enabled.
 
 A broken install rarely announces itself; you read it backward from a symptom.
 
-- **A stale hook reference blocks the tool it guards.**
-  A `settings.json` entry pointing at a hook script that no longer exists
-  errors before the guarded tool runs,
-  so every call to that tool fails with the hook's error rather than the tool's output.
-  A `PreToolUse` hook on `Bash` that references a missing script,
-  for instance, blocks *all* shell commands until the entry is removed.
+- **A hook whose script is missing either blocks its tool or stops guarding it.**
+  What happens depends on the exit code of the command in `settings.json`.
+  Exit code 2 tells Claude Code to block the call,
+  and both `python3` and Debian's `sh` exit with 2 when their script does not exist.
+  So a `PreToolUse` hook on `Bash` that runs a missing Python script blocks *all* shell commands
+  until the entry is removed ([an example](https://github.com/Morrison-Lab/wai/issues/126)).
+  Most other exit codes do not block.
+  A missing script that `bash` runs, or that is named by its own path, exits with 127:
+  Claude Code shows a `hook failed` notice,
+  [and the command runs unguarded](https://code.claude.com/docs/en/hooks#other-exit-codes).
+  To block the call whenever a hook cannot start,
+  set [`onFailure: "block"`](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) on it,
+  which needs Claude Code 2.1.295 or later.
+  On Windows without Git Bash,
+  a failed hook [can block the call](https://code.claude.com/docs/en/hooks#failed-hooks-on-windows-without-git-bash) even without that setting.
 - **A dangling symlink silently drops a file.**
   A `~/.claude` child symlinked into a temporary worktree or a since-deleted clone
   becomes a dead link when that directory is removed,
