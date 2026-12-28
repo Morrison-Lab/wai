@@ -82,7 +82,8 @@ A broken install rarely announces itself; you read it backward from a symptom.
   Exit code 2 tells Claude Code to block the call,
   and both `python3` and Debian's `sh` exit with 2 when their script does not exist.
   So a `PreToolUse` hook on `Bash` that runs a missing Python script blocks *all* shell commands
-  until the entry is removed ([an example](https://github.com/Morrison-Lab/wai/issues/126)).
+  until the entry is removed,
+  as [one of this site's own hooks did](https://github.com/Morrison-Lab/wai/issues/126).
   Most other exit codes do not block.
   A missing script that `bash` runs, or that is named by its own path, exits with 127:
   Claude Code shows a `hook failed` notice,
