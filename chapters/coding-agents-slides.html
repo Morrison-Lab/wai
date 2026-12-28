@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 11:03:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 12:05:16 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1028,6 +1028,13 @@ Table&nbsp;7: Relative advantages of humans and Agents
 </ul>
 <h4 id="countering-the-advice-to-abandon-coding">Countering the advice to abandon coding</h4>
 <p>A prevalent piece of executive and business advice suggests that learning to code is a waste of time because AI will automate software development away. Ng argues that this perspective has the causality backwards. Rather than making programming obsolete, AI assistance has lowered the barrier to entry enough that coding is now practical for everyone to learn. The ability to specify logic, structure data, and guide an AI coding agent to produce tailored tools amplifies individual effectiveness in every profession.</p>
+</section>
+<section id="sec-ai-wickham-claude-code-for-r" class="slide level2" data-number="2.4">
+<h2><span class="header-section-number">2.4</span> Hadley Wickham on Claude Code for R</h2>
+</section>
+<section class="slide level2">
+
+<p>In <a href="https://opensource.posit.co/resources/videos/2026-03-16_claude-code-for-r-hadley-wickham/">Claude Code for R</a>, a 44-minute talk from the rainbowR 2026 conference, Hadley Wickham shows how Claude Code helps him write higher-quality R code faster <span class="citation" data-cites="wickham_claude_code_for_r">(<a href="#/references" role="doc-biblioref" onclick="">Wickham 2026</a>)</span>. The talk’s page says that he has used it on the <code>testthat</code> and <code>dbplyr</code> packages, which he describes as large, established code bases where quality matters more than speed.</p>
 </section></section>
 <section>
 <section id="sec-ai-coding-agents-saving-tokens" class="title-slide slide level1 center" data-number="3">
@@ -1069,8 +1076,25 @@ Table&nbsp;7: Relative advantages of humans and Agents
 </ul>
 <p>Two of the fixes are not worth adopting as stated. The prompt-discipline block (fix 1) is a promotional download whose text the video withholds, and “terse answers, minimal file reading” conflicts with the lab’s review rules, which pay tokens for verification on purpose. And the MCP finding (fix 7) is one measurement on one build; re-measure it on your own setup before removing servers you rely on.</p>
 </section>
-<section id="sec-ai-quicksilver" class="slide level2" data-number="3.2">
-<h2><span class="header-section-number">3.2</span> Delegating Bulk Judgments with Quicksilver</h2>
+<section id="sec-ai-claude-usage-dashboard" class="slide level2" data-number="3.2">
+<h2><span class="header-section-number">3.2</span> A Local Dashboard of Claude Code Usage</h2>
+</section>
+<section class="slide level2">
+
+<p><a href="https://github.com/phuryn/claude-usage">claude-usage</a> is a free, MIT-licensed program that shows where your Claude Code tokens went. It reads the session logs that Claude Code already keeps on your computer, and reports tokens and estimated costs by model, by project, by session, and by day, in the terminal or in a dashboard in your browser. It reads Codex logs too.</p>
+<p>It needs Python 3.8 or later and no other packages. One way to install and start it, with <a href="https://docs.astral.sh/uv/">uv</a>, is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a aria-label="1"></a><span class="ex">uv</span> tool install git+https://github.com/phuryn/claude-usage</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="ex">claude-usage</span> dashboard</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Its documentation describes these limits, as of 2026-12-28:</p>
+<ul>
+<li>Sessions that run on Anthropic’s servers, such as Cowork sessions, leave no log on your computer, so the totals leave them out.</li>
+<li>The costs are what the same tokens would cost at standard API prices. They are not what a subscription charges you.</li>
+<li>The command-line program and the browser dashboard send no usage data anywhere. The VS Code extension reports each opening of its sidebar, without account details, unless you turn that off (<a href="https://github.com/phuryn/claude-usage/blob/main/docs/privacy.md">privacy page</a>).</li>
+</ul>
+<p>We have not tested the program ourselves.</p>
+</section>
+<section id="sec-ai-quicksilver" class="slide level2" data-number="3.3">
+<h2><span class="header-section-number">3.3</span> Delegating Bulk Judgments with Quicksilver</h2>
 </section>
 <section class="slide level2">
 
@@ -1094,8 +1118,8 @@ Table&nbsp;7: Relative advantages of humans and Agents
 </ul>
 <p>Quicksilver is not intended for authoring code, complex multi-step reasoning, or tasks that deterministic tools like <code>grep</code> can answer directly.</p>
 </section>
-<section id="sec-ai-gemini-decision-2" class="slide level2" data-number="3.3">
-<h2><span class="header-section-number">3.3</span> Gemini Decision 2: Probabilities Instead of Text</h2>
+<section id="sec-ai-gemini-decision-2" class="slide level2" data-number="3.4">
+<h2><span class="header-section-number">3.4</span> Gemini Decision 2: Probabilities Instead of Text</h2>
 </section>
 <section class="slide level2">
 
@@ -1108,7 +1132,7 @@ Table&nbsp;7: Relative advantages of humans and Agents
 <li><strong>Choice</strong>: returns a probability for each of 2 to 255 named options. The probabilities sum to 1.</li>
 <li><strong>Score</strong>: returns a probability for each level of an ordered rubric (2 to 255 levels, 2 to 10 recommended). It also returns their probability-weighted average as the score.</li>
 </ul>
-<p>Every answer also carries a confidence value. The context window is 262,144 tokens. The input and all the questions share it <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>. The same kind of tool already appears in this chapter. Quicksilver (<a href="#/sec-ai-quicksilver" class="quarto-xref">Section&nbsp;3.2</a>) routes bulk yes/no, label, and score judgments to a decision model from another vendor.</p>
+<p>Every answer also carries a confidence value. The context window is 262,144 tokens. The input and all the questions share it <span class="citation" data-cites="gemini_decisions_api_docs">(<a href="#/references" role="doc-biblioref" onclick="">Google 2026a</a>)</span>. The same kind of tool already appears in this chapter. Quicksilver (<a href="#/sec-ai-quicksilver" class="quarto-xref">Section&nbsp;3.3</a>) routes bulk yes/no, label, and score judgments to a decision model from another vendor.</p>
 <h4 id="what-changed-in-version-2">What changed in version 2</h4>
 <p>Google’s announcement makes these claims <span class="citation" data-cites="gemini_decision_2_announcement">(<a href="#/references" role="doc-biblioref" onclick="">Yu and McCarthy 2026</a>)</span>:</p>
 <ul>
@@ -1552,10 +1576,10 @@ Do not edit by hand; refresh with scripts/vendor-ai-config-fragments.py
 <li><strong>Then use the appropriate scenario above</strong>: Once you understand the issue, use the specific prompts from Scenario 1 or 2.</li>
 </ol>
 <p><strong>Example workflow:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a aria-label="1"></a>1. Prompt: "examine the failing workflow logs and identify the issue"</span>
-<span id="cb1-2"><a aria-label="2"></a>2. Copilot responds: "The workflow is failing because of linting errors</span>
-<span id="cb1-3"><a aria-label="3"></a>   in src/analysis.R"</span>
-<span id="cb1-4"><a aria-label="4"></a>3. Prompt: "fix the linting errors in src/analysis.R"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a aria-label="1"></a>1. Prompt: "examine the failing workflow logs and identify the issue"</span>
+<span id="cb2-2"><a aria-label="2"></a>2. Copilot responds: "The workflow is failing because of linting errors</span>
+<span id="cb2-3"><a aria-label="3"></a>   in src/analysis.R"</span>
+<span id="cb2-4"><a aria-label="4"></a>3. Prompt: "fix the linting errors in src/analysis.R"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h4 id="additional-resources">Additional Resources</h4>
 <ul>
 <li>See the <a href="https://ucd-serg.github.io/lab-manual/continuous-integration.html">UCD-SERG Lab Manual’s continuous integration chapter</a> for setting up GitHub Actions workflows</li>
@@ -2069,6 +2093,9 @@ Stanford Online, and Andrew Ng. 2026. <em>Andrew Ng: One Skill to Stay Relevant 
 </div>
 <div id="ref-warp_docs" class="csl-entry" role="listitem">
 Warp. 2026. <em>Getting Started with Warp</em>. Documentation. <a href="https://docs.warp.dev/">https://docs.warp.dev/</a>.
+</div>
+<div id="ref-wickham_claude_code_for_r" class="csl-entry" role="listitem">
+Wickham, Hadley. 2026. <em>Claude Code for <span>R</span></em>. Video, rainbowR 2026. <a href="https://opensource.posit.co/resources/videos/2026-03-16_claude-code-for-r-hadley-wickham/">https://opensource.posit.co/resources/videos/2026-03-16_claude-code-for-r-hadley-wickham/</a>.
 </div>
 <div id="ref-wikipedia_about" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026. <em>Wikipedia:about</em>. Wikipedia. <a href="https://en.wikipedia.org/wiki/Wikipedia:About">https://en.wikipedia.org/wiki/Wikipedia:About</a>.

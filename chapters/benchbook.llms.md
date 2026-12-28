@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 11:03:34 (PST)
+Last modified: 2026-12-28 12:05:16 (PST)
 
 [benchbook](https://github.com/Ulef1005/benchbook) is a plain-markdown, git-versioned personal wiki that an AI agent reads and writes under a written contract. Your AI keeps the wiki; you keep the rules.
 

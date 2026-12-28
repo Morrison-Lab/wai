@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 11:03:34 (PST)
+Last modified: 2026-12-28 12:05:16 (PST)
 
 We recommend working with **[AI coding agents](https://github.com/features/copilot/agents)** to [help you code](https://en.wikipedia.org/wiki/AI-assisted_software_development).
 
@@ -337,6 +337,10 @@ In Ng’s view, AI-assisted coding transforms programming into a universal capab
 
 A prevalent piece of executive and business advice suggests that learning to code is a waste of time because AI will automate software development away. Ng argues that this perspective has the causality backwards. Rather than making programming obsolete, AI assistance has lowered the barrier to entry enough that coding is now practical for everyone to learn. The ability to specify logic, structure data, and guide an AI coding agent to produce tailored tools amplifies individual effectiveness in every profession.
 
+## 2.4 Hadley Wickham on Claude Code for R
+
+In [Claude Code for R](https://opensource.posit.co/resources/videos/2026-03-16_claude-code-for-r-hadley-wickham/), a 44-minute talk from the rainbowR 2026 conference, Hadley Wickham shows how Claude Code helps him write higher-quality R code faster ([Wickham 2026](#ref-wickham_claude_code_for_r)). The talk’s page says that he has used it on the `testthat` and `dbplyr` packages, which he describes as large, established code bases where quality matters more than speed.
+
 # 3 Saving Tokens and Quota
 
 ## 3.1 Twelve Fixes for Claude Usage Limits
@@ -378,7 +382,26 @@ The lab’s own measurement agrees with the video’s ranking. On 2026-09-09 a d
 
 Two of the fixes are not worth adopting as stated. The prompt-discipline block (fix 1) is a promotional download whose text the video withholds, and “terse answers, minimal file reading” conflicts with the lab’s review rules, which pay tokens for verification on purpose. And the MCP finding (fix 7) is one measurement on one build; re-measure it on your own setup before removing servers you rely on.
 
-## 3.2 Delegating Bulk Judgments with Quicksilver
+## 3.2 A Local Dashboard of Claude Code Usage
+
+[claude-usage](https://github.com/phuryn/claude-usage) is a free, MIT-licensed program that shows where your Claude Code tokens went. It reads the session logs that Claude Code already keeps on your computer, and reports tokens and estimated costs by model, by project, by session, and by day, in the terminal or in a dashboard in your browser. It reads Codex logs too.
+
+It needs Python 3.8 or later and no other packages. One way to install and start it, with [uv](https://docs.astral.sh/uv/), is:
+
+``` bash
+uv tool install git+https://github.com/phuryn/claude-usage
+claude-usage dashboard
+```
+
+Its documentation describes these limits, as of 2026-12-28:
+
+- Sessions that run on Anthropic’s servers, such as Cowork sessions, leave no log on your computer, so the totals leave them out.
+- The costs are what the same tokens would cost at standard API prices. They are not what a subscription charges you.
+- The command-line program and the browser dashboard send no usage data anywhere. The VS Code extension reports each opening of its sidebar, without account details, unless you turn that off ([privacy page](https://github.com/phuryn/claude-usage/blob/main/docs/privacy.md)).
+
+We have not tested the program ourselves.
+
+## 3.3 Delegating Bulk Judgments with Quicksilver
 
 [Issue \#247](https://github.com/Morrison-Lab/wai/issues/247) notes [Quicksilver](https://github.com/UditAkhourii/quicksilver), an open-source Claude Code skill and plugin authored by Udit Akhouri ([Akhouri 2026](#ref-akhouri_quicksilver)). Quicksilver addresses a central inefficiency in agent workflows: paying an expensive frontier model to skim hundreds of files, logs, or tickets just to determine which subset actually requires deep analysis.
 
@@ -406,7 +429,7 @@ Quicksilver is most effective when tasks can be formulated as a narrow, typed ju
 
 Quicksilver is not intended for authoring code, complex multi-step reasoning, or tasks that deterministic tools like `grep` can answer directly.
 
-## 3.3 Gemini Decision 2: Probabilities Instead of Text
+## 3.4 Gemini Decision 2: Probabilities Instead of Text
 
 [Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)) is a Google DeepMind model that answers fixed questions about an input with probabilities instead of generated text (as of 2026-12-16). Google announced it on 2026-12-15. The first version, Gemini Decision 1, had launched about a month earlier with the Gemini Decisions API ([Yu and McCarthy 2026](#ref-gemini_decision_2_announcement)). This section summarizes what the model does and asks where it could save the lab time or money.
 
@@ -420,7 +443,7 @@ The API offers three question types (as of 2026-12-16) ([Google 2026a](#ref-gemi
 - **Choice**: returns a probability for each of 2 to 255 named options. The probabilities sum to 1.
 - **Score**: returns a probability for each level of an ordered rubric (2 to 255 levels, 2 to 10 recommended). It also returns their probability-weighted average as the score.
 
-Every answer also carries a confidence value. The context window is 262,144 tokens. The input and all the questions share it ([Google 2026a](#ref-gemini_decisions_api_docs)). The same kind of tool already appears in this chapter. Quicksilver ([Section 3.2](#sec-ai-quicksilver)) routes bulk yes/no, label, and score judgments to a decision model from another vendor.
+Every answer also carries a confidence value. The context window is 262,144 tokens. The input and all the questions share it ([Google 2026a](#ref-gemini_decisions_api_docs)). The same kind of tool already appears in this chapter. Quicksilver ([Section 3.3](#sec-ai-quicksilver)) routes bulk yes/no, label, and score judgments to a decision model from another vendor.
 
 #### What changed in version 2
 
@@ -1238,6 +1261,8 @@ Stanford Online, and Andrew Ng. 2026. *Andrew Ng: One Skill to Stay Relevant in 
 *WarGames*. 1983. Film. <https://en.wikipedia.org/wiki/WarGames>.
 
 Warp. 2026. *Getting Started with Warp*. Documentation. <https://docs.warp.dev/>.
+
+Wickham, Hadley. 2026. *Claude Code for R*. Video, rainbowR 2026. <https://opensource.posit.co/resources/videos/2026-03-16_claude-code-for-r-hadley-wickham/>.
 
 Wikipedia contributors. 2026. *Wikipedia:about*. Wikipedia. <https://en.wikipedia.org/wiki/Wikipedia:About>.
 
