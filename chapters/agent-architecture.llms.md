@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 13:15:10 (PST)
+Last modified: 2026-12-28 11:03:34 (PST)
 
 Behind every coding agent is a system architecture: a model, an execution loop, tool definitions, and a *harness* that manages context, permissions, and session state. This chapter covers how coding agents and harnesses are structured, how they run under the hood, and how the open and commercial harness landscape looks in 2026.
 
@@ -14,7 +14,7 @@ An **AI harness** is the scaffolding built around a language model that turns it
 
 #### Layers of a Harness
 
-Most coding-agent harnesses — including the [GitHub Copilot coding agent](https://github.com/features/copilot/agents) and [Claude Code](https://claude.com/product/claude-code) — share a similar set of layers:
+Most coding-agent harnesses — including the [GitHub Copilot cloud agent](https://github.com/features/copilot/agents) and [Claude Code](https://claude.com/product/claude-code) — share a similar set of layers:
 
 - **Core loop**: the [tool-calling loop](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview), permission and sandboxing model, and context management that keep the agent grounded in your repository.
 - **Skills**: reusable, named procedures that encode a workflow so it runs the same way every time, instead of being re-improvised in each conversation. See [Agent Skills](../chapters/agent-customization.llms.md#sec-ai-agent-skills).

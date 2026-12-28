@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 13:15:10 (PST)
+Last modified: 2026-12-28 11:03:34 (PST)
 
 We recommend working with **[AI coding agents](https://github.com/features/copilot/agents)** to [help you code](https://en.wikipedia.org/wiki/AI-assisted_software_development).
 
@@ -29,7 +29,9 @@ Lecture recordings are public. It is an implementation-heavy treatment of how a 
 
 ## 1.2 What are AI coding agents?
 
-AI coding agents are [AI agents](https://en.wikipedia.org/wiki/AI_agent) specialized for coding. They differ from other AI coding tools in important ways:
+AI coding agents are [AI agents](https://en.wikipedia.org/wiki/AI_agent) specialized for coding. GitHub’s own agent is now called [Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent). Its earlier name, Copilot coding agent, still appears in older pages and posts. Since [April 2026](https://github.blog/changelog/2026-04-01-research-plan-and-code-with-copilot-cloud-agent/), it can also [research a repository and plan a change](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate) before it writes code.
+
+Coding agents differ from other AI coding tools in important ways:
 
 **Compared to inline coding assistants** (like traditional autocomplete), coding agents work autonomously rather than providing suggestions as you type. They can navigate entire codebases, execute commands, and complete multi-step tasks without constant human guidance.
 
@@ -63,7 +65,7 @@ The following catalog is a starting point rather than an endorsement:
 
 | Platform | Primary surface | Typical repository workflow |
 |----|----|----|
-| [GitHub Copilot coding agent](https://github.com/features/copilot/agents) | GitHub issues and pull requests | Assign an issue; review the resulting pull request |
+| [GitHub Copilot cloud agent](https://github.com/features/copilot/agents) | GitHub issues and pull requests | Assign an issue; review the resulting pull request |
 | [OpenAI Codex](https://openai.com/codex/) | Cloud tasks, app, and command line | Delegate a task in an isolated environment or work locally |
 | [Google Jules](https://jules.google.com/) ([Google 2026f](#ref-jules_docs)) | Cloud coding agent | Connect a repository and review the proposed changes |
 | [Google Antigravity](https://antigravity.google/) | Agentic development platform | Coordinate coding tasks in a managed development workspace |
@@ -80,13 +82,15 @@ The following catalog is a starting point rather than an endorsement:
 | [Devin](https://devin.ai/) ([Cognition 2026](#ref-devin_docs)) (Cognition) | Cloud agent and desktop editor | Delegate a task to an isolated cloud machine and review the pull request (see [the harness landscape](../chapters/agent-architecture.llms.md#sec-ai-harness-landscape)) |
 | [Ollama](https://ollama.com/) ([Ollama 2026](#ref-ollama_site)) | Local model runner (not an agent) | Serve open-weight models to any of the harnesses above (see [Section 1.4.0.2](#sec-ai-ollama-agents)) |
 
+Table 1: Common coding-agent platforms
+
 Kepler is not an agent itself but an orchestration layer. It hosts agents you already use (Claude Code, Codex, Copilot, Cursor, OpenCode) rather than locking in one model, and builds on a decade of GitKraken plumbing for branches, worktrees, diffs, and merges. Where a single-agent platform handles one repo at a time, a Kepler Task can span many repos, and its Agent Graph visualizes every session, turn, tool call, and subagent live.
 
 #### Where the agent runs
 
 The platforms above sort into three execution models (measured 2026-09-09). The model decides where your code is copied, what the agent can reach, and how its work comes back to you.
 
-- **Hosted sandbox.** The vendor provisions an isolated machine, clones the repository into it, and returns a branch or pull request. Jules clones the repository into a virtual machine and submits a pull request after you approve its plan ([Google 2026f](#ref-jules_docs)); Cursor cloud agents clone from GitHub, GitLab, Azure DevOps, or Bitbucket, work on a separate branch, and push it back ([Cursor 2026](#ref-cursor_cloud_agents)); Kiro web tasks and Warp cloud agents follow the same shape ([Amazon Web Services 2026](#ref-kiro_docs); [Warp 2026](#ref-warp_docs)), as do the Copilot coding agent, Codex cloud tasks, Devin, and OpenHands Cloud. Nothing runs on your machine, so the questions are what the sandbox can reach and whether the vendor’s retention terms suit the repository.
+- **Hosted sandbox.** The vendor provisions an isolated machine, clones the repository into it, and returns a branch or pull request. Jules clones the repository into a virtual machine and submits a pull request after you approve its plan ([Google 2026f](#ref-jules_docs)). Cursor cloud agents clone from GitHub, GitLab, Azure DevOps, or Bitbucket, work on a separate branch, and push it back ([Cursor 2026](#ref-cursor_cloud_agents)). Kiro web tasks and Warp cloud agents follow the same shape ([Amazon Web Services 2026](#ref-kiro_docs); [Warp 2026](#ref-warp_docs)), as do the Copilot cloud agent, Codex cloud tasks, Devin, and OpenHands Cloud. Nothing runs on your machine, so the questions are what the sandbox can reach and whether the vendor’s retention terms suit the repository.
 - **Local checkout.** The agent runs on your workstation against the files already there, in a terminal (Claude Code, Codex CLI, OpenCode, Aider, Gemini CLI, Warp) or inside an editor (Cursor, Cline, Kiro, Copilot in VS Code). Code stays put, and the agent inherits whatever credentials and network access your shell has, which is why [Section 5.2](#sec-ai-best-practices) asks for approval gates and a sandbox. Pairing one of these with Ollama keeps the model local too ([Ollama 2026](#ref-ollama_site)), at the cost of the hardware described in [running agents offline](../chapters/local-models.llms.md#sec-ai-offline).
 - **Orchestration layer.** Kepler, Kiro Crew, and the Cline Kanban surface do not add a model of their own; they run several of the agents above in parallel worktrees or sessions and present the results for review. Reach for one only once a single agent is no longer the bottleneck ([when orchestration helps](../chapters/agent-orchestration.llms.md#sec-orch-when)).
 
@@ -163,7 +167,7 @@ The practice of working with AI agents changes faster than any static page (thes
 | [r/AgentsOfAI](https://www.reddit.com/r/AgentsOfAI/) | ~98k | Showcase-friendly; known for its “I Made This” flair. |
 | [r/automation](https://www.reddit.com/r/automation/) | ~228k | Workflow automation with heavy agent crossover; not agent-only. |
 
-Table 1: Communities dedicated to AI agents
+Table 2: Communities dedicated to AI agents
 
 #### Frameworks and tools
 
@@ -177,7 +181,7 @@ Table 1: Communities dedicated to AI agents
 | [r/AutoGenAI](https://www.reddit.com/r/AutoGenAI/) | ~7k | Microsoft’s AutoGen; small but active. |
 | [r/crewai](https://www.reddit.com/r/crewai/) | ~1.6k | The CrewAI role-based framework. |
 
-Table 2: Framework and tool communities
+Table 3: Framework and tool communities
 
 The framework-specific communities are much smaller than the general agent ones, and [r/PydanticAI](https://www.reddit.com/r/PydanticAI/), [r/LangGraph](https://www.reddit.com/r/LangGraph/), and [r/LlamaIndex](https://www.reddit.com/r/LlamaIndex/) exist but had no reliable counts at compilation time. In practice, framework discussion concentrates in [r/AI_Agents](https://www.reddit.com/r/AI_Agents/), [r/LLMDevs](https://www.reddit.com/r/LLMDevs/), and [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) rather than in the niche communities.
 
@@ -191,7 +195,7 @@ The framework-specific communities are much smaller than the general agent ones,
 | [r/VibeCodeDevs](https://www.reddit.com/r/VibeCodeDevs/) | ~59k | Developers shipping real products with agents and automation. |
 | [r/Cursor](https://www.reddit.com/r/Cursor/) | not verified | The Cursor editor and its agent features. |
 
-Table 3: AI coding-agent communities
+Table 4: AI coding-agent communities
 
 #### General AI communities with heavy agent discussion
 
@@ -207,7 +211,7 @@ Table 3: AI coding-agent communities
 | [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) | ~800k (Aug 2026) | The dominant local and open-weight model community; high signal on local agents and tooling. |
 | [r/LocalLLM](https://www.reddit.com/r/LocalLLM/) | ~207k | A second local-model community. |
 
-Table 4: General AI communities
+Table 5: General AI communities
 
 #### How to use this list
 
@@ -267,14 +271,14 @@ AI coding agents and human coders have complementary strengths. Understanding th
 
 #### Comparative Strengths: Humans vs. AI Agents
 
-[Table 5](#tbl-ai-human-comparison) summarizes the relative advantages of human coders and AI coding agents across different types of tasks:
+[Table 6](#tbl-ai-human-comparison) summarizes the relative advantages of human coders and AI coding agents across different types of tasks:
 
 | Task Type | Humans 😊 | AI agents 🤖 |
 |----|----|----|
 | **Creative thinking** | 😊 Humans excel at understanding context, handling ambiguous requirements, and thinking creatively about novel problems | 😞 AI agents struggle with ambiguous requirements and creative problem-solving in unfamiliar domains |
 | **Algorithmic thinking** | 😞 Humans make mistakes when following repetitive instructions and may introduce inconsistencies | 😊 AI agents excel at executing well-defined, repetitive tasks with precision and consistency |
 
-Table 5: Relative advantages of humans and AI coding agents
+Table 6: Relative advantages of humans and AI coding agents
 
 ------------------------------------------------------------------------
 
@@ -282,10 +286,10 @@ Or, if you prefer a more visual representation:
 
 |  | Humans | AI Agents |
 |----|----|----|
-| **Creative thinking** | [![](assets/images/The-Matrix-Neo-Flying.png)](assets/images/The-Matrix-Neo-Flying.png "Table 6: Relative advantages of humans and Agents") | [![](assets/images/agent-smith-no-its-not-fair.jpg)](assets/images/agent-smith-no-its-not-fair.jpg "Table 6: Relative advantages of humans and Agents") |
-| **Algorithmic thinking** | [![](assets/images/sad-keanu.png)](assets/images/sad-keanu.png "Table 6: Relative advantages of humans and Agents") | [![](assets/images/grinning-smith.png)](assets/images/grinning-smith.png "Table 6: Relative advantages of humans and Agents") |
+| **Creative thinking** | [![](assets/images/The-Matrix-Neo-Flying.png)](assets/images/The-Matrix-Neo-Flying.png "Table 7: Relative advantages of humans and Agents") | [![](assets/images/agent-smith-no-its-not-fair.jpg)](assets/images/agent-smith-no-its-not-fair.jpg "Table 7: Relative advantages of humans and Agents") |
+| **Algorithmic thinking** | [![](assets/images/sad-keanu.png)](assets/images/sad-keanu.png "Table 7: Relative advantages of humans and Agents") | [![](assets/images/grinning-smith.png)](assets/images/grinning-smith.png "Table 7: Relative advantages of humans and Agents") |
 
-Table 6: Relative advantages of humans and Agents
+Table 7: Relative advantages of humans and Agents
 
 This pattern mirrors the evolution of programming itself. Just as almost no one writes machine code anymore because higher-level languages and compilers handle those details, most developers will increasingly spend less time writing low-level code. Instead, you’ll describe what the system needs to do as clearly as possible, and AI agents will handle many of the computational and coding details.
 
@@ -476,7 +480,7 @@ A first trial needs only free-tier calls and an afternoon of hand labeling. Pick
 
 ## 4.1 When to use a coding agent
 
-Coding agent sessions are currently[^1] considered “premium requests”, which are limited resources; see <https://github.com/features/copilot/plans> for details. So, use coding agents sparingly. Use them for complex changes that would be difficult or time-consuming for you to complete by hand. Coding agents also take time to get configured for work, every time you make a request. See <https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment#preinstalling-tools-or-dependencies-in-copilots-environment> for ways to reduce that startup time, but it will never be 0. If you can complete the task faster than the coding agent can, you should probably do it yourself. For example, when you have errors in the spell-check or lint workflows, you can often fix them faster than Copilot can. Similarly, when reviewing Copilot’s PRs, you can often make direct changes to the branch faster than you could write clear review comments and get Copilot to address them.
+Coding agent sessions are currently[^1] considered “premium requests”, which are limited resources. See <https://github.com/features/copilot/plans> for details. So, use coding agents sparingly. Use them for complex changes that would be difficult or time-consuming for you to complete by hand. Coding agents also take time to get configured for work, every time you make a request. See <https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment#preinstalling-tools-or-dependencies-in-copilots-environment> for ways to reduce that startup time, but it will never be 0. If you can complete the task faster than the coding agent can, you should probably do it yourself. For example, when you have errors in the spell-check or lint workflows, you can often fix them faster than Copilot can. Similarly, when reviewing Copilot’s PRs, you can often make direct changes to the branch faster than you could write clear review comments and get Copilot to address them.
 
 Also, the less we practice, the weaker our skills get, and the harder it is for us to supervise the agents and make sure they are actually doing what we want them to do, the way we want them to do it. You should exercise your own coding skills regularly, just like you would for any other skill you want to maintain.
 
@@ -649,7 +653,7 @@ For more details and community discussion about this limitation, see:
 - [GitHub Community Discussion \#162826](https://github.com/orgs/community/discussions/162826): Discussion about workflow approval requirements
 - [GitHub Community Discussion \#183966](https://github.com/orgs/community/discussions/183966): Product feedback on this topic
 
-For detailed instructions, see [GitHub Copilot coding agent documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent).
+For detailed instructions, see [GitHub Copilot cloud agent documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent).
 
 ## 4.4 Useful Prompt Formats
 
@@ -710,7 +714,7 @@ When working with coding agents, using clear and specific prompts helps achieve 
 
 #### Round-Trip Editing Through Word
 
-GitHub Copilot coding agents can read Microsoft Word (`.docx`) files, including tracked changes and comments. This enables a hybrid editing workflow where:
+GitHub Copilot cloud agent can read Microsoft Word (`.docx`) files, including tracked changes and comments. This enables a hybrid editing workflow where:
 
 1.  Lab members can export Quarto content to Word format for review
 2.  Reviewers can make edits, add tracked changes, and insert comments in Word
@@ -745,7 +749,7 @@ This one-time step ensures that when collaborators open the file, they won’t s
 
 ## 4.6 Copilot Instructions for this Repository
 
-A `.github/copilot-instructions.md` file contains repository-specific instructions and guidelines for GitHub Copilot coding agents. This file helps ensure that AI-generated contributions follow the project’s formatting standards, coding conventions, and documentation practices.
+A `.github/copilot-instructions.md` file contains repository-specific instructions and guidelines for GitHub Copilot, including its cloud agent. This file helps ensure that AI-generated contributions follow the project’s formatting standards, coding conventions, and documentation practices.
 
 For a Quarto-based repository like this one, the copilot instructions file typically specifies:
 
@@ -967,7 +971,7 @@ Citadel’s architecture document ([Gammon 2026a](#ref-citadel_architecture)) ar
 | Archon | hours to days | high | a campaign file | work that must survive across sessions |
 | Fleet | days | very high | a session file | three or more parallel streams |
 
-Table 7: Citadel’s orchestration ladder, from the project’s architecture document (measured 2026-09-09).
+Table 8: Citadel’s orchestration ladder, from the project’s architecture document (measured 2026-09-09).
 
 A skill is a `SKILL.md` protocol file in the format [Agent Skills](../chapters/agent-customization.llms.md#sec-ai-agent-skills) describes, loaded on demand and costing nothing when not loaded. Marshal chains skills inside one session. Archon runs a multi-session campaign whose state lives in a Markdown campaign file with a feature ledger, a decision log, and a machine-readable continuation point, re-read at the start of every invocation. Fleet spawns agents in isolated git worktrees in waves, and compresses each wave’s discoveries to a few hundred tokens so the next wave starts informed rather than rediscovering.
 
@@ -1001,7 +1005,7 @@ The lab’s equivalent layer is [`Morrison-Lab/ai-config`](https://github.com/Mo
 - 81 shared workflow fragments imported into `CLAUDE.md`
 - 73 Python scripts, most of them instruments that a hook or a skill calls
 
-Against [Table 7](#tbl-citadel-ladder), that configuration sits firmly on the first rung and reaches the others by convention rather than by machinery:
+Against [Table 8](#tbl-citadel-ladder), that configuration sits firmly on the first rung and reaches the others by convention rather than by machinery:
 
 - **Skill.** Fully occupied, and more heavily than Citadel’s 48. Nearly every lab convention is a skill, because a skill is the mechanism the model reaches for unprompted.
 - **Marshal.** Covered by skills that chain other skills (the loop that drives a pull request through review rounds to a clean verdict is one) and by the harness’s own workflow tool. There is no session log; the transcript is the log.
@@ -1050,13 +1054,13 @@ In your repository’s “Coding agent” settings page, you can:
 
 If a coding agent’s request is blocked by the firewall, a warning will be added to the pull request or comment, detailing the blocked address and the command that triggered it.
 
-For more information, see [Customizing or disabling the firewall for GitHub Copilot coding agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall).
+For more information, see [Customizing or disabling the firewall for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall).
 
 #### Recommended URLs for Data Science Repositories
 
 The lab maintains its working allowlists in [Morrison-Lab/stats-allowlist](https://github.com/Morrison-Lab/stats-allowlist) ([Morrison Lab 2026b](#ref-stats_allowlist)):
 
-- [`allowlist.txt`](https://github.com/Morrison-Lab/stats-allowlist/blob/main/allowlist.txt) for the Copilot coding agent
+- [`allowlist.txt`](https://github.com/Morrison-Lab/stats-allowlist/blob/main/allowlist.txt) for the Copilot cloud agent
 - [`claude-allowlist.txt`](https://github.com/Morrison-Lab/stats-allowlist/blob/main/claude-allowlist.txt) for Claude Code cloud sessions (see [Configuring network access for Claude cloud sessions](../chapters/agent-customization.llms.md#sec-claude-network-access))
 
 Treat those files as the source of truth. When an agent’s proxy refuses a host it needs:
@@ -1171,7 +1175,7 @@ Gammon, Seth. 2026c. *Citadel Threat Model*. Documentation. <https://github.com/
 
 Gammon, Seth. 2026d. *Citadel: An Open-Source Operating Layer for Claude Code and OpenAI Codex*. GitHub repository. <https://github.com/SethGammon/Citadel>.
 
-GitHub. 2026a. *Customizing or Disabling the Firewall for GitHub Copilot Coding Agent*. Documentation. <https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall>.
+GitHub. 2026a. *Customizing or Disabling the Firewall for GitHub Copilot*. Documentation. <https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall>.
 
 GitHub. 2026b. *What Is GitHub Pages?* Documentation. <https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages>.
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 13:15:10 (PST)
+Last modified: 2026-12-28 11:03:34 (PST)
 
 Coding agents adapt to a project through configuration files, instruction prompts, tool definitions, and plugins. This chapter explains how to configure agent environments, install project-level instructions, author and share Agent Skills (`SKILL.md`), connect external capabilities via the Model Context Protocol (MCP), structure agent plugins, and use advanced developer extensions like Magic Context, Conductor, and the Antigravity Python SDK.
 
@@ -162,9 +162,9 @@ These settings control where and how Copilot integrates into your development en
 - *Cons*: May be noisy on simple PRs, uses API quota
 - *Recommendation*: **Disable** initially; enable only after you’re comfortable with code review quality
 
-**Copilot coding agent:**
+**Copilot cloud agent:**
 
-- *What it does*: Delegate tasks to Copilot coding agent in repositories where it is enabled
+- *What it does*: Delegate tasks to Copilot cloud agent in repositories where it is enabled
 - *Pros*: Autonomous multi-file edits, can execute complex refactoring, runs tests and fixes issues
 - *Cons*: Requires careful oversight, can make unwanted changes if instructions unclear
 - *Recommendation*: **Enable** (see [best practices](../chapters/coding-agents.llms.md#sec-ai-best-practices) for safe usage guidelines)
@@ -221,7 +221,7 @@ For lab members, we recommend the following configuration:
 - Web search capability
 - Dashboard Entry Point
 - Copilot code review (but not automatic review initially)
-- Copilot coding agent
+- Copilot cloud agent
 - Copilot Memory
 - MCP servers (if configured)
 - Copilot-generated commit messages
@@ -513,7 +513,7 @@ This is a display bug in the extension rather than a configuration error, so no 
 
 # 3 Configuring the Agent Environment
 
-The `.github/workflows/copilot-setup-steps.yml` file allows you to customize the development environment in which the GitHub Copilot coding agent operates. This file preinstalls tools and dependencies so that Copilot can build, test, and lint your code more reliably.
+The `.github/workflows/copilot-setup-steps.yml` file allows you to customize the development environment in which the GitHub Copilot cloud agent operates. This file preinstalls tools and dependencies so that Copilot can build, test, and lint your code more reliably.
 
 #### Why Configure the Environment?
 
@@ -554,7 +554,7 @@ Without an explicit checkout step, these dependency installation commands will f
   uses: actions/checkout@v4
 ```
 
-**Important:** The Copilot coding agent overrides any `fetch-depth` value you set in the checkout step. According to [GitHub’s official documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment), this override happens “to allow the agent to rollback commits upon request, while mitigating security risks.” The agent dynamically determines the appropriate fetch depth based on the pull request context.
+**Important:** The Copilot cloud agent overrides any `fetch-depth` value you set in the checkout step. According to [GitHub’s official documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment), this override happens “to allow the agent to rollback commits upon request, while mitigating security risks.” The agent dynamically determines the appropriate fetch depth based on the pull request context.
 
 While you cannot control the fetch depth used by Copilot, the agent still has access to sufficient git history to perform its work effectively, including comparing changes and understanding the context of your pull request.
 
@@ -657,7 +657,7 @@ Note: When using self-hosted runners, you must disable Copilot’s integrated fi
 
 #### Further Reading
 
-For complete details, see [Customizing the development environment for GitHub Copilot coding agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment).
+For complete details, see [Configure the development environment for agents on GitHub Actions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment).
 
 # 4 Agent Sessions and Handoff in Visual Studio Code
 
@@ -1013,7 +1013,7 @@ Enabling the *same* repository as a plugin from two marketplaces — a personal 
 
 A broken install rarely announces itself; you read it backward from a symptom.
 
-- **A stale hook reference blocks the tool it guards.** A `settings.json` entry pointing at a hook script that no longer exists errors before the guarded tool runs, so every call to that tool fails with the hook’s error rather than the tool’s output. A `PreToolUse` hook on `Bash` that references a missing script, for instance, blocks *all* shell commands until the entry is removed.
+- **A hook whose script is missing either blocks its tool or stops guarding it.** What happens depends on the exit code of the command in `settings.json`. Exit code 2 tells Claude Code to block the call, and both `python3` and Debian’s `sh` exit with 2 when their script does not exist. So a `PreToolUse` hook on `Bash` that runs a missing Python script blocks *all* shell commands until the entry is removed, as [one of this site’s own hooks did](https://github.com/Morrison-Lab/wai/issues/126). Most other exit codes do not block. A missing script that `bash` runs, or that is named by its own path, exits with 127: Claude Code shows a `hook failed` notice, [and the command runs unguarded](https://code.claude.com/docs/en/hooks#other-exit-codes). To block the call whenever a hook cannot start, set [`onFailure: "block"`](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) on it, which needs Claude Code 2.1.295 or later. On Windows without Git Bash, a failed hook [can block the call](https://code.claude.com/docs/en/hooks#failed-hooks-on-windows-without-git-bash) even without that setting.
 - **A dangling symlink silently drops a file.** A `~/.claude` child symlinked into a temporary worktree or a since-deleted clone becomes a dead link when that directory is removed, and the instructions or agent definition it provided quietly stop loading.
 - **A check run against the wrong checkout cries wolf.** A verification that compares the installed copies against a stale or unintended checkout can report every entry as misdirected. That is a false alarm from a check aimed at the wrong target, not a fleet of real problems; re-run it against the checkout the install is actually anchored to before acting.
 

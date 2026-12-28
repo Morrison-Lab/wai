@@ -326,7 +326,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 13:15:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 11:03:34 (PST)</p>
 </section><section class="slide level2"><p>Coding agents adapt to a project through configuration files, instruction prompts, tool definitions, and plugins. This chapter explains how to configure agent environments, install project-level instructions, author and share Agent Skills (<code>SKILL.md</code>), connect external capabilities via the Model Context Protocol (MCP), structure agent plugins, and use advanced developer extensions like Magic Context, Conductor, and the Antigravity Python SDK.</p>
 </section><section><section id="sec-ai-copilot-settings" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Configuring GitHub Copilot Settings</h1>
@@ -582,10 +582,10 @@
 <li>
 <em>Recommendation</em>: <strong>Disable</strong> initially; enable only after you’re comfortable with code review quality</li>
 </ul>
-<p><strong>Copilot coding agent:</strong></p>
+<p><strong>Copilot cloud agent:</strong></p>
 <ul>
 <li>
-<em>What it does</em>: Delegate tasks to Copilot coding agent in repositories where it is enabled</li>
+<em>What it does</em>: Delegate tasks to Copilot cloud agent in repositories where it is enabled</li>
 <li>
 <em>Pros</em>: Autonomous multi-file edits, can execute complex refactoring, runs tests and fixes issues</li>
 <li>
@@ -667,7 +667,7 @@
 <li>Web search capability</li>
 <li>Dashboard Entry Point</li>
 <li>Copilot code review (but not automatic review initially)</li>
-<li>Copilot coding agent</li>
+<li>Copilot cloud agent</li>
 <li>Copilot Memory</li>
 <li>MCP servers (if configured)</li>
 <li>Copilot-generated commit messages</li>
@@ -1073,7 +1073,7 @@ while the selected main agent model is BYOK.</code></pre>
 </section></section><section><section id="configuring-the-agent-environment" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Configuring the Agent Environment</h1>
 
-</section><section class="slide level2 scrollable"><p>The <code>.github/workflows/copilot-setup-steps.yml</code> file allows you to customize the development environment in which the GitHub Copilot coding agent operates. This file preinstalls tools and dependencies so that Copilot can build, test, and lint your code more reliably.</p>
+</section><section class="slide level2 scrollable"><p>The <code>.github/workflows/copilot-setup-steps.yml</code> file allows you to customize the development environment in which the GitHub Copilot cloud agent operates. This file preinstalls tools and dependencies so that Copilot can build, test, and lint your code more reliably.</p>
 <h4 id="why-configure-the-environment">Why Configure the Environment?</h4>
 <p>While Copilot can discover and install dependencies through trial and error, this can be slow and unreliable. Additionally, Copilot may be unable to access private dependencies. Preconfiguring the environment ensures:</p>
 <ul>
@@ -1105,7 +1105,7 @@ while the selected main agent model is BYOK.</code></pre>
 <p><strong>Basic checkout:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a aria-label="1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Checkout code</span></span>
 <span id="cb10-2"><a aria-label="2"></a><span class="at">  </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Important:</strong> The Copilot coding agent overrides any <code>fetch-depth</code> value you set in the checkout step. According to <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment">GitHub’s official documentation</a>, this override happens “to allow the agent to rollback commits upon request, while mitigating security risks.” The agent dynamically determines the appropriate fetch depth based on the pull request context.</p>
+<p><strong>Important:</strong> The Copilot cloud agent overrides any <code>fetch-depth</code> value you set in the checkout step. According to <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment">GitHub’s official documentation</a>, this override happens “to allow the agent to rollback commits upon request, while mitigating security risks.” The agent dynamically determines the appropriate fetch depth based on the pull request context.</p>
 <p>While you cannot control the fetch depth used by Copilot, the agent still has access to sufficient git history to perform its work effectively, including comparing changes and understanding the context of your pull request.</p>
 <h4 id="configurable-options">Configurable Options</h4>
 <p>You can customize only these specific settings in the <code>copilot-setup-steps</code> job:</p>
@@ -1179,7 +1179,7 @@ while the selected main agent model is BYOK.</code></pre>
 <span id="cb16-2"><a aria-label="2"></a><span class="at">  </span><span class="fu">with</span><span class="kw">:</span></span>
 <span id="cb16-3"><a aria-label="3"></a><span class="at">    </span><span class="fu">lfs</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h4 id="further-reading">Further Reading</h4>
-<p>For complete details, see <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment">Customizing the development environment for GitHub Copilot coding agent</a>.</p>
+<p>For complete details, see <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment">Configure the development environment for agents on GitHub Actions</a>.</p>
 </section></section><section><section id="sec-ai-vscode-agent-sessions" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Agent Sessions and Handoff in Visual Studio Code</h1>
 
@@ -1602,7 +1602,7 @@ while the selected main agent model is BYOK.</code></pre>
 <p>A broken install rarely announces itself; you read it backward from a symptom.</p>
 <ul>
 <li>
-<strong>A stale hook reference blocks the tool it guards.</strong> A <code>settings.json</code> entry pointing at a hook script that no longer exists errors before the guarded tool runs, so every call to that tool fails with the hook’s error rather than the tool’s output. A <code>PreToolUse</code> hook on <code>Bash</code> that references a missing script, for instance, blocks <em>all</em> shell commands until the entry is removed.</li>
+<strong>A hook whose script is missing either blocks its tool or stops guarding it.</strong> What happens depends on the exit code of the command in <code>settings.json</code>. Exit code 2 tells Claude Code to block the call, and both <code>python3</code> and Debian’s <code>sh</code> exit with 2 when their script does not exist. So a <code>PreToolUse</code> hook on <code>Bash</code> that runs a missing Python script blocks <em>all</em> shell commands until the entry is removed, as <a href="https://github.com/Morrison-Lab/wai/issues/126">one of this site’s own hooks did</a>. Most other exit codes do not block. A missing script that <code>bash</code> runs, or that is named by its own path, exits with 127: Claude Code shows a <code>hook failed</code> notice, <a href="https://code.claude.com/docs/en/hooks#other-exit-codes">and the command runs unguarded</a>. To block the call whenever a hook cannot start, set <a href="https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails"><code>onFailure: "block"</code></a> on it, which needs Claude Code 2.1.295 or later. On Windows without Git Bash, a failed hook <a href="https://code.claude.com/docs/en/hooks#failed-hooks-on-windows-without-git-bash">can block the call</a> even without that setting.</li>
 <li>
 <strong>A dangling symlink silently drops a file.</strong> A <code>~/.claude</code> child symlinked into a temporary worktree or a since-deleted clone becomes a dead link when that directory is removed, and the instructions or agent definition it provided quietly stop loading.</li>
 <li>
