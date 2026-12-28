@@ -8,7 +8,7 @@ The following catalog is a starting point rather than an endorsement:
 
 | Platform | Primary surface | Typical repository workflow |
 |---|---|---|
-| [GitHub Copilot coding agent](https://github.com/features/copilot/agents) | GitHub issues and pull requests | Assign an issue; review the resulting pull request |
+| [GitHub Copilot cloud agent](https://github.com/features/copilot/agents) | GitHub issues and pull requests | Assign an issue; review the resulting pull request |
 | [OpenAI Codex](https://openai.com/codex/) | Cloud tasks, app, and command line | Delegate a task in an isolated environment or work locally |
 | [Google Jules](https://jules.google.com/) [@jules_docs] | Cloud coding agent | Connect a repository and review the proposed changes |
 | [Google Antigravity](https://antigravity.google/) | Agentic development platform | Coordinate coding tasks in a managed development workspace |
@@ -24,6 +24,8 @@ The following catalog is a starting point rather than an endorsement:
 | [OpenHands](https://docs.openhands.dev/) [@openhands_docs] | Browser client, managed cloud, self-hosted backend, and CLI | Run headless or hosted; self-host when code must stay on your infrastructure |
 | [Devin](https://devin.ai/) [@devin_docs] (Cognition) | Cloud agent and desktop editor | Delegate a task to an isolated cloud machine and review the pull request (see [the harness landscape](agent-architecture.qmd#sec-ai-harness-landscape)) |
 | [Ollama](https://ollama.com/) [@ollama_site] | Local model runner (not an agent) | Serve open-weight models to any of the harnesses above (see @sec-ai-ollama-agents) |
+
+: Common coding-agent platforms {#tbl-coding-agent-platforms}
 
 Kepler is not an agent itself but an orchestration layer.
 It hosts agents you already use
@@ -46,11 +48,11 @@ and how its work comes back to you.
   The vendor provisions an isolated machine,
   clones the repository into it,
   and returns a branch or pull request.
-  Jules clones the repository into a virtual machine and submits a pull request after you approve its plan [@jules_docs];
+  Jules clones the repository into a virtual machine and submits a pull request after you approve its plan [@jules_docs].
   Cursor cloud agents clone from GitHub, GitLab, Azure DevOps, or Bitbucket,
-  work on a separate branch, and push it back [@cursor_cloud_agents];
+  work on a separate branch, and push it back [@cursor_cloud_agents].
   Kiro web tasks and Warp cloud agents follow the same shape [@kiro_docs; @warp_docs],
-  as do the Copilot coding agent, Codex cloud tasks, Devin, and OpenHands Cloud.
+  as do the Copilot cloud agent, Codex cloud tasks, Devin, and OpenHands Cloud.
   Nothing runs on your machine,
   so the questions are what the sandbox can reach
   and whether the vendor's retention terms suit the repository.

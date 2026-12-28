@@ -195,9 +195,9 @@ These settings control where and how Copilot integrates into your development en
 - *Cons*: May be noisy on simple PRs, uses API quota
 - *Recommendation*: **Disable** initially; enable only after you're comfortable with code review quality
 
-**Copilot coding agent:**
+**Copilot cloud agent:**
 
-- *What it does*: Delegate tasks to Copilot coding agent in repositories where it is enabled
+- *What it does*: Delegate tasks to Copilot cloud agent in repositories where it is enabled
 - *Pros*: Autonomous multi-file edits, can execute complex refactoring, runs tests and fixes issues
 - *Cons*: Requires careful oversight, can make unwanted changes if instructions unclear
 - *Recommendation*: **Enable** (see [best practices](coding-agents.qmd#sec-ai-best-practices) for safe usage guidelines)
@@ -254,7 +254,7 @@ For lab members, we recommend the following configuration:
 - Web search capability
 - Dashboard Entry Point
 - Copilot code review (but not automatic review initially)
-- Copilot coding agent
+- Copilot cloud agent
 - Copilot Memory
 - MCP servers (if configured)
 - Copilot-generated commit messages

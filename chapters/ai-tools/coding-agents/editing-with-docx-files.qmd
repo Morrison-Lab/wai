@@ -1,6 +1,6 @@
 #### Round-Trip Editing Through Word
 
-GitHub Copilot coding agents can read Microsoft Word (`.docx`) files, including tracked changes and comments.
+GitHub Copilot cloud agent can read Microsoft Word (`.docx`) files, including tracked changes and comments.
 This enables a hybrid editing workflow where:
 
 1. Lab members can export Quarto content to Word format for review

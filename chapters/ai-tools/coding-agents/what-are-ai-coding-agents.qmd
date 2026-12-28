@@ -1,5 +1,11 @@
 AI coding agents are [AI agents](https://en.wikipedia.org/wiki/AI_agent) specialized for coding.
-They differ from other AI coding tools in important ways:
+GitHub's own agent is now called [Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent).
+Its earlier name, Copilot coding agent, still appears in older pages and posts.
+Since [April 2026](https://github.blog/changelog/2026-04-01-research-plan-and-code-with-copilot-cloud-agent/),
+it can also [research a repository and plan a change](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate)
+before it writes code.
+
+Coding agents differ from other AI coding tools in important ways:
 
 **Compared to inline coding assistants** (like traditional autocomplete),
 coding agents work autonomously rather than providing suggestions as you type.
