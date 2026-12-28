@@ -1,0 +1,5 @@
+In [Claude Code for R](https://opensource.posit.co/resources/videos/2026-03-16_claude-code-for-r-hadley-wickham/),
+a 44-minute talk from the rainbowR 2026 conference,
+Hadley Wickham shows how Claude Code helps him write higher-quality R code faster [@wickham_claude_code_for_r].
+The talk's page says that he has used it on the `testthat` and `dbplyr` packages,
+which he describes as large, established code bases where quality matters more than speed.

@@ -49,11 +49,19 @@ to [help you code](https://en.wikipedia.org/wiki/AI-assisted_software_developmen
 
 {{< include ai-tools/coding-agents/andrew-ng-learning-to-code.qmd >}}
 
+## Hadley Wickham on Claude Code for R {#sec-ai-wickham-claude-code-for-r}
+
+{{< include ai-tools/coding-agents/wickham-claude-code-for-r.qmd >}}
+
 # Saving Tokens and Quota {#sec-ai-coding-agents-saving-tokens}
 
 ## Twelve Fixes for Claude Usage Limits {#sec-ai-claude-usage-limit-fixes}
 
 {{< include ai-tools/coding-agents/claude-usage-limit-fixes.qmd >}}
+
+## A Local Dashboard of Claude Code Usage {#sec-ai-claude-usage-dashboard}
+
+{{< include ai-tools/coding-agents/claude-usage-dashboard.qmd >}}
 
 ## Delegating Bulk Judgments with Quicksilver {#sec-ai-quicksilver}
 
