@@ -58,7 +58,7 @@ To work with coding agents safely and successfully:
    cost too many tokens,
    and that Python scripts and headless editor sessions worked much better
    and let several agents work in parallel.
-   This is one person's experience, without measurements.
+   The report is one person's experience, without measurements.
 
 ::: {.callout-note}
 #### UC Davis campus guidance
