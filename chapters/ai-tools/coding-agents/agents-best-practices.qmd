@@ -46,6 +46,20 @@ To work with coding agents safely and successfully:
    Regularly write code yourself to maintain and develop your skills.
    Don't let the agent do everything.
 
+9. **Prefer scripts to driving a graphical interface**:
+   When an application offers a scripted or headless (no window) route,
+   ask the agent to use it
+   rather than to click through the screen.
+   One developer building a game in Unreal Engine
+   (["How I'm building a medieval RTS on a \$20 plan"](https://www.reddit.com/r/aigamedev/s/26MtPRLYHH),
+   r/aigamedev, read 2026-12-29;
+   summarized in [issue #358](https://github.com/Morrison-Lab/wai/issues/358))
+   reported that controlling the editor through the Model Context Protocol (MCP) and computer use
+   cost too many tokens,
+   and that Python scripts and headless editor sessions worked much better
+   and let several agents work in parallel.
+   The report is one person's experience, without measurements.
+
 ::: {.callout-note}
 #### UC Davis campus guidance
 
