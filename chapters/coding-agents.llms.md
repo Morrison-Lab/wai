@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 19:38:45 (PST)
+Last modified: 2026-12-29 13:03:26 (PST)
 
 We recommend working with **[AI coding agents](https://github.com/features/copilot/agents)** to [help you code](https://en.wikipedia.org/wiki/AI-assisted_software_development).
 
@@ -945,6 +945,8 @@ To work with coding agents safely and successfully:
 7.  **Iterate and refine**: Use coding agents as a starting point, not an endpoint. Refine and improve the generated code.
 
 8.  **Maintain coding practice**: Regularly write code yourself to maintain and develop your skills. Don’t let the agent do everything.
+
+9.  **Prefer scripts to driving a graphical interface**: When an application offers a scripted or headless (no window) route, ask the agent to use it rather than to click through the screen. One developer building a game in Unreal Engine ([“How I’m building a medieval RTS on a \$20 plan”](https://www.reddit.com/r/aigamedev/s/26MtPRLYHH), r/aigamedev, read 2026-12-29; summarized in [issue \#358](https://github.com/Morrison-Lab/wai/issues/358)) reported that controlling the editor through the Model Context Protocol (MCP) and computer use cost too many tokens, and that Python scripts and headless editor sessions worked much better and let several agents work in parallel. The report is one person’s experience, without measurements.
 
 > **NOTE:**
 >

@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 19:38:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 13:03:26 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1655,6 +1655,7 @@ Do not edit by hand; refresh with scripts/vendor-ai-config-fragments.py
 <li><p><strong>Review for security</strong>: Explicitly check for security issues, especially when handling sensitive data or user input.</p></li>
 <li><p><strong>Iterate and refine</strong>: Use coding agents as a starting point, not an endpoint. Refine and improve the generated code.</p></li>
 <li><p><strong>Maintain coding practice</strong>: Regularly write code yourself to maintain and develop your skills. Don’t let the agent do everything.</p></li>
+<li><p><strong>Prefer scripts to driving a graphical interface</strong>: When an application offers a scripted or headless (no window) route, ask the agent to use it rather than to click through the screen. One developer building a game in Unreal Engine (<a href="https://www.reddit.com/r/aigamedev/s/26MtPRLYHH">“How I’m building a medieval RTS on a $20 plan”</a>, r/aigamedev, read 2026-12-29; summarized in <a href="https://github.com/Morrison-Lab/wai/issues/358">issue #358</a>) reported that controlling the editor through the Model Context Protocol (MCP) and computer use cost too many tokens, and that Python scripts and headless editor sessions worked much better and let several agents work in parallel. The report is one person’s experience, without measurements.</p></li>
 </ol>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
