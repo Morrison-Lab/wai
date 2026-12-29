@@ -1,0 +1,25 @@
+# Update this site's copies of the lab's Quarto extensions, such as
+# code-language-labels, from the repositories that own them (gha#3009).
+# The weekly run (or a manual dispatch) copies each file at its pinned
+# upstream commit, records the commit and sha256 hash in the manifest,
+# and opens a PR only when something changed.
+# Do not hand-edit those copies here; edit them in the extension's repository.
+name: Sync site scaffolding
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'  # Weekly on Monday at 07:00 UTC
+
+jobs:
+  sync:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
+    with:
+      bundles: quarto-extensions
+      manifest-path: .github/site-scaffolding.json
+      pr-branch: automated/sync-site-scaffolding
+    secrets:
+      WORKFLOW_TOKEN: ${{ secrets.WORKFLOW_TOKEN }}
