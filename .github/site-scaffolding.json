@@ -12,9 +12,9 @@
     {
       "path": "_extensions/d-morrison/code-language-labels/_extension.yml",
       "source_path": "_extensions/code-language-labels/_extension.yml",
-      "commit": "3affb1c0b9d79d37748fe63cc28e59416b810848",
-      "sha256": "bf12eaa61858645eec318259c465098d8b4cc4ff670adbfeb007ff8fa1727a02",
-      "source_url": "https://github.com/d-morrison/code-language-labels/blob/3affb1c0b9d79d37748fe63cc28e59416b810848/_extensions/code-language-labels/_extension.yml",
+      "commit": "94870799c4d805be99105175c5544291fcebd9cf",
+      "sha256": "f8d926263f7a050aa22891b7290e0af386291dfd8e02a9d7824c186483482c66",
+      "source_url": "https://github.com/d-morrison/code-language-labels/blob/94870799c4d805be99105175c5544291fcebd9cf/_extensions/code-language-labels/_extension.yml",
       "source_repo": "d-morrison/code-language-labels",
       "source_ref": "main"
     },
@@ -30,9 +30,9 @@
     {
       "path": "_extensions/d-morrison/code-language-labels/code-language-labels.lua",
       "source_path": "_extensions/code-language-labels/code-language-labels.lua",
-      "commit": "3affb1c0b9d79d37748fe63cc28e59416b810848",
-      "sha256": "455366ffe0199c76c4ad766aaa111c66ea4989457d30e5c42c2e6e95cc3f6207",
-      "source_url": "https://github.com/d-morrison/code-language-labels/blob/3affb1c0b9d79d37748fe63cc28e59416b810848/_extensions/code-language-labels/code-language-labels.lua",
+      "commit": "94870799c4d805be99105175c5544291fcebd9cf",
+      "sha256": "8ac753a593a81b97f3213527f122b0611b1a3474897a181402395dba3853266f",
+      "source_url": "https://github.com/d-morrison/code-language-labels/blob/94870799c4d805be99105175c5544291fcebd9cf/_extensions/code-language-labels/code-language-labels.lua",
       "source_repo": "d-morrison/code-language-labels",
       "source_ref": "main"
     },
