@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 01:17:29 (PST)
+Last modified: 2026-12-30 10:29:31 (PST)
 
 The practices below apply whether you are driving an agent’s work or doing the work yourself. They keep parallel sessions from colliding and keep a pull request moving toward a clean, mergeable state.
 
