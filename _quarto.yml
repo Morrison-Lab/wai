@@ -31,6 +31,13 @@ format:
     filters:
       - sun123zxy/callouty-theorem
       - coatless-quarto/custom-callout
+      # Print characters that the PDF font lacks, such as the lines of a
+      # folder tree (wai#362). From Morrison-Lab/qwx: edit it there.
+      - _extensions/Morrison-Lab/qwx/handout-symbols.lua
+    # Stop the build at any other character the font lacks, since LaTeX
+    # would leave it out of the handout without an error. The LaTeX log
+    # names the character on its "Missing character" line.
+    qwx-handout-symbols: strict
     include-in-header:
       text: |
         \usepackage{needspace}

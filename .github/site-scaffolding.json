@@ -1,6 +1,15 @@
 {
   "files": [
     {
+      "path": "_extensions/Morrison-Lab/qwx/handout-symbols.lua",
+      "source_path": "_extensions/qwx/handout-symbols.lua",
+      "commit": "218fb2727638fdcf21e3bb4a3610981eece9588e",
+      "sha256": "4fb105132da9f2578754a68b88d1d2eeb3821e07c275e3f06a03cc8f5a8c80f3",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/218fb2727638fdcf21e3bb4a3610981eece9588e/_extensions/qwx/handout-symbols.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
       "path": "_extensions/d-morrison/code-language-labels/LICENSE",
       "source_path": "_extensions/code-language-labels/LICENSE",
       "commit": "1bdeb7fe184bac9c3917471a34bcaa1e081a7a3a",
